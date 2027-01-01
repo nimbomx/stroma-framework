@@ -236,9 +236,9 @@ pub fn project(here: &Path, name: &str, path: Option<&Path>, r: Recipe) -> Said 
         r#"Listo: {name}/
 
   cd {name}
-  cargo test{base}
-  cargo run -- db migrate
-  cargo run -- serve
+  stroma test{base}
+  stroma db migrate
+  stroma serve
 
 Con el programa encendido, abre http://localhost:8080/setup y crea tu cuenta.{key}{panel}"#
     ))
@@ -359,7 +359,7 @@ pub fn module(here: &Path, name: &str, one: &str) -> Said {
             r#"Listo: src/{name}.rs, montado en /{name} desde src/lib.rs.
 
 Solo el papel `desarrollador` puede usarlo. En `reglas`, agrega "{name}" a los demás que lo necesiten.
-Luego crea su tabla con `cargo run -- db migrate`."#
+Luego crea su tabla con `stroma db migrate`."#
         ));
     }
     let service = camel(name);

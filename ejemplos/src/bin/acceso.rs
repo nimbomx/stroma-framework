@@ -1,5 +1,5 @@
 //! Una página privada detrás de las pantallas de Stroma: entrar, registrarse y recuperar la contraseña, por correo.
-//! `cargo run -p ejemplos --bin acceso` y abre http://localhost:8080. Sin `CORREO_URL`, los correos salen en la terminal.
+//! `stroma acceso` y abre http://localhost:8080. Sin `CORREO_URL`, los correos salen en la terminal.
 
 use std::process::ExitCode;
 

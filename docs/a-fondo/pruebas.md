@@ -112,7 +112,7 @@ SQLite cubre casi todo y tarda milisegundos. PostgreSQL es más estricto con tip
 
 ```sh
 STROMA_PRUEBAS_PG="postgres://usuario:clave@localhost/pruebas" \
-STROMA_PRUEBAS_REDIS="redis://127.0.0.1:6379/9" cargo test
+STROMA_PRUEBAS_REDIS="redis://127.0.0.1:6379/9" stroma test
 ```
 
 Sin `STROMA_PRUEBAS_PG`, `databases` solo da SQLite y **no avisa**. En tu integración continua, revisa que esté puesta.
@@ -120,7 +120,7 @@ Sin `STROMA_PRUEBAS_PG`, `databases` solo da SQLite y **no avisa**. En tu integr
 ## Cuando una prueba falla
 <!-- busca: debug failing test rerun filter print nocapture depurar -->
 
-- `cargo test prestamo` corre solo las que tienen ese texto en el nombre.
-- Lo que escribas con `eprintln!` sale cuando la prueba falla. Para verlo siempre, `cargo test prestamo -- --nocapture`.
+- `stroma test prestamo` corre solo las que tienen ese texto en el nombre.
+- Lo que escribas con `eprintln!` sale cuando la prueba falla. Para verlo siempre, `stroma test prestamo -- --nocapture`.
 - Para ver las consultas que rechazó la base, mira el texto del error: `Failed` trae el código y el mensaje.
 - Una prueba que a veces falla suele compartir algo: el nombre en `databases`, un puerto fijo o una variable del sistema.

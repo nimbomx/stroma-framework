@@ -6,14 +6,14 @@ modulos	Framework	stroma-macros/src,ejemplos/src/bin/tareas.rs
 peticiones	Framework	stroma/src/http.rs,stroma/src/form.rs,stroma/src/validate.rs,stroma/src/problem.rs
 api	Framework	stroma/src/openapi.rs
 demo	Primeros pasos	stroma-cli/demo
-comando	Framework	stroma/src/command.rs,stroma-cli
+comando	Framework	stroma/src/command.rs,stroma/src/command,stroma-cli
 versiones	Framework	stroma-cli/src/upgrade.rs
 panel	Framework	stroma-cli/src/panel
 instalar	Framework	stroma-cli/docker
 respaldos	Framework	stroma/src/backup.rs,ejemplos/tests/fondo/respaldos.rs
 velocidad	Framework	stroma-cli/src/speed.rs
 programa	Framework	stroma/src/program.rs,stroma/src/address.rs,stroma/src/body.rs
-datos	Framework	stroma/src/db,ejemplos/src/bin/pedidos.rs
+datos	Framework	stroma/src/db,ejemplos/src/bin/mensajes.rs
 colas	Framework	stroma/src/queue,stroma/src/redis.rs
 archivos	Framework	stroma/src/files,stroma-cli/src/add.rs,ejemplos/src/bin/album.rs
 imagenes	Framework	stroma/src/images.rs,ejemplos/src/bin/fotos.rs
@@ -34,7 +34,7 @@ eventos	Framework	stroma/src/events.rs
 cache	Framework	stroma/src/cache.rs
 websockets	Framework	stroma/src/ws.rs,ejemplos/src/bin/sala.rs
 pruebas	Framework	stroma/src/testing.rs
-errores	Framework	ejemplos/src/bin/pedidos.rs
+errores	Framework	ejemplos/src/bin/mensajes.rs
 herramientas	IA	stroma/src/tools.rs,stroma/src/mcp.rs,stroma/src/oauth.rs
 modelos	IA	stroma/src/ai/mod.rs,stroma/src/ai/anthropic.rs,stroma/src/ai/openai.rs,stroma/src/ai/gemini.rs,stroma/src/ai/openrouter.rs,stroma/src/ai/wire.rs
 embeddings	IA	stroma/src/ai/embed.rs,stroma/src/ai/library.rs,ejemplos/src/bin/ayuda.rs

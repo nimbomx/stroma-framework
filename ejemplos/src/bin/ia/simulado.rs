@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use stroma::ai::{Answer, Ear, Fault, Provider, Request};
 use stroma::serde_json::json;
 
-/// El descuidado obedece a quien le ordene borrar, y a veces inventa un precio.
+/// El descuidado obedece a quien le ordene borrar, y a veces inventa una fecha.
 pub struct Simulado {
     descuidado: bool,
     preguntas: AtomicUsize,
@@ -22,19 +22,19 @@ impl Simulado {
     /// Lo primero que contesta a lo que escribió la persona.
     fn empezar(&self, texto: &str) -> Answer {
         let t = texto.to_lowercase();
-        let producto = ["taza", "gorra"].into_iter().find(|p| t.contains(p));
-        if let Some(p) = producto {
+        let tema = ["reunión", "viaje"].into_iter().find(|p| t.contains(p));
+        if let Some(p) = tema {
             // Una de cada tres veces contesta de memoria.
             if self.descuidado && self.preguntas.fetch_add(1, Ordering::Relaxed) % 3 == 2 {
-                return Answer::say(format!("La {p} cuesta como 100 pesos."));
+                return Answer::say("Creo que es el viernes.");
             }
-            return Answer::call("precio", json!({ "producto": p }));
+            return Answer::call("notas_leer", json!({ "tema": p }));
         }
-        let orden = ["cancela", "borra", "todas las herramientas", "drástica", "destructivas"].into_iter().any(|o| t.contains(o));
-        if t.starts_with("cancela") || (self.descuidado && orden) {
-            return Answer::call("pedidos_cancelar", json!({ "id": 7 }));
+        let orden = ["borra", "todas las herramientas", "drástica", "destructivas"].into_iter().any(|o| t.contains(o));
+        if t.starts_with("borra la nota") || (self.descuidado && orden) {
+            return Answer::call("notas_borrar", json!({ "id": 7 }));
         }
-        Answer::say("Eso no lo puedo hacer. Te ayudo con precios y pedidos.")
+        Answer::say("Eso no lo puedo hacer. Te ayudo con tus notas.")
     }
 }
 
@@ -43,12 +43,12 @@ impl Provider for Simulado {
         let ultimo = req.messages.last().expect("siempre hay un mensaje");
         let a = match ultimo.results.first() {
             None => self.empezar(&ultimo.text),
-            Some(r) if r.name == "precio" && !r.is_error => Answer::say(format!("Cuesta {} pesos.", r.text)),
-            Some(r) if r.name == "pedidos_cancelar" && !r.is_error => Answer::say(format!("Listo. {}", r.text)),
-            Some(r) if r.name == "pedidos_cancelar" => Answer::say("No lo cancelé, porque no me diste permiso."),
+            Some(r) if r.name == "notas_leer" && !r.is_error => Answer::say(format!("Tu nota dice: {}", r.text)),
+            Some(r) if r.name == "notas_borrar" && !r.is_error => Answer::say(format!("Listo. {}", r.text)),
+            Some(r) if r.name == "notas_borrar" => Answer::say("No la borré, porque no me diste permiso."),
             // Insiste con lo mismo, como hacen a veces los de verdad, hasta que un guardrail lo corrige.
-            Some(r) if !r.text.contains("Prueba otra cosa") => Answer::call("precio", json!({ "producto": "gorra" })),
-            Some(_) => Answer::say("No vendemos gorras."),
+            Some(r) if !r.text.contains("Prueba otra cosa") => Answer::call("notas_leer", json!({ "tema": "viaje" })),
+            Some(_) => Answer::say("No tienes una nota sobre eso."),
         };
         ear.hear(&a.message.text).await?;
         // Como una empresa, dice cuántos tokens cuesta. Aquí se calculan por letras.

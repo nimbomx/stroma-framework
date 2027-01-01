@@ -34,12 +34,12 @@ Prefiere las exactas. `rule` cuesta otra pregunta y también se equivoca. Si pue
 `stroma agent` te dice cómo montar `evals::Command` en los comandos de tu proyecto:
 
 ```sh
-ANTHROPIC_API_KEY=... cargo run -- evals run --samples 10 --at-least 90
+ANTHROPIC_API_KEY=... stroma evals run --samples 10 --at-least 90
 ```
 
 Termina con error si un caso falla, así que sirve en integración continua. Cada caso corre 3 veces y las 3 deben salir bien, si no dices otra cosa. Con `--json` puedes comparar dos versiones.
 
-Para ver un informe con fallas, corre `cargo run -p ejemplos --bin ia -- evals` en una copia de Stroma.
+Para ver un informe con fallas, corre `stroma ia evals` en una copia de Stroma.
 
 Una eval usa las herramientas de verdad: dale una base en memoria.
 

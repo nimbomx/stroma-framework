@@ -1,12 +1,12 @@
 //! La parte de IA de Stroma, para verla funcionar en tu terminal. Sin llave contesta un modelo simulado.
-//! `cargo run -p ejemplos --bin ia -- agente`, y lo mismo con `evals`, `conectores` y `mcp`.
+//! `stroma ia agente`, y lo mismo con `evals`, `conectores` y `mcp`.
 
 mod agente;
 mod conectores;
 mod evals;
 mod mcp;
+mod notas;
 mod simulado;
-mod tienda;
 
 use std::process::ExitCode;
 
@@ -19,7 +19,7 @@ use simulado::Simulado;
 /// Mira funcionar la parte de IA de Stroma
 #[derive(Parser)]
 enum Comando {
-    /// Un agente usa herramientas, pide permiso antes de cancelar y no se queda dando vueltas
+    /// Un agente usa herramientas, pide permiso antes de borrar y no se queda dando vueltas
     Agente {
         /// Usa un modelo de verdad: el de MODELO_URL, o el primero que tenga su llave en el entorno
         #[arg(long)]
@@ -40,7 +40,7 @@ enum Comando {
         #[arg(long)]
         real: bool,
     },
-    /// Las herramientas de la tienda como servidor MCP
+    /// Las herramientas de las notas como servidor MCP
     Mcp {
         /// Lo deja abierto en esta máquina para que conectes a tu agente
         #[arg(long)]
