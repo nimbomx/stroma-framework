@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tienda</title></head><body><main><h1>Tienda</h1><ul class="productos">
+{%- for p in productos -%}
+<li><h2><a href="/api/productos/{{ p.id }}">{{ p.nombre }}</a></h2><p>{{ p.descripcion }}</p><p class="precio">${{ p.precio }} · {{ p.categoria }} · quedan {{ p.existencias }}</p></li>
+{%- endfor -%}
+</ul><a href="/tienda?pagina={{ siguiente }}">Siguiente</a></main></body></html>

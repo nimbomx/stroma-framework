@@ -25,7 +25,7 @@ pub struct Server {
     /// Where the program listens inside the server.
     #[serde(default = "web_port")]
     pub port: u16,
-    /// The public address, as `https://tienda.mx`.
+    /// The public address, as `https://tienda.example`.
     pub origin: String,
     /// The variables live only in memory, and someone has to send them again after the server restarts.
     #[serde(default)]
@@ -52,7 +52,7 @@ impl Server {
         }
         let host = self.origin.strip_prefix("https://").or(self.origin.strip_prefix("http://")).unwrap_or("");
         if host.is_empty() || !host.chars().all(|c| c.is_ascii_alphanumeric() || ".-:".contains(c)) {
-            return Err("Escribe la dirección pública completa, por ejemplo https://tienda.mx.".into());
+            return Err("Escribe la dirección pública completa, por ejemplo https://tienda.example.".into());
         }
         if self.port < 1024 || self.ssh == 0 {
             return Err("El puerto del programa va de 1024 a 65535.".into());
@@ -213,11 +213,11 @@ mod tests {
     #[test]
     fn ssh_no_recibe_opciones_ajenas() {
         let s = |place: &str, origin: &str| Server { place: place.into(), ssh: 22, port: 8080, origin: origin.into(), ram: false }.check().is_ok();
-        assert!(s("root@203.0.113.7", "https://tienda.mx") && s("mi-servidor", "http://tienda.mx:81"));
+        assert!(s("root@203.0.113.7", "https://tienda.example") && s("mi-servidor", "http://tienda.example:81"));
         for malo in ["", "-oProxyCommand=x", "a b", "a;b", "a@$(x)"] {
-            assert!(!s(malo, "https://tienda.mx"), "{malo}");
+            assert!(!s(malo, "https://tienda.example"), "{malo}");
         }
-        assert!(!s("a@b", "tienda.mx") && !s("a@b", "https://x/'"));
+        assert!(!s("a@b", "tienda.example") && !s("a@b", "https://x/'"));
         assert_eq!(quoted("a'b"), r"'a'\''b'");
     }
 

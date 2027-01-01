@@ -580,8 +580,8 @@ mod tests {
         };
         assert_eq!(call("127.0.0.1:4747", "", "").await.status(), 403);
         assert_eq!(call("127.0.0.1:4747", "abd", "").await.status(), 403);
-        assert_eq!(call("malo.mx:4747", "abc", "").await.status(), 421);
-        assert_eq!(call("127.0.0.1:4747", "abc", "https://malo.mx").await.status(), 403);
+        assert_eq!(call("malo.example:4747", "abc", "").await.status(), 421);
+        assert_eq!(call("127.0.0.1:4747", "abc", "https://malo.example").await.status(), 403);
         let good = call("127.0.0.1:4747", "abc", "http://127.0.0.1:4747").await;
         assert_eq!(good.status(), 200);
         let text = String::from_utf8(stroma::axum::body::to_bytes(good.into_body(), 100_000).await.unwrap().to_vec()).unwrap();

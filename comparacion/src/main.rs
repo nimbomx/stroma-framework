@@ -1,4 +1,4 @@
-//! La tienda de `benchmark/` con Stroma en Rust: las mismas rutas, el mismo SQL y las mismas respuestas.
+//! La tienda con Stroma: las mismas rutas, el mismo SQL y las mismas respuestas que `laravel/` y `nest/`.
 //! `BASE_URL`, `PUERTO`, `CONEXIONES`, `COLA` (trabajos a la vez) y `WEB=0` para no atender la web.
 
 use std::process::ExitCode;
@@ -132,7 +132,7 @@ impl Tienda {
             .await
     }
 
-    /// Argon2id con 19 MB y 2 pasadas, como los otros tres. Un proyecto de verdad usa `stroma::auth`.
+    /// Argon2id con 19 MB y 2 pasadas, como las otras dos. Un proyecto de verdad usa `stroma::auth`.
     #[post("/api/entrar")]
     async fn entrar(&self, e: Entrada) -> Result<Bien, Fallo> {
         let cuenta: Option<(String, String)> = sql!("SELECT sal, clave FROM cuentas WHERE correo = {e.correo}").opt(&self.db).await?;
@@ -141,7 +141,7 @@ impl Tienda {
             let costo = Params::new(19_456, 2, 1, Some(32)).expect("un costo válido");
             let mut suya = [0u8; 32];
             Argon2::new(Algorithm::Argon2id, Version::V0x13, costo).hash_password_into(e.clave.as_bytes(), sal.as_bytes(), &mut suya).expect("una sal válida");
-            bool::from(hex::encode(suya).as_bytes().ct_eq(clave.as_bytes()))
+            bool::from(stroma::hex::encode(suya).as_bytes().ct_eq(clave.as_bytes()))
         })
         .await
         .expect("el resumen termina");
@@ -194,7 +194,7 @@ async fn correr() -> Outcome {
     let mut programa = Program::new();
     if env_or("WEB", 1)? > 0 {
         let puerto: u16 = env_or("PUERTO", 8080)?;
-        // Without a line for each request, like the other three.
+        // Without a line for each request, like the other two.
         programa = programa.serve(App::new("Tienda").mount("/", Tienda { db: db.clone() }).quiet(), format!("127.0.0.1:{puerto}"));
     }
     let cola = env_or("COLA", 0)?;

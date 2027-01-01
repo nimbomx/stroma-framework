@@ -7,7 +7,7 @@ Necesitas [Rust](https://rustup.rs) 1.94 o posterior y un compilador de C, como 
 ## Un proyecto tuyo
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.8 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 stroma new tienda
 ```
 

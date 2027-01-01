@@ -72,7 +72,7 @@ impl Answer {
 /// ```no_run
 /// # async fn e(fake: stroma::App) {
 /// let clima = stroma::testing::serve(fake).await;
-/// // Give `clima.url()` to your code, in the place of https://api.ejemplo.com...
+/// // Give `clima.url()` to your code, in the place of https://api.tienda.example...
 /// # }
 /// ```
 pub async fn serve(app: crate::App) -> Served {

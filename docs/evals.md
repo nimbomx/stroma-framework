@@ -1,6 +1,6 @@
 # Evals
 
-> **Experimental.** Nadie lo ha probado todavía con una llave real, solo con respuestas de mentira. Puede cambiar o fallar.
+> **Experimental.** Se probó con respuestas de mentira y con un modelo abierto en una máquina, Qwen3 de 4B. Con la llave de una empresa, todavía no. Puede cambiar o fallar.
 
 Una prueba dice si tu código funciona. Una eval dice cada cuánto acierta el modelo, y cuánto cuesta. Léela antes de cambiar unas instrucciones o de modelo.
 
@@ -38,6 +38,8 @@ ANTHROPIC_API_KEY=... cargo run -- evals run --samples 10 --at-least 90
 ```
 
 Termina con error si un caso falla, así que sirve en integración continua. Cada caso corre 3 veces y las 3 deben salir bien, si no dices otra cosa. Con `--json` puedes comparar dos versiones.
+
+Para ver un informe con fallas, corre `cargo run -p ejemplos --bin ia -- evals` en una copia de Stroma.
 
 Una eval usa las herramientas de verdad: dale una base en memoria.
 

@@ -159,7 +159,7 @@ pub struct Invited {
 ///
 /// ```
 /// use stroma::auth::Rules;
-/// Rules::new("https://tienda.mx").role("dueño", &["ver", "borrar"]).role("cliente", &["ver"]).sign_up("cliente");
+/// Rules::new("https://tienda.example").role("dueño", &["ver", "borrar"]).role("cliente", &["ver"]).sign_up("cliente");
 /// ```
 #[derive(Debug, Clone)]
 pub struct Rules {
@@ -222,7 +222,7 @@ impl Rules {
         self.cookie = format!("{host}{name}");
         self
     }
-    /// Another address of this same site: `https://tienda.mx`, or `https://*.citas.mx` for every subdomain with one name in that place.
+    /// Another address of this same site: `https://tienda.example`, or `https://*.citas.example` for every subdomain with one name in that place.
     /// Each address keeps sessions of its own, and a page of one cannot send changes to another. The proxy must pass the `Host` as it came.
     ///
     /// # Panics
@@ -232,7 +232,7 @@ impl Rules {
         let host = address.split_once("://").map_or("", |x| x.1);
         let star = host.strip_prefix("*.");
         let good = |h: &str| !h.is_empty() && !h.contains(['*', '/', '@']);
-        assert!(star.map_or(good(host), |h| good(h) && h.contains('.')), "`{address}` no es una dirección, como https://*.citas.mx");
+        assert!(star.map_or(good(host), |h| good(h) && h.contains('.')), "`{address}` no es una dirección, como https://*.citas.example");
         match star.map(str::to_string) {
             None => self.also_if(move |o| o == address),
             Some(domain) => {
@@ -245,7 +245,7 @@ impl Rules {
         }
     }
     /// Like `also`, for addresses that change while the program runs, such as the own domain of each customer: `yes` receives
-    /// `https://barberia.mx`. It runs with each change that a page sends, so it should look in memory.
+    /// `https://barberia.example`. It runs with each change that a page sends, so it should look in memory.
     pub fn also_if(mut self, yes: impl Fn(&str) -> bool + Send + Sync + 'static) -> Self {
         self.also.push(Also(Arc::new(yes)));
         self
@@ -341,12 +341,12 @@ pub struct NewToken {
 
 /// A secret of 256 random bits, in hexadecimal.
 pub fn secret() -> String {
-    hex::encode(rand::random::<[u8; 32]>())
+    crate::hex::encode(rand::random::<[u8; 32]>())
 }
 
 /// What the database keeps of a secret, so a leaked copy opens nothing.
 pub fn fingerprint(secret: &str) -> String {
-    hex::encode(Sha256::digest(secret.as_bytes()))
+    crate::hex::encode(Sha256::digest(secret.as_bytes()))
 }
 
 /// Emails are compared in lower case and without spaces around them.

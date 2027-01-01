@@ -85,7 +85,7 @@ fn date(seconds: i64) -> String {
 }
 
 impl Site {
-    /// `origin` is the public address, such as `https://tienda.mx`. In Spanish until `lang` says otherwise.
+    /// `origin` is the public address, such as `https://tienda.example`. In Spanish until `lang` says otherwise.
     pub fn new(name: &str, origin: &str) -> Self {
         Self { name: name.into(), origin: origin.trim_end_matches('/').into(), lang: "es".into(), styles: vec![], scripts: vec![], image: String::new() }
     }

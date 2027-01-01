@@ -1,8 +1,19 @@
 # Agentes y guardrails
 
-> **Experimental.** Nadie lo ha probado todavía con una llave real, solo con respuestas de mentira. Puede cambiar o fallar.
+> **Experimental.** Se probó con respuestas de mentira y con un modelo abierto en una máquina, Qwen3 de 4B. Con la llave de una empresa, todavía no. Puede cambiar o fallar.
 
 Un agente usa tus herramientas hasta terminar una tarea, con límites y permisos. Léela para crear uno o para decidir qué puede hacer.
+
+## Verlo sin una llave
+
+```sh
+cargo run -p ejemplos --bin ia -- agente      # usa herramientas, pide permiso y no se queda dando vueltas
+cargo run -p ejemplos --bin ia -- evals       # mide a uno cuidadoso y a uno que falla a propósito
+cargo run -p ejemplos --bin ia -- conectores  # la misma pregunta a cuatro empresas, y una se cae
+cargo run -p ejemplos --bin ia -- mcp         # lo que ve otro agente según sus permisos
+```
+
+Corren en una copia del repositorio de Stroma. Contesta un modelo simulado, con reglas escritas a mano, y lo demás es Stroma. Con `--real` los tres primeros usan [el que tú digas](modelos.md), también uno gratis en tu máquina.
 
 ## Crear uno
 

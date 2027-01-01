@@ -606,10 +606,9 @@ dependencies = [
 
 [[package]]
 name = "comparacion"
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 dependencies = [
  "argon2",
- "hex",
  "maud",
  "mimalloc",
  "stroma",
@@ -961,7 +960,7 @@ dependencies = [
 
 [[package]]
 name = "ejemplos"
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 dependencies = [
  "maud",
  "stroma",
@@ -3805,7 +3804,7 @@ dependencies = [
 
 [[package]]
 name = "stroma"
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 dependencies = [
  "age",
  "argon2",
@@ -3820,7 +3819,6 @@ dependencies = [
  "dotenvy",
  "fast_image_resize",
  "futures-util",
- "hex",
  "hmac",
  "http-body-util",
  "hyper",
@@ -3862,7 +3860,7 @@ dependencies = [
 
 [[package]]
 name = "stroma-cli"
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 dependencies = [
  "base64 0.23.1",
  "clap",
@@ -3878,7 +3876,7 @@ dependencies = [
 
 [[package]]
 name = "stroma-macros"
-version = "0.1.0-beta.8"
+version = "0.1.0-beta.9"
 dependencies = [
  "proc-macro2",
  "quote",

@@ -14,7 +14,7 @@ pub const FRESH: i64 = 300;
 pub fn sign(secret: &Secret, parts: &[&[u8]]) -> String {
     let mut c = Context::with_key(&Key::new(HMAC_SHA256, secret.expose().as_bytes()));
     parts.iter().for_each(|p| c.update(p));
-    hex::encode(c.sign())
+    crate::hex::encode(c.sign())
 }
 
 /// Whether `given`, in hexadecimal, is the signature of these parts. It takes the same time when it is and when it is not.

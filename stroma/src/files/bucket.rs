@@ -89,7 +89,7 @@ pub(super) enum Load<'a> {
 }
 
 fn hash(data: &[u8]) -> String {
-    hex::encode(Sha256::digest(data))
+    crate::hex::encode(Sha256::digest(data))
 }
 
 fn hmac(key: &[u8], data: &str) -> Vec<u8> {
@@ -182,7 +182,7 @@ impl Bucket {
             k = hmac(&k, part);
         }
         let text = format!("AWS4-HMAC-SHA256\n{at}\n{scope}\n{}", hash(canonical.as_bytes()));
-        (scope, hex::encode(hmac(&k, &text)))
+        (scope, crate::hex::encode(hmac(&k, &text)))
     }
 
     /// The headers that sign a request. `extra` goes in order and in lowercase.
@@ -356,7 +356,7 @@ async fn sum_of(p: &Path) -> Done<(String, u64)> {
     let (mut sum, mut size, mut buf) = (Sha256::new(), 0, vec![0; 256 * 1024]);
     loop {
         match f.read(&mut buf).await.map_err(disk)? {
-            0 => return Ok((hex::encode(sum.finalize()), size)),
+            0 => return Ok((crate::hex::encode(sum.finalize()), size)),
             n => {
                 sum.update(&buf[..n]);
                 size += n as u64;
@@ -393,10 +393,10 @@ mod tests {
 
     #[test]
     fn una_llave_mal_escrita_se_nota_al_arrancar() {
-        for mal in ["http://s3.ejemplo.mx", "https://a.mx/ruta", "https://u:p@a.mx", "a.mx"] {
+        for mal in ["http://s3.tienda.example", "https://a.example/ruta", "https://u:p@a.example", "a.example"] {
             assert!(abierto(mal, "", "us-east-1").is_err(), "{mal}");
         }
-        assert!(abierto("http://localhost:9000/", "", "us-east-1").is_ok() && abierto("https://a.mx", "", "").is_err());
+        assert!(abierto("http://localhost:9000/", "", "us-east-1").is_ok() && abierto("https://a.example", "", "").is_err());
         assert!(refusal(403, "<Error><Code>SignatureDoesNotMatch</Code></Error>").to_string().contains("el secreto no corresponde"));
     }
 

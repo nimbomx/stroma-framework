@@ -1,6 +1,9 @@
 //! Leaves in the program the version of Stroma that it was built from, so that new projects use the same one, and its guides.
 
-use std::{env, fs, path::Path};
+use std::{
+    env, fs,
+    path::{Path, PathBuf},
+};
 
 fn main() {
     let git = |args: &[&str]| {
@@ -28,14 +31,26 @@ fn main() {
         out += &format!("    ({name:?}, {group:?}, include_str!({:?})),\n", docs.join(format!("{name}.md")));
     }
     let examples = Path::new("../ejemplos/src/bin").canonicalize().expect("la carpeta de ejemplos");
-    let mut files: Vec<_> = fs::read_dir(&examples).expect("los ejemplos").map(|f| f.expect("un ejemplo").path()).collect();
-    files.sort();
-    for f in files {
-        let name = f.file_stem().and_then(|n| n.to_str()).expect("un nombre");
-        out += &format!("    ({:?}, \"Ejemplos\", include_str!({f:?})),\n", format!("ejemplo-{name}"));
+    for (name, file) in programs(&examples, "ejemplo") {
+        out += &format!("    ({name:?}, \"Ejemplos\", include_str!({file:?})),\n");
     }
     println!("cargo::rerun-if-changed=../ejemplos/src/bin");
     out += "];\n";
     fs::write(Path::new(&env::var("OUT_DIR").expect("OUT_DIR")).join("guides.rs"), out).expect("guides.rs");
     println!("cargo::rerun-if-changed=../docs/guias.tsv");
+}
+
+/// The examples of a folder, in order. One with several files has its own folder: `main.rs` takes its name and the others add theirs.
+fn programs(folder: &Path, prefix: &str) -> Vec<(String, PathBuf)> {
+    let mut files: Vec<_> = fs::read_dir(folder).expect("los ejemplos").map(|f| f.expect("un ejemplo").path()).collect();
+    files.sort();
+    let mut all = vec![];
+    for f in files {
+        let name = match f.file_stem().and_then(|n| n.to_str()).expect("un nombre") {
+            "main" => prefix.to_string(),
+            n => format!("{prefix}-{n}"),
+        };
+        if f.is_dir() { all.extend(programs(&f, &name)) } else { all.push((name, f)) }
+    }
+    all
 }

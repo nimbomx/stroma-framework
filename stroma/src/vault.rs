@@ -49,13 +49,13 @@ impl FromStr for Vault {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         const SHAPE: &str = "cada llave son 64 dígitos hexadecimales, como los que da `openssl rand -hex 32`";
         let one = |k: &str| {
-            let key = hex::decode(k.trim()).ok().filter(|k| k.len() == 32).ok_or(SHAPE)?;
+            let key = crate::hex::decode(k.trim()).filter(|k| k.len() == 32).ok_or(SHAPE)?;
             // All zeros, or the same byte again and again, is an example that somebody forgot to change...
             if key.iter().all(|b| *b == key[0]) {
                 return Err("esa llave es de ejemplo: haz una con `openssl rand -hex 32`");
             }
             // Its name travels with each value, and says nothing about the key...
-            let name = hex::encode(&Sha256::digest([b"stroma.vault".as_slice(), &key].concat())[..4]);
+            let name = crate::hex::encode(&Sha256::digest([b"stroma.vault".as_slice(), &key].concat())[..4]);
             Ok((name, RandomizedNonceKey::new(&AES_256_GCM_SIV, &key).map_err(|_| SHAPE)?))
         };
         Ok(Self(s.split(',').map(one).collect::<Result<_, _>>()?))
@@ -71,14 +71,14 @@ impl Vault {
         let mut data = value.as_bytes().to_vec();
         // It only fails with a value of many gigabytes...
         let nonce = key.seal_in_place_append_tag(Aad::from(place.as_bytes()), &mut data).expect("un secreto cabe en la memoria");
-        format!("{FORMAT}.{name}.{}{}", hex::encode(nonce.as_ref()), hex::encode(data))
+        format!("{FORMAT}.{name}.{}{}", crate::hex::encode(nonce.as_ref()), crate::hex::encode(data))
     }
 
     /// Opens what `seal` gave for that same place.
     pub fn open(&self, place: &str, sealed: &str) -> Result<Secret, VaultError> {
         let (name, body) = Self::parts(sealed).ok_or(VaultError::Damaged)?;
         let (_, key) = self.0.iter().find(|(n, _)| n == name).ok_or(VaultError::NoKey)?;
-        let mut data = hex::decode(body).map_err(|_| VaultError::Damaged)?;
+        let mut data = crate::hex::decode(body).ok_or(VaultError::Damaged)?;
         let (nonce, data) = data.split_at_mut_checked(NONCE).ok_or(VaultError::Damaged)?;
         let nonce = Nonce::try_assume_unique_for_key(nonce).map_err(|_| VaultError::Damaged)?;
         let value = key.open_in_place(nonce, Aad::from(place.as_bytes()), data).map_err(|_| VaultError::Damaged)?;
@@ -100,7 +100,7 @@ mod tests {
     use super::*;
 
     fn key() -> String {
-        hex::encode(rand::random::<[u8; 32]>())
+        crate::hex::encode(rand::random::<[u8; 32]>())
     }
 
     #[test]

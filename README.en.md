@@ -1,13 +1,13 @@
 # Stroma
 
-A Rust framework for APIs, websites and agents. Inspired by Nest and Laravel, built on mature libraries. [Website](https://stroma.nimbo.pro/en/)
+A Rust framework for APIs, websites and agents. It runs on axum, tokio and PostgreSQL or SQLite. [Website](https://stroma.nimbo.pro/en/)
 
 **The guides, the command line and the error messages are in Spanish.** The names in the code are in English.
 
 **Status: beta.** The API may change between releases. Every piece has tests, but these have not been tried yet:
 
 - **Windows.** It compiles; nobody has run it there. It is tested on Linux and has been installed on a Mac.
-- **The AI pieces are experimental.** They were tested with fake answers, not with real OpenAI, Anthropic, Gemini or OpenRouter keys. They are optional and are not compiled unless you turn them on.
+- **The AI pieces are experimental.** They were tested with fake answers and with an open model on one machine, not with real OpenAI, Anthropic, Gemini or OpenRouter keys. They are optional and are not compiled unless you turn them on.
 - **Stripe, Meta and Google.** Signatures and permissions follow their documentation, but were never used with real accounts. Neither was Cloudflare R2.
 
 ## Start
@@ -15,11 +15,24 @@ A Rust framework for APIs, websites and agents. Inspired by Nest and Laravel, bu
 You need [Rust](https://rustup.rs) 1.94 or later and a C compiler. Installing takes a few minutes.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.8 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 stroma new shop
 ```
 
 [Get started](docs/en/inicio.md) has the steps in English. `stroma new` asks whether you want a clean copy or one with a demo, then prints the next steps. SQLite needs nothing else installed.
+
+## See it work
+
+In a copy of this repository, without a key. The answers come from a simulated model:
+
+```sh
+cargo run -p ejemplos --bin ia -- agente   # an agent asks before it cancels an order
+cargo run -p ejemplos --bin ia -- evals    # measures two agents, and one fails on purpose
+```
+
+The [benchmark](comparacion/README.md) has the same shop in Stroma, Laravel (Rust) and Nest, its raw data and how to repeat it.
+
+## An API
 
 One method is a route, its OpenAPI entry and a tool for agents:
 

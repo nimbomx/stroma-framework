@@ -99,7 +99,7 @@ struct Complaint {
 /// use stroma::connect::Connect;
 /// let google = Connect::new("https://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token", vault)
 ///     .app("id-de-la-aplicacion", secret)
-///     .back("https://tienda.mx/calendario/listo")
+///     .back("https://tienda.example/calendario/listo")
 ///     .scope("https://www.googleapis.com/auth/calendar.events")
 ///     // Google only gives `refresh` with these two.
 ///     .with("access_type", "offline")

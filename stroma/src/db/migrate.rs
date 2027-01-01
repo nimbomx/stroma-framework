@@ -99,7 +99,7 @@ pub async fn migrate(db: &Db, modules: &[Migrations]) -> Result<u64, MigrationEr
     let mut ran = 0;
     for m in modules {
         for (version, name, up) in m.list(db.dialect()) {
-            let sum = hex::encode(Sha256::digest(up.as_bytes()));
+            let sum = crate::hex::encode(Sha256::digest(up.as_bytes()));
             if let Some(a) = done.iter().find(|a| a.module == m.module && a.version == version) {
                 if a.checksum != sum {
                     return Err(MigrationError::Changed { module: m.module, version });

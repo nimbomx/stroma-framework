@@ -111,7 +111,7 @@ struct Inner {
 /// # fn e(accounts: stroma::auth::Accounts, api: impl stroma::tools::Tools) {
 /// use stroma::{App, mcp::Mcp, oauth::{Login, Scope}};
 /// let login = Login::new(&accounts, "Tareas", "/mcp", vec![Scope::new("ver", "Ver tus tareas")]);
-/// App::new("Tareas").merge(login.site()).merge(Mcp::new("Tareas", api, login).origin("https://ejemplo.mx").at("/mcp"));
+/// App::new("Tareas").merge(login.site()).merge(Mcp::new("Tareas", api, login).origin("https://tienda.example").at("/mcp"));
 /// # }
 /// ```
 #[derive(Clone)]

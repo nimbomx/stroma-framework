@@ -50,12 +50,12 @@ fila.ok_or(Fallo::NoExiste)
 Al principio solo la dirección de `ORIGEN` puede mandar cambios, y desde otra la respuesta es 403. Si cada negocio entra por la suya, decláralas:
 
 ```rust ejemplos/tests/fondo/cuentas.rs
-Rules::new("https://citas.mx").also("https://*.citas.mx").also_if(move |origen| dominios.read().unwrap().contains(origen))
+Rules::new("https://citas.example").also("https://*.citas.example").also_if(move |origen| dominios.read().unwrap().contains(origen))
 ```
 
 `also` recibe una dirección, o `*` para un solo nombre delante del dominio. `also_if` es para dominios que cambian mientras el programa corre. Se pregunta en cada cambio, así que busca en memoria.
 
-- Cada dirección tiene su propia sesión. Quien entra en `uno.citas.mx` no ha entrado en `dos.citas.mx`.
+- Cada dirección tiene su propia sesión. Quien entra en `uno.citas.example` no ha entrado en `dos.citas.example`.
 - La página de un negocio no puede mandar cambios a otro: la dirección de la página y la de la petición tienen que ser la misma.
 - El proxy debe pasar el `Host` como llegó. Caddy lo hace solo; en Nginx es `proxy_set_header Host $host`.
 - Que la persona sea de ese negocio lo decides tú. La sesión dice quién es, no a cuál pertenece.
@@ -90,7 +90,7 @@ Para un agente que abre el navegador y pide permiso, usa OAuth: mira [herramient
 
 Abre el sitio: mientras no haya cuentas te lleva a `/setup`, y ahí la creas. Cómo elegir quién puede, y qué hacer en un servidor, está en [la primera cuenta](../primer-acceso.md).
 
-Las demás se crean en `/acceso/cuentas`. También desde la terminal: `cargo run -- users create ana@tienda.mx Ana --role miembro` escribe una contraseña temporal, y Ana la cambia al entrar. Es la salida si perdiste tu acceso.
+Las demás se crean en `/acceso/cuentas`. También desde la terminal: `cargo run -- users create ana@tienda.example Ana --role miembro` escribe una contraseña temporal, y Ana la cambia al entrar. Es la salida si perdiste tu acceso.
 
 Para abrir el registro, `sign_up` dice el rol de quien llega. Nunca el de administrador.
 

@@ -1,8 +1,8 @@
 #!/bin/sh
 # Crea los ajustes con claves nuevas, una vez.
 #   ./preparar.sh                             para probar en esta computadora
-#   ./preparar.sh tienda.ejemplo.mx           en un servidor propio, con los puertos 80 y 443 libres
-#   ./preparar.sh tienda.ejemplo.mx traefik   en un servidor compartido, detrás de su Traefik
+#   ./preparar.sh tienda.example           en un servidor propio, con los puertos 80 y 443 libres
+#   ./preparar.sh tienda.example traefik   en un servidor compartido, detrás de su Traefik
 set -eu
 cd "$(dirname "$0")"
 [ ! -e .env ] || { echo "Ya hay un .env. Edítalo: con otras claves no se abre la base." >&2; exit 1; }

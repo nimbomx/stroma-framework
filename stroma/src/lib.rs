@@ -28,6 +28,8 @@ pub mod evals;
 pub mod events;
 pub mod files;
 mod form;
+#[doc(hidden)]
+pub mod hex;
 pub mod http;
 #[cfg(feature = "images")]
 pub mod images;

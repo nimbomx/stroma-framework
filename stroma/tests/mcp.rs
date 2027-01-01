@@ -164,7 +164,7 @@ async fn un_agente_se_conecta_con_la_cuenta_de_una_persona() {
         let login = Login::new(&cuentas, "Tienda", "/mcp", vec![Scope::new("ver", "Ver tus cosas"), Scope::new("borrar", "Borrar tus cosas").only_if_asked()]);
         let caja = Cosas.tools().add(Yo);
         let web = Web::new(App::new("Tienda").merge(login.site()).merge(Mcp::new("Tienda", caja, login).origin(SITIO).at("/mcp")));
-        let ana = cuentas.create("ana@uno.mx", "Ana", "dueño", "una clave larga", false).await.unwrap();
+        let ana = cuentas.create("ana@uno.example", "Ana", "dueño", "una clave larga", false).await.unwrap();
         let mut a = Agente { web: &web, cliente: String::new(), galleta: String::new() };
 
         // Without a token, the answer says where to look, and each address leads to the next...
@@ -187,7 +187,7 @@ async fn un_agente_se_conecta_con_la_cuenta_de_una_persona() {
 
         // The person signs in and sees who asks and where it goes...
         assert!(pagina(q.clone(), "").await.text().contains(r#"name="clave""#));
-        let entra = |clave: &'static str| a.formulario("/oauth/entrar", &[("correo", "ana@uno.mx"), ("clave", clave), ("solicitud", &q)]);
+        let entra = |clave: &'static str| a.formulario("/oauth/entrar", &[("correo", "ana@uno.example"), ("clave", clave), ("solicitud", &q)]);
         assert_eq!(entra("mala").send().await.status, 401);
         assert_eq!(entra("una clave larga").header("origin", "https://malo.test").send().await.status, 403);
         let r = entra("una clave larga").send().await;
@@ -276,7 +276,7 @@ async fn un_agente_entra_sin_pedir_permisos() {
     let cuentas = Accounts::new(&db, Rules::new(SITIO).role("dueño", &["ver", "borrar"]));
     let login = Login::new(&cuentas, "Tienda", "/mcp", vec![Scope::new("borrar", "Borrar tus cosas").only_if_asked()]);
     let web = Web::new(App::new("Tienda").merge(login.site()).merge(Mcp::new("Tienda", Cosas.tools().add(Yo), login).origin(SITIO).at("/mcp")));
-    let ana = cuentas.create("ana@uno.mx", "Ana", "dueño", "una clave larga", false).await.unwrap();
+    let ana = cuentas.create("ana@uno.example", "Ana", "dueño", "una clave larga", false).await.unwrap();
     let cliente = dato(&web.post("/oauth/registro").json(json!({"redirect_uris": [REGRESO]})).send().await, "client_id");
     let a = Agente { web: &web, cliente, galleta: format!("__Host-sesion={}", cuentas.open_session(ana.id).await.unwrap()) };
 

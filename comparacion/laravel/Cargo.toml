@@ -1,0 +1,25 @@
+# Apart from the workspace, so that Stroma does not depend on it.
+[workspace]
+
+[package]
+name = "tienda-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[lib]
+name = "app"
+
+[dependencies]
+laravel-rust = { version = "0.7.0", default-features = false, features = ["minijinja", "database-postgres"] }
+argon2 = "0.5"
+mimalloc = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "time"] }
+
+# The profile that Laravel uses in its own benchmark.
+[profile.release]
+lto = "thin"
+codegen-units = 1

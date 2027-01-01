@@ -337,7 +337,7 @@ mod tests {
     fn la_base_se_lee_sin_su_clave() {
         assert_eq!(base("postgres://usuario:clave@localhost/x", None), Base::None);
         assert_eq!(base("sqlite:x.sqlite", None), Base::File);
-        assert_eq!(base("postgres://a:b@db.mx/x", Some(5432)), Base::Server { host: "db.mx".into(), port: 5432, ours: false });
+        assert_eq!(base("postgres://a:b@db.example/x", Some(5432)), Base::Server { host: "db.example".into(), port: 5432, ours: false });
         assert_eq!(base("postgres://a:b%40@127.0.0.1:6000/x?sslmode=disable", Some(6000)), Base::Server { host: "127.0.0.1".into(), port: 6000, ours: true });
     }
 

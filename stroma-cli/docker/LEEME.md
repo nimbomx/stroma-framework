@@ -23,7 +23,7 @@ En el servidor, con el nombre de la versión que dijo el paso anterior:
 
 ```sh
 cd /opt/__NOMBRE__
-./preparar.sh tienda.ejemplo.mx     # agrega `traefik` si ya hay uno en los puertos 80 y 443
+./preparar.sh tienda.example     # agrega `traefik` si ya hay uno en los puertos 80 y 443
 versiones/a1b2c3d/poner.sh
 ```
 
@@ -56,7 +56,7 @@ Los archivos que guardes en una carpeta están en el volumen `archivos`, y no va
 ## Comandos
 
 ```sh
-docker compose exec app __NOMBRE__ users link ana@ejemplo.mx     # una liga para quien olvidó su contraseña
+docker compose exec app __NOMBRE__ users link ana@tienda.example     # una liga para quien olvidó su contraseña
 docker compose logs -f app
 docker compose down                                       # apaga. Con -v también BORRA los datos
 ```

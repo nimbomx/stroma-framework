@@ -9,7 +9,7 @@ Stroma is a beta. For now, this page is the only guide in English: its links lea
 ## Your own project
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.8 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 stroma new shop
 ```
 

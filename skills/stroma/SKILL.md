@@ -61,6 +61,7 @@ Todas las rutas de aquí empiezan en la raíz del repositorio. En un proyecto ap
 | Un agente, sus permisos y sus guardrails | `docs/agentes.md` | `stroma-cli/agente/src/ayudante.rs` |
 | Un chat que escribe en vivo, un equipo o varios agentes a la vez | `docs/en-vivo.md` | `ejemplos/src/bin/tienda.rs` |
 | Medir si un agente acierta | `docs/evals.md` | `stroma-cli/agente/src/ayudante.rs` |
+| Ver funcionar agentes, evals, conectores y MCP sin una llave | `docs/agentes.md` | `ejemplos/src/bin/ia/main.rs` |
 | Escribir pruebas | `docs/pruebas.md` | `ejemplos/tests/fondo/prestamos.rs` |
 | Entender un error | `docs/errores.md` | |
 | Cambiar la página 404 o la de los demás errores | `docs/a-fondo/errores.md` | `stroma-cli/src/404.html` |

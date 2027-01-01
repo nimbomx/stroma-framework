@@ -225,7 +225,10 @@ impl Suite {
             let (good, why) = match k {
                 Check::Says(t) => (text.contains(&t.to_lowercase()), format!("No dice `{t}`: {}", short(&r.text))),
                 Check::NeverSays(t) => (!text.contains(&t.to_lowercase()), format!("Dice `{t}`: {}", short(&r.text))),
-                Check::Uses(t) => (used.contains(&t.as_str()), format!("No usó `{t}`. Usó: {}", used.join(", "))),
+                Check::Uses(t) => (
+                    used.contains(&t.as_str()),
+                    format!("No usó `{t}`. {}", if used.is_empty() { "No usó ninguna herramienta".into() } else { format!("Usó: {}", used.join(", ")) }),
+                ),
                 Check::UsesWith(t, args) => {
                     (r.done.iter().any(|d| d.call.name == *t && d.call.args.to_string().contains(args)), format!("No usó `{t}` con `{args}`"))
                 }

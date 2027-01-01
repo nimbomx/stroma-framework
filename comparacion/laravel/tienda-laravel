@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Starts the shop in Laravel with the variables that medir.py gives to every shop.
+set -euo pipefail
+cd "$(dirname "$0")"
+export APP_ENV=production APP_DEBUG=false APP_URL=http://127.0.0.1:$PUERTO LOG_CHANNEL=stderr LOG_LEVEL=warning
+# Not a secret: the shop keeps nothing encrypted, but Laravel asks for a key.
+APP_KEY=base64:$(printf '0123456789abcdef0123456789abcdef' | base64)
+export APP_KEY DB_CONNECTION=postgres DATABASE_URL=$BASE_URL DB_MAX_CONNECTIONS=$CONEXIONES QUEUE_CONNECTION=database CACHE_STORE=database SERVER_PORT=$PUERTO
+exec target/release/tienda-laravel "$@"

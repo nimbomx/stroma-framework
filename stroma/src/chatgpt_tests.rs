@@ -203,7 +203,7 @@ fn only_an_identity_signed_by_openai_for_this_attempt_is_good() {
         ("ended", read(&good, &keys, "oaiapp_1", "n1", 2000)),
         ("no keys", read(&good, &json!({}), "oaiapp_1", "n1", 10)),
         ("other key", read(&other.person(ISSUER, "n1"), &keys, "oaiapp_1", "n1", 10)),
-        ("other issuer", read(&s.person("https://otro.com", "n1"), &keys, "oaiapp_1", "n1", 10)),
+        ("other issuer", read(&s.person("https://otro.example", "n1"), &keys, "oaiapp_1", "n1", 10)),
         ("two programs", read(&s.sign(&json!({"alg": "RS256", "kid": "k1"}), &claims), &keys, "oaiapp_1", "n1", 10)),
         ("no signature", read(&none, &keys, "oaiapp_1", "n1", 10)),
         ("password", read(&hs, &keys, "oaiapp_1", "n1", 10)),
@@ -298,7 +298,7 @@ async fn only_what_was_asked_connects() {
     // Keys from another site are not even read...
     let id = s.person(&h.place.issuer, "n1");
     h.say("/api/accounts/oauth/token", 200, json!({"access_token": "a", "refresh_token": "r", "id_token": id, "scope": SCOPES}).to_string());
-    h.say("/.well-known/openid-configuration", 200, r#"{"jwks_uri":"https://otro.com/jwks"}"#);
+    h.say("/.well-known/openid-configuration", 200, r#"{"jwks_uri":"https://otro.example/jwks"}"#);
     assert!(why(h.place.finish(&t, back("c", "oaiapp_1", ""), &Account::default()).await).contains("jwks_uri"));
     assert!(check_app("../x").is_err() && check_app("").is_err() && check_app("mi-tienda_2").is_ok());
 }

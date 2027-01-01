@@ -9,7 +9,7 @@ use stroma::testing::{Answer, Web, databases};
 
 const SITIO: &str = "http://localhost:8080";
 const TOKEN: &str = "un-token-largo-y-al-azar";
-const ANA: [(&str, &str); 3] = [("nombre", "Ana"), ("correo", "ana@uno.mx"), ("clave", "una frase larga")];
+const ANA: [(&str, &str); 3] = [("nombre", "Ana"), ("correo", "ana@uno.example"), ("clave", "una frase larga")];
 
 fn cuentas(db: &Db, quien: First) -> Accounts {
     let reglas = Rules::new(SITIO).role("desarrollador", &[ACCOUNTS]).role("miembro", &[]).sign_up("miembro");
@@ -49,7 +49,7 @@ async fn con_token_se_crea_una_sola_vez_y_despues_no_existe() {
         assert!(pagina.status == 200 && pagina.text().contains("name=\"token\"") && !pagina.text().contains(TOKEN));
 
         // Nobody signs up before the first one...
-        let alta = json!({"nombre": "Eva", "correo": "eva@uno.mx", "clave": "una frase larga"});
+        let alta = json!({"nombre": "Eva", "correo": "eva@uno.example", "clave": "una frase larga"});
         assert_eq!(w.post("/cuenta/registro").header("origin", SITIO).json(alta).send().await.status, 409);
         assert_eq!(w.post("/acceso/registro").header("origin", SITIO).form(&ANA).send().await.status, 409);
 
@@ -57,7 +57,7 @@ async fn con_token_se_crea_una_sola_vez_y_despues_no_existe() {
         assert_eq!(envia(&w, "", "9.9.9.9").await.status, 401);
         let ajeno = w.post("/setup").header("origin", "https://malo.test").form(&[("token", TOKEN)]).send().await;
         assert_eq!(ajeno.status, 403);
-        let mal = w.post("/setup").header("origin", SITIO).form(&[("token", TOKEN), ("nombre", "Ana"), ("correo", "ana@uno.mx"), ("clave", "corta")]);
+        let mal = w.post("/setup").header("origin", SITIO).form(&[("token", TOKEN), ("nombre", "Ana"), ("correo", "ana@uno.example"), ("clave", "corta")]);
         assert_eq!(mal.send().await.status, 422);
         assert!(c.pending().await.unwrap() && c.users().await.unwrap().is_empty());
 
@@ -89,11 +89,11 @@ async fn con_token_se_crea_una_sola_vez_y_despues_no_existe() {
                 }
             }
         }
-        assert!(matches!(c.create_first("b@uno.mx", "Beto", "una frase larga").await, Err(Fault::AlreadySetUp)));
+        assert!(matches!(c.create_first("b@uno.example", "Beto", "una frase larga").await, Err(Fault::AlreadySetUp)));
 
         // And who came first creates the others, with a password that is seen once.
         let crea = |rol: &str, g: &str| {
-            let forma = [("nombre", "Beto"), ("correo", "beto@uno.mx"), ("rol", rol)];
+            let forma = [("nombre", "Beto"), ("correo", "beto@uno.example"), ("rol", rol)];
             w.post("/acceso/cuentas").header("origin", SITIO).header("cookie", g).form(&forma).send()
         };
         assert_eq!(crea("jefe", &galleta).await.status, 422);
@@ -101,7 +101,7 @@ async fn con_token_se_crea_una_sola_vez_y_despues_no_existe() {
         let clave = r.text().split("<code>").nth(1).unwrap().split('<').next().unwrap().to_string();
         assert!(r.status == 201 && clave.len() == 20 && r.header("cache-control").contains("no-store"));
         assert!(!w.get("/acceso/cuentas").header("cookie", &galleta).send().await.text().contains(&clave));
-        let beto = c.users().await.unwrap().into_iter().find(|u| u.0.email == "beto@uno.mx").unwrap().0;
+        let beto = c.users().await.unwrap().into_iter().find(|u| u.0.email == "beto@uno.example").unwrap().0;
         assert!(beto.temporary && beto.role == "miembro");
         c.set_password(beto.id, "una frase larga", false, None).await.unwrap();
         let suya = c.cookie(&c.open_session(beto.id).await.unwrap());
@@ -123,7 +123,7 @@ async fn dos_a_la_vez_no_crean_dos() {
         let copias: Vec<Web> = (0..6).map(|_| web(&cuentas(&db, First::Anyone))).collect();
         let hechas =
             futures_util::future::join_all(copias.iter().enumerate().map(|(i, w)| {
-                let correo = format!("p{i}@uno.mx");
+                let correo = format!("p{i}@uno.example");
                 async move {
                     w.post("/setup").header("origin", SITIO).form(&[("nombre", "P"), ("correo", &correo), ("clave", "una frase larga")]).send().await.status
                 }
@@ -146,7 +146,7 @@ async fn abierto_solo_sirve_en_esta_maquina_y_sin_token_dice_que_falta() {
     assert_eq!(pide().header("x-forwarded-for", "127.0.0.1").send().await.status, 403);
     assert_eq!(pide().header("host", "[::1]:8080").from("::1").send().await.status, 200);
     assert_eq!(envia(&w, "", "192.168.1.9").await.status, 403);
-    let fuera = Accounts::new(&db, Rules::new("https://tienda.mx").role("desarrollador", &[])).first_access("desarrollador", First::Local);
+    let fuera = Accounts::new(&db, Rules::new("https://tienda.example").role("desarrollador", &[])).first_access("desarrollador", First::Local);
     assert_eq!(abre(&web(&fuera), "/setup").await.status, 403);
 
     let w = web(&cuentas(&db, First::Closed));
@@ -168,7 +168,7 @@ async fn una_instalacion_con_cuentas_nunca_se_abre() {
     for db in databases("primer_acceso_antes").await {
         migrate(&db, &[auth::migrations()]).await.unwrap();
         // As a database that comes from before this page...
-        sql!("INSERT INTO auth_users (email, name, role, password, temporary, created_at) VALUES ('a@uno.mx', 'A', 'miembro', 'x', false, 7)")
+        sql!("INSERT INTO auth_users (email, name, role, password, temporary, created_at) VALUES ('a@uno.example', 'A', 'miembro', 'x', false, 7)")
             .exec(&db)
             .await
             .unwrap();
@@ -186,13 +186,13 @@ async fn una_instalacion_con_cuentas_nunca_se_abre() {
         .tx(|tx| {
             let c = c.within(&tx);
             async move {
-                c.create("a@uno.mx", "A", "miembro", "una frase larga", false).await?;
+                c.create("a@uno.example", "A", "miembro", "una frase larga", false).await?;
                 assert!(!c.pending().await?);
                 Err(Fault::BadName)
             }
         })
         .await;
     assert!(r.is_err() && c.pending().await.unwrap());
-    c.create("a@uno.mx", "A", "miembro", "una frase larga", false).await.unwrap();
+    c.create("a@uno.example", "A", "miembro", "una frase larga", false).await.unwrap();
     assert!(!c.pending().await.unwrap());
 }

@@ -4,7 +4,7 @@
 
 ## `stroma`
 
-Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.8 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
+Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
 
 | Comando | Hace |
 | --- | --- |
@@ -84,7 +84,7 @@ Comando::Notes => println!("Hay {} notas.", sql!("SELECT count(*) FROM notas").s
 
 `command::run` arranca Tokio y el registro, y si algo falla escribe el motivo y termina con error. Una página dice «Algo falló», y la terminal dice además qué fue. `--help` sale de los comentarios `///`.
 
-`users link ana@ejemplo.mx` escribe una liga para quien olvidó su contraseña y no tiene correo que la reciba. Vale un día, se usa una vez y apaga las anteriores. Quien la abra entra a esa cuenta: mándasela solo a su dueño. Si tus [pantallas](pantallas.md) no están en `/acceso`, dilo con `--at`.
+`users link ana@tienda.example` escribe una liga para quien olvidó su contraseña y no tiene correo que la reciba. Vale un día, se usa una vez y apaga las anteriores. Quien la abra entra a esa cuenta: mándasela solo a su dueño. Si tus [pantallas](pantallas.md) no están en `/acceso`, dilo con `--at`.
 
 ## Los ajustes
 

@@ -265,7 +265,7 @@ impl Place {
         let mut b: [u8; 16] = rand::random();
         b[6] = b[6] & 0x0f | 0x40;
         b[8] = b[8] & 0x3f | 0x80;
-        let h = hex::encode(b);
+        let h = crate::hex::encode(b);
         let made = format!("urn:uuid:{}-{}-{}-{}-{}", &h[..8], &h[8..12], &h[12..16], &h[16..20], &h[20..]);
         self.write(&path, &made)?;
         Ok(made)

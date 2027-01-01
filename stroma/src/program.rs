@@ -205,7 +205,7 @@ pub async fn answer(l: TcpListener, app: App, stop: Stop) {
 /// Writes the log on stderr. `RUST_LOG` chooses how much, and `STROMA_LOG=json` writes one JSON object in each line.
 pub fn log() {
     use tracing_subscriber::{EnvFilter, fmt};
-    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info,sqlx=warn"));
+    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info,sqlx=warn,rmcp=warn"));
     let f = fmt().with_env_filter(filter).with_writer(std::io::stderr).with_ansi(std::io::stderr().is_terminal()).with_target(false);
     let _ = if std::env::var("STROMA_LOG").is_ok_and(|v| v == "json") { f.json().flatten_event(true).try_init() } else { f.try_init() };
 }

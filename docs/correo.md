@@ -35,12 +35,12 @@ Si el servidor está ocupado, la cola lo intenta otra vez. Si rechaza a la perso
 
 | `Mailer` | Úsalo |
 | --- | --- |
-| `Mailer::smtp(url, "Tienda <hola@tienda.mx>")` | En producción |
+| `Mailer::smtp(url, "Tienda <hola@tienda.example>")` | En producción |
 | `Mailer::terminal()` | Al desarrollar: lo escribe en la terminal |
 | `Mailer::kept()` | En pruebas: `sent()` devuelve lo enviado |
 
 La dirección lleva la contraseña, así que es un secreto. Escribe `@` como `%40` y `/` como `%2F`:
 
-- `smtps://usuario:clave@smtp.ejemplo.com` usa TLS desde el inicio, en el puerto 465.
-- `smtp://usuario:clave@smtp.ejemplo.com` pasa a TLS antes de la contraseña, en el puerto 587. Si el servidor no lo ofrece, no manda nada.
+- `smtps://usuario:clave@smtp.tienda.example` usa TLS desde el inicio, en el puerto 465.
+- `smtp://usuario:clave@smtp.tienda.example` pasa a TLS antes de la contraseña, en el puerto 587. Si el servidor no lo ofrece, no manda nada.
 - `smtp://localhost:1025` va sin cifrar, y solo se acepta en esta máquina.

@@ -67,7 +67,7 @@ fn address(s: &str, what: &str) -> Result<Mailbox, Undelivered> {
 }
 
 impl Mailer {
-    /// Sends through the server of `url`, such as `smtps://user:password@smtp.example.com`, as `from`, such as `Tienda <hola@tienda.mx>`.
+    /// Sends through the server of `url`, such as `smtps://user:password@smtp.example.com`, as `from`, such as `Tienda <hola@tienda.example>`.
     /// `smtp://` asks the server for TLS before the password, except on `localhost`, where it uses none.
     pub fn smtp(url: &str, from: &str) -> Result<Self, Undelivered> {
         // The address carries a password, so the reason never repeats it...

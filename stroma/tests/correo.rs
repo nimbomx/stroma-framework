@@ -20,7 +20,7 @@ async fn sale_por_la_cola_y_lo_imposible_se_descarta() {
     migrate(&db, &[queue::migrations()]).await.unwrap();
     let (q, correo) = (Queue::sql(&db), Mailer::kept());
     let w = Worker::new(q.clone()).on(correo.deliver());
-    for a in ["ana@uno.mx", "ana@uno.mx>,<otro@malo.test", "sin arroba"] {
+    for a in ["ana@uno.example", "ana@uno.example>,<otro@malo.test", "sin arroba"] {
         Mailer::later(&q, &carta(a)).await.unwrap();
     }
     assert_eq!(w.drain().await.unwrap(), 3);
@@ -66,13 +66,13 @@ async fn servidor() -> (String, Arc<Mutex<String>>) {
 #[tokio::test]
 async fn habla_con_un_servidor() {
     let (url, visto) = servidor().await;
-    let correo = Mailer::smtp(&url, "Tienda <hola@tienda.mx>").unwrap();
-    correo.send(&carta("ana@uno.mx")).await.unwrap();
+    let correo = Mailer::smtp(&url, "Tienda <hola@tienda.example>").unwrap();
+    correo.send(&carta("ana@uno.example")).await.unwrap();
     let v = visto.lock().await.clone();
-    assert!(v.contains("RCPT TO:<ana@uno.mx>") && v.contains("From: Tienda <hola@tienda.mx>"), "{v}");
+    assert!(v.contains("RCPT TO:<ana@uno.example>") && v.contains("From: Tienda <hola@tienda.example>"), "{v}");
     // The subject cannot add a header...
     assert!(!v.contains("\nBcc:"), "{v}");
-    assert!(matches!(correo.send(&carta("nadie@uno.mx")).await, Err(Undelivered::Refused(_))));
-    assert!(matches!(correo.send(&carta("tarde@uno.mx")).await, Err(Undelivered::Retry(_))));
-    assert!(matches!(Mailer::smtp("http://x", "a@b.mx"), Err(Undelivered::Refused(_))));
+    assert!(matches!(correo.send(&carta("nadie@uno.example")).await, Err(Undelivered::Refused(_))));
+    assert!(matches!(correo.send(&carta("tarde@uno.example")).await, Err(Undelivered::Retry(_))));
+    assert!(matches!(Mailer::smtp("http://x", "a@b.example"), Err(Undelivered::Refused(_))));
 }

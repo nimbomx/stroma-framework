@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Starts the shop in Nest with the variables that medir.py gives to every shop. PROCESOS: one for each processor.
+set -euo pipefail
+cd "$(dirname "$0")"
+procesos=${PROCESOS:-1}
+export NODE_ENV=production DATABASE_URL=$BASE_URL PORT=$PUERTO PROCESOS=$procesos CONEXIONES=$((CONEXIONES / procesos))
+exec node dist/main.js

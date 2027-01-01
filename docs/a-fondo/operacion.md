@@ -73,14 +73,14 @@ WantedBy=multi-user.target
 Con Caddy, que consigue el certificado solo, basta esto en el `Caddyfile`:
 
 ```text
-tienda.ejemplo.com {
+tienda.example {
     reverse_proxy 127.0.0.1:8080
 }
 ```
 
 Pasa también los WebSockets. No agregues `encode`: el programa ya comprime [lo que puede sin riesgo](../comunicacion.md). En tu programa:
 
-- `ORIGEN=https://tienda.ejemplo.com`. Con otra dirección, los formularios responden 403 y la cookie no se marca como segura.
+- `ORIGEN=https://tienda.example`. Con otra dirección, los formularios responden 403 y la cookie no se marca como segura.
 - `App::proxies(1)`. Con 0, todas las personas comparten el límite por dirección. Si además usas Cloudflare, son dos.
 - `ESCUCHA=127.0.0.1:8080`, para que nadie llegue sin pasar por el proxy. Usa `0.0.0.0` solo si el proxy está en otro contenedor.
 

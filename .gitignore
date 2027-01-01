@@ -5,3 +5,6 @@ target/
 .env.*
 /ejemplos/islas/node_modules/
 /ejemplos/islas/dist/
+/comparacion/nest/node_modules/
+/comparacion/nest/dist/
+*.tsbuildinfo

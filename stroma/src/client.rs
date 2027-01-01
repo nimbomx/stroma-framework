@@ -17,7 +17,7 @@ use reqwest::Client;
 ///
 /// ```no_run
 /// # async fn e() -> Result<(), stroma::client::reqwest::Error> {
-/// let r = stroma::client::client().get("https://api.ejemplo.com/clima").bearer_auth("llave").send().await?.error_for_status()?;
+/// let r = stroma::client::client().get("https://api.tienda.example/clima").bearer_auth("llave").send().await?.error_for_status()?;
 /// let clima: stroma::serde_json::Value = r.json().await?;
 /// # Ok(()) }
 /// ```

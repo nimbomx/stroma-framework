@@ -152,7 +152,7 @@ async fn quien_viene_de_otro_sistema_entra_con_su_contrasena() {
 
 /// Las direcciones de los negocios: su subdominio, y su dominio propio si tienen.
 pub fn reglas_de_negocios(dominios: Arc<RwLock<HashSet<String>>>) -> Rules {
-    Rules::new("https://citas.mx").also("https://*.citas.mx").also_if(move |origen| dominios.read().unwrap().contains(origen))
+    Rules::new("https://citas.example").also("https://*.citas.example").also_if(move |origen| dominios.read().unwrap().contains(origen))
 }
 
 #[stroma::tokio::test(crate = "stroma::tokio")]
@@ -164,8 +164,8 @@ async fn cada_negocio_entra_por_su_direccion() {
         let r = web.post("/cuenta/salir").header("origin", format!("https://{negocio}")).header("host", negocio).header("cookie", "__Host-sesion=x");
         r.send().await.status
     };
-    assert_ne!(sale("uno.citas.mx").await, 403);
-    assert_eq!(sale("barberia.mx").await, 403);
-    dominios.write().unwrap().insert("https://barberia.mx".into());
-    assert_ne!(sale("barberia.mx").await, 403);
+    assert_ne!(sale("uno.citas.example").await, 403);
+    assert_eq!(sale("barberia.example").await, 403);
+    dominios.write().unwrap().insert("https://barberia.example".into());
+    assert_ne!(sale("barberia.example").await, 403);
 }

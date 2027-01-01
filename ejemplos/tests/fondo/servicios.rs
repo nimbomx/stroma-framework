@@ -193,16 +193,16 @@ async fn conecta_su_calendario_y_no_el_de_otra_persona() {
     google.answer(
         "POST /token",
         200,
-        json!({ "access_token": "a", "refresh_token": "r", "expires_in": 3600, "id_token": "x.eyJlbWFpbCI6ImFuYUB1bm8ubXgifQ.y" }),
+        json!({ "access_token": "a", "refresh_token": "r", "expires_in": 3600, "id_token": "x.eyJlbWFpbCI6ImFuYUB1bm8uZXhhbXBsZSJ9.y" }),
     );
     let dio = c.google.finish("1", "codigo", &state, db.now()).await.unwrap();
-    assert_eq!((dio.email().as_deref(), dio.refresh.as_ref().unwrap().expose()), (Some("ana@uno.mx"), "r"));
+    assert_eq!((dio.email().as_deref(), dio.refresh.as_ref().unwrap().expose()), (Some("ana@uno.example"), "r"));
     assert!(!format!("{dio:?}").contains("eyJ"));
     let pidio = google.asked().pop().unwrap();
     assert_eq!((pidio.field("code").as_str(), pidio.field("code_verifier").len(), pidio.field("client_secret").as_str()), ("codigo", 64, "secreto"));
 
     let permiso = c.boveda.seal(&lugar(1), "r");
-    sql!("INSERT INTO calendarios (cuenta, correo, permiso) VALUES (1, 'ana@uno.mx', {permiso})").exec(&db).await.unwrap();
+    sql!("INSERT INTO calendarios (cuenta, correo, permiso) VALUES (1, 'ana@uno.example', {permiso})").exec(&db).await.unwrap();
     assert_eq!(c.clave(1).await.unwrap().unwrap().expose(), "a");
     assert!(c.clave(2).await.unwrap().is_none());
     google.answer("POST /token", 400, json!({ "error": "invalid_grant" }));

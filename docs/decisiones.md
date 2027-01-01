@@ -44,7 +44,7 @@ axum y Tokio para HTTP, tokio-postgres y deadpool para PostgreSQL, sqlx para SQL
 - Las islas no se han probado en Safari, solo en su motor.
 - R2 no se ha probado con una cuenta. S3 respondió a una llave falsa. Los dos usan el código que se prueba contra MinIO y Versity Gateway.
 - `stroma::files` no lista los archivos de un bucket.
-- Las piezas de IA son experimentales: ningún conector se ha probado con una llave de verdad.
+- Las piezas de IA son experimentales: ningún conector se ha probado con la llave de una empresa. El agente y las evals, sí con un modelo abierto en una máquina.
 - Los avisos firmados de Stripe y Meta, y el permiso de Google, no se han probado con cuentas reales.
 - Un video HDR sale con colores apagados: se convierte sin ajustar sus tonos.
 - SQLite se compila siempre, aunque uses solo PostgreSQL.

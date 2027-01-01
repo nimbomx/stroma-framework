@@ -35,6 +35,8 @@ async fn crear(&self, yo: Identity, producto_id: i64, cantidad: i64) -> Result<P
 
 La puerta es `Open`, donde entra cualquiera y una herramienta con `scope` no aparece, o `Token` con su secreto y sus permisos. Sin `.origin("https://...")` solo atiende a esta máquina.
 
+`cargo run -p ejemplos --bin ia -- mcp`, en una copia de Stroma, enseña lo que ve un agente con cada permiso. Con `--abierto` puedes conectar el tuyo.
+
 ## Con inicio de sesión
 
 Usa las cuentas de [autenticacion.md](autenticacion.md). Di qué permisos puede pedir un agente, y monta la puerta y sus páginas, como hace el demo:

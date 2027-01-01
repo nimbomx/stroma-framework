@@ -254,8 +254,8 @@ async fn quien_pierde_el_acceso_sale_de_lo_que_tenia_abierto() {
         let sale = async |t: tokio::task::JoinHandle<u16>| tokio::time::timeout(Duration::from_secs(5), t).await.unwrap().unwrap();
         let sesion = |k: &str| format!("sesion={k}");
 
-        let ana = cuentas.create("ana@uno.mx", "Ana", "jefa", "una clave larga", false).await.unwrap();
-        let beto = cuentas.create("beto@uno.mx", "Beto", "cliente", "una clave larga", false).await.unwrap();
+        let ana = cuentas.create("ana@uno.example", "Ana", "jefa", "una clave larga", false).await.unwrap();
+        let beto = cuentas.create("beto@uno.example", "Beto", "cliente", "una clave larga", false).await.unwrap();
         let (k1, k2) = (cuentas.open_session(ana.id).await.unwrap(), cuentas.open_session(ana.id).await.unwrap());
         let quieto = oye(entra("api", "cookie", sesion(&cuentas.open_session(beto.id).await.unwrap())).await);
         let (una, otra) = (oye(entra("api", "cookie", sesion(&k1)).await), oye(entra("paginas", "cookie", sesion(&k2)).await));

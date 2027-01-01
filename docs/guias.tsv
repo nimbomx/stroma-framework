@@ -22,7 +22,7 @@ correo	Framework	stroma/src/mail.rs
 comunicacion	Framework	stroma/src/compress.rs
 autenticacion	Framework	stroma/src/auth/mod.rs,stroma/src/auth/guard.rs,stroma/src/auth/routes.rs
 primer-acceso	Framework	stroma/src/auth/setup.rs
-secretos	Framework	stroma/src/vault.rs,ejemplos/tests/fondo/secretos.rs
+secretos	Framework	stroma/src/vault.rs,stroma/src/hex.rs,ejemplos/tests/fondo/secretos.rs
 pantallas	Framework	stroma/src/auth/pages.rs,ejemplos/src/bin/acceso.rs
 apariencia	Framework	stroma/src/ui.rs,stroma/src/ui.css
 interfaz	Framework	stroma/src/ui.css,stroma-cli/reglas/proyecto.md
@@ -39,7 +39,7 @@ herramientas	IA	stroma/src/tools.rs,stroma/src/mcp.rs,stroma/src/oauth.rs
 modelos	IA	stroma/src/ai/mod.rs,stroma/src/ai/anthropic.rs,stroma/src/ai/openai.rs,stroma/src/ai/gemini.rs,stroma/src/ai/openrouter.rs,stroma/src/ai/wire.rs
 embeddings	IA	stroma/src/ai/embed.rs,stroma/src/ai/library.rs,ejemplos/src/bin/ayuda.rs
 suscripcion	IA	stroma/src/chatgpt.rs,stroma/src/chatgpt_tests.rs,ejemplos/src/bin/ensayo.rs
-agentes	IA	stroma/src/ai/agent.rs,stroma/src/ai/guard.rs
+agentes	IA	stroma/src/ai/agent.rs,stroma/src/ai/guard.rs,ejemplos/src/bin/ia
 en-vivo	IA	stroma/src/ai/team.rs,ejemplos/src/bin/tienda.rs
 evals	IA	stroma/src/evals.rs
 diseno	Diseño	stroma/src/lib.rs

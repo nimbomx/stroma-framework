@@ -91,7 +91,7 @@ impl<G: Gate> Mcp<G> {
     pub fn new(name: &str, tools: impl Tools, gate: G) -> Self {
         Self { name: name.into(), version: "0.1.0".into(), origin: String::new(), tools: tools.tools(), gate, max_body: 1_048_576 }
     }
-    /// The public address, such as `https://ejemplo.mx`. Without it only this machine may call, which also stops other web pages.
+    /// The public address, such as `https://tienda.example`. Without it only this machine may call, which also stops other web pages.
     pub fn origin(mut self, o: &str) -> Self {
         self.origin = o.trim_end_matches('/').into();
         self

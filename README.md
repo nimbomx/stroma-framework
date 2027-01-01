@@ -1,13 +1,13 @@
 # Stroma
 
-Un framework en Rust para APIs, sitios y agentes. Está inspirado en Nest y en Laravel. Debajo usa bibliotecas maduras.
+Un framework en Rust para APIs, sitios y agentes. Debajo usa axum, tokio y PostgreSQL o SQLite.
 
 [Sitio y guías](https://stroma.nimbo.pro) · [In English](README.en.md)
 
 **Estado: beta.** La forma de usarlo puede cambiar entre una versión y otra. Tiene pruebas en cada pieza, y esto todavía no se ha probado:
 
 - **Windows.** Compila, pero nadie lo ha corrido ahí. Se prueba en Linux y se ha instalado en una Mac.
-- **Las piezas de IA son experimentales.** Se probaron con respuestas de mentira, no con llaves reales de OpenAI, Anthropic, Gemini u OpenRouter. Son opcionales: si no las activas, no se compilan.
+- **Las piezas de IA son experimentales.** Se probaron con respuestas de mentira y con un modelo abierto en una máquina, no con llaves de OpenAI, Anthropic, Gemini u OpenRouter. Son opcionales: si no las activas, no se compilan.
 - **Stripe, Meta y Google.** Las firmas y los permisos siguen su documentación, pero no se han usado con cuentas reales. Tampoco Cloudflare R2.
 
 Lo demás que falta está en [decisiones](docs/decisiones.md).
@@ -17,13 +17,24 @@ Lo demás que falta está en [decisiones](docs/decisiones.md).
 Necesitas [Rust](https://rustup.rs) 1.94 o posterior y un compilador de C. La instalación tarda unos minutos.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.8 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 stroma new tienda
 ```
 
 `stroma new` pregunta si quieres una copia limpia o con demo, y dice los pasos que siguen. Con SQLite no necesitas instalar una base. Las guías empiezan en [docs/inicio.md](docs/inicio.md).
 
 **¿La va a usar tu agente?** Dale [skills/stroma/SKILL.md](skills/stroma/SKILL.md).
+
+## Míralo funcionar
+
+En una copia de este repositorio, sin una llave:
+
+```sh
+cargo run -p ejemplos --bin ia -- agente   # un agente pide permiso antes de cancelar un pedido
+cargo run -p ejemplos --bin ia -- evals    # mide a dos agentes, y uno falla a propósito
+```
+
+Ahí contesta un modelo simulado. [Su guía](docs/agentes.md) dice cómo usar uno de verdad.
 
 ## Una API
 
@@ -50,8 +61,8 @@ Ese método es una ruta, su documentación en OpenAPI y una herramienta para age
 | `stroma` | Rutas, validación, base de datos, cola, cuentas, caché, eventos, WebSockets, correo, MCP, modelos, embeddings, agentes y evals |
 | `stroma-macros` | `#[api]`, `#[tools]`, `#[data]`, `sql!` y los `derive` |
 | `stroma-cli` | El comando `stroma`: crea proyectos, módulos y agentes, y lee las guías |
-| `ejemplos` | Nueve programas pequeños: tareas, pedidos, sala, acceso, tienda, ayuda, ensayo, álbum y fotos |
-| `comparacion` | Una tienda para medir la velocidad, y [los números de hoy](comparacion/README.md) |
+| `ejemplos` | Programas pequeños: tareas, pedidos, sala, acceso, tienda, ayuda, ensayo, álbum, fotos, mostrador e [ia](docs/agentes.md), que enseña la parte de IA sin una llave |
+| `comparacion` | La misma tienda en Stroma, Laravel (Rust) y Nest, [los números](comparacion/README.md) y cómo repetirlos |
 | `docs` | Las guías, que una prueba compara con el código |
 
 ## Para cambiar Stroma

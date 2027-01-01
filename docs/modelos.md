@@ -1,6 +1,6 @@
 # Hablar con un modelo
 
-> **Experimental.** Nadie lo ha probado todavía con una llave real, solo con respuestas de mentira. Puede cambiar o fallar.
+> **Experimental.** Se probó con respuestas de mentira y con un modelo abierto en una máquina, Qwen3 de 4B. Con la llave de una empresa, todavía no. Puede cambiar o fallar.
 
 Conectores listos para Anthropic, OpenAI, Gemini y OpenRouter. Léela para pedir un texto o un dato a un modelo. Enciende la característica `ai`.
 
@@ -45,6 +45,20 @@ Si la respuesta no cabe en el tipo, la pide otra vez con el error. `Image::of` m
 
 Para buscar textos por lo que significan, mira [embeddings.md](embeddings.md). Para probar con tu plan de ChatGPT en tu máquina, [suscripcion.md](suscripcion.md).
 
+## Uno en tu máquina
+
+Ollama, llama.cpp y otros hablan como OpenRouter. Dale su dirección y deja la llave vacía:
+
+```rust ejemplos/src/bin/ia/conectores.rs
+Model::new(OpenRouter::new("", m).url(&url))
+```
+
+El ejemplo `ia` lo usa así, sin pagar. Pon el nombre que tenga tu modelo:
+
+```sh
+MODELO_URL=http://localhost:11434/v1 MODELO=qwen3 cargo run -p ejemplos --bin ia -- evals --real
+```
+
 ## Probar sin red
 
 `Model::script` responde lo que escribas, en orden:
@@ -55,6 +69,6 @@ let m = Model::script([Answer::say("Cuesta 120.")]);
 
 ## Lo que falta
 
-Los conectores siguen la documentación de cada empresa y se probaron contra servidores que las imitan. Ninguno se ha probado todavía con una llave de verdad.
+Los conectores siguen la documentación de cada empresa y se probaron contra servidores que las imitan. El de OpenRouter habló además con un modelo abierto en llama.cpp. Ninguno se ha probado con la llave de una empresa.
 
 **Más a fondo:** guardar conversaciones, respaldo, costo, textos ajenos, en [a-fondo/ia.md](a-fondo/ia.md).
