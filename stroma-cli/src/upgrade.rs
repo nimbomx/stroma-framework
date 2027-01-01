@@ -30,7 +30,7 @@ pub fn project(here: &Path) -> Said {
     let rules = rules(here)?;
     write(&file, &now)?;
     Ok(format!(
-        "Listo: Cargo.toml ya pide {}.\n\n{rules}\n\nQué cambió:\n\n{new}\n\nSigue así:\n\n  cargo test\n  cargo run -- db migrate\n\nPara volver atrás, deshaz el cambio de Cargo.toml y Cargo.lock.",
+        "Listo: Cargo.toml ya pide {}.\n\n{rules}\n\nQué cambió:\n\n{new}\n\nSigue así:\n\n  stroma test\n  stroma db migrate\n\nPara volver atrás, deshaz el cambio de Cargo.toml y Cargo.lock.",
         called()
     ))
 }
@@ -149,7 +149,7 @@ mod tests {
         assert!(project(&t).unwrap().contains("ya usa la versión"));
         let hoy = fs::read_to_string(t.join("Cargo.toml")).unwrap();
         write(&t.join("Cargo.toml"), &hoy.replace(&source(), &format!("git = \"{REPO}\", rev = \"abc\""))).unwrap();
-        assert!(project(&t).unwrap().contains("cargo run -- db migrate"));
+        assert!(project(&t).unwrap().contains("stroma db migrate"));
         assert_eq!(fs::read_to_string(t.join("Cargo.toml")).unwrap(), hoy);
         assert!(project(&here).is_err());
         fs::remove_dir_all(&here).unwrap();

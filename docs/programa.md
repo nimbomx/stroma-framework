@@ -2,7 +2,7 @@
 
 Junta la web, los trabajos y los sockets en un solo programa, y apágalo sin cortar nada. Léela al escribir `main`.
 
-```rust ejemplos/src/bin/pedidos.rs
+```rust ejemplos/src/bin/mensajes.rs
 let cola = trabajador(&db);
 let escucha = env_or("ESCUCHA", "127.0.0.1:8080".to_string())?;
 Program::new().serve(app(&db), escucha).task(|alto| cola.run(alto)).run().await?;

@@ -66,13 +66,13 @@ Un valor que se calcula se guarda antes en una variable si lleva comillas, porqu
 
 ## Una transacción
 
-Lo que recibe `tx` entra en ella. Si el bloque devuelve un error, se deshace todo. Aquí el pedido y su trabajo se guardan juntos, o ninguno:
+Lo que recibe `tx` entra en ella. Si el bloque devuelve un error, se deshace todo. Aquí el mensaje y su trabajo se guardan juntos, o ninguno:
 
-```rust ejemplos/src/bin/pedidos.rs
+```rust ejemplos/src/bin/mensajes.rs
 .tx(|tx| async move {
-    let p: Pedido = sql!("INSERT INTO pedidos (cliente, total) VALUES ({nuevo.cliente}, {nuevo.total}) RETURNING id, cliente, total, estado").one(&tx).await?;
-    Queue::sql(&tx).push(&Cobrar { pedido: p.id }, Options::default()).await?;
-    Ok(p)
+    let m: Mensaje = sql!("INSERT INTO mensajes (para, texto) VALUES ({nuevo.para}, {nuevo.texto}) RETURNING id, para, texto, estado").one(&tx).await?;
+    Queue::sql(&tx).push(&Enviar { mensaje: m.id }, Options::default()).await?;
+    Ok(m)
 })
 ```
 

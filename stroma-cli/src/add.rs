@@ -237,7 +237,7 @@ fn backups(here: &Path) -> Said {
         "# En qué carpeta queda la de `respaldos/`. Si no dices, en esta.\n# RESPALDOS_CARPETA=\n"
     };
     let env = format!(
-        "{}# Con la que se cifran los respaldos. La da `cargo run -- backups key`. Guárdala también fuera del servidor.\n# LLAVE_RESPALDOS=\n{place}",
+        "{}# Con la que se cifran los respaldos. La da `stroma backups key`. Guárdala también fuera del servidor.\n# LLAVE_RESPALDOS=\n{place}",
         read(".env.example")
     );
     write(&here.join(".env.example"), &env)?;
@@ -249,7 +249,7 @@ fn backups(here: &Path) -> Said {
     let next = match command(&read("src/main.rs"), "Backups", "command::Backups", "Los respaldos cifrados de la base", &run) {
         Some(m) => {
             write(&here.join("src/main.rs"), &m)?;
-            "Haz una llave y ponla en .env, en LLAVE_RESPALDOS:\n\n  cargo run -- backups key"
+            "Haz una llave y ponla en .env, en LLAVE_RESPALDOS:\n\n  stroma backups key"
         }
         None => "Tu src/main.rs cambió de forma, así que no lo toqué. Lee `stroma guide respaldos` para agregarle sus comandos.",
     };
@@ -306,7 +306,7 @@ fn video(here: &Path) -> Said {
     let next = match command(&main, "Video", "stroma::video::Command", "El FFmpeg de esta máquina", "x.run()") {
         Some(m) => {
             write(&here.join("src/main.rs"), &m)?;
-            "Para saber si esta máquina tiene FFmpeg: cargo run -- video check\nSi falta: cargo run -- video install, que pregunta antes"
+            "Para saber si esta máquina tiene FFmpeg: stroma video check\nSi falta: stroma video install, que pregunta antes"
         }
         None => "Tu src/main.rs cambió de forma, así que no lo toqué. Lee `stroma guide video` para agregarle sus comandos.",
     };
@@ -502,7 +502,7 @@ fn files(here: &Path, place: &str) -> Said {
     {
         Some(m) => {
             write(&here.join("src/main.rs"), &m)?;
-            "Para saber si funciona: cargo run -- files check"
+            "Para saber si funciona: stroma files check"
         }
         None => "Tu src/main.rs cambió de forma, así que no lo toqué. Lee `stroma guide archivos` para agregarle `files check`.",
     };

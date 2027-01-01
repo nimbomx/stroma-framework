@@ -606,7 +606,7 @@ dependencies = [
 
 [[package]]
 name = "comparacion"
-version = "0.1.0-beta.9"
+version = "0.1.0-beta.10"
 dependencies = [
  "argon2",
  "maud",
@@ -960,7 +960,7 @@ dependencies = [
 
 [[package]]
 name = "ejemplos"
-version = "0.1.0-beta.9"
+version = "0.1.0-beta.10"
 dependencies = [
  "maud",
  "stroma",
@@ -3804,7 +3804,7 @@ dependencies = [
 
 [[package]]
 name = "stroma"
-version = "0.1.0-beta.9"
+version = "0.1.0-beta.10"
 dependencies = [
  "age",
  "argon2",
@@ -3860,7 +3860,7 @@ dependencies = [
 
 [[package]]
 name = "stroma-cli"
-version = "0.1.0-beta.9"
+version = "0.1.0-beta.10"
 dependencies = [
  "base64 0.23.1",
  "clap",
@@ -3876,7 +3876,7 @@ dependencies = [
 
 [[package]]
 name = "stroma-macros"
-version = "0.1.0-beta.9"
+version = "0.1.0-beta.10"
 dependencies = [
  "proc-macro2",
  "quote",

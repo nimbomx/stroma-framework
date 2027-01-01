@@ -1,5 +1,5 @@
 //! Salas de conversación: cuentas, eventos, caché, límites y WebSockets. Un mensaje llega a todos, aunque estén en otro proceso.
-//! `BASE_URL=postgres://usuario:clave@localhost/sala cargo run -p ejemplos --bin sala`
+//! `BASE_URL=postgres://usuario:clave@localhost/sala stroma sala`
 
 use std::process::ExitCode;
 use std::sync::Arc;

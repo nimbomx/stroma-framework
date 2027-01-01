@@ -8,14 +8,14 @@ Los trabajos viven en tu base. No hace falta Redis.
 
 `KIND` es el nombre que queda guardado: no lo cambies mientras haya trabajos esperando.
 
-```rust ejemplos/src/bin/pedidos.rs
-impl Task for Cobrar {
-    const KIND: &'static str = "cobrar";
+```rust ejemplos/src/bin/mensajes.rs
+impl Task for Enviar {
+    const KIND: &'static str = "enviar";
 }
 ```
 
-```rust ejemplos/src/bin/pedidos.rs
-Queue::sql(&tx).push(&Cobrar { pedido: p.id }, Options::default()).await?;
+```rust ejemplos/src/bin/mensajes.rs
+Queue::sql(&tx).push(&Enviar { mensaje: m.id }, Options::default()).await?;
 ```
 
 Con la `tx` de una transacción, el trabajo solo existe si la transacción termina bien. `Options` cambia la cola, la espera, la prioridad y los intentos. Con `unique`, no se agrega otro igual mientras uno espera o corre.
@@ -26,11 +26,11 @@ Agrega `queue::migrations()` a tus tablas.
 
 Un `Worker` tiene una función por cada tipo de trabajo:
 
-```rust ejemplos/src/bin/pedidos.rs
-Worker::new(Queue::sql(&db)).on(move |c: Cobrar| {
+```rust ejemplos/src/bin/mensajes.rs
+Worker::new(Queue::sql(&db)).on(move |c: Enviar| {
     let db = db.clone();
     async move {
-        sql!("UPDATE pedidos SET estado = 'cobrado' WHERE id = {c.pedido}").exec(&db).await.map_err(Failed::retry)?;
+        sql!("UPDATE mensajes SET estado = 'enviado' WHERE id = {c.mensaje}").exec(&db).await.map_err(Failed::retry)?;
         Ok(())
     }
 })
@@ -59,7 +59,7 @@ Enciende la característica `redis` y cambia `Queue::sql(&db)` por `Queue::redis
 
 `queue status` y `queue retry` en los comandos de tu proyecto cuentan los trabajos y repiten los fallidos. En una prueba, `drain` corre todo lo pendiente y dice cuántos fueron:
 
-```rust ejemplos/src/bin/pedidos.rs
+```rust ejemplos/src/bin/mensajes.rs
 assert_eq!(trabajador(&db).drain().await.unwrap(), 1);
 ```
 

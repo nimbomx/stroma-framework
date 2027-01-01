@@ -8,8 +8,8 @@ Las piezas y dónde vive cada una. Léela antes de decidir dónde va tu código.
 | Escribir las reglas | un `struct` sin HTTP que recibe lo que usa | `Salas` en `ejemplos/src/bin/sala.rs` |
 | Montar los módulos | `App::mount("/ruta", modulo)` | `stroma-cli/plantilla/src/lib.rs` |
 | Cuidar un módulo | `.guard(puerta)` en el montaje | `stroma-cli/plantilla/src/lib.rs` |
-| Revisar lo que llega | `impl Validate` para el tipo de la entrada | `ejemplos/src/bin/pedidos.rs` |
-| Convertir errores en respuestas | `#[derive(Fail)]` | `ejemplos/src/bin/pedidos.rs` |
+| Revisar lo que llega | `impl Validate` para el tipo de la entrada | `ejemplos/src/bin/mensajes.rs` |
+| Convertir errores en respuestas | `#[derive(Fail)]` | `ejemplos/src/bin/mensajes.rs` |
 | Envolver un módulo | `Module::layer_fn` | `App::layer_fn` en `ejemplos/tests/fondo/peticiones.rs` |
 | Arrancar | `Program::new().serve(app, direccion).run()` | `stroma-cli/plantilla/src/main.rs` |
 

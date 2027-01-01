@@ -7,7 +7,7 @@ Necesitas [Rust](https://rustup.rs) 1.94 o posterior y un compilador de C, como 
 ## Un proyecto tuyo
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
 stroma new tienda
 ```
 
@@ -16,8 +16,8 @@ Crea `tienda/` con cuentas, un módulo de ejemplo, sus pruebas y un `AGENTS.md`,
 Con SQLite, en `.env` pon `BASE_URL=sqlite:tienda.sqlite` y `PRIMER_ACCESO=abierto`. Luego:
 
 ```sh
-cargo run -- db migrate
-cargo run -- serve
+stroma db migrate
+stroma serve
 ```
 
 Abre `http://localhost:8080`: te lleva a [`/setup`](primer-acceso.md), donde creas la primera cuenta. En un servidor usa un token.
@@ -38,7 +38,7 @@ Agrega un módulo con su tabla, sus reglas y sus rutas:
 
 ```sh
 stroma module facturas factura
-cargo run -- db migrate
+stroma db migrate
 ```
 
 Queda en `src/` y montado en `lib.rs`, para el papel `desarrollador`. Sigue en [modulos.md](modulos.md).
@@ -46,5 +46,5 @@ Queda en `src/` y montado en `lib.rs`, para el papel `desarrollador`. Sigue en [
 ## Comprueba
 
 ```sh
-cargo test && cargo clippy --all-targets
+stroma test && stroma check
 ```

@@ -7,7 +7,20 @@ Stroma usa `0.MENOR.PARCHE` mientras no llegue a 1.0:
 
 La versión 1.0 llegará cuando haya proyectos en producción y la forma de usarlo ya no cambie seguido. Todas las piezas comparten número. Tu proyecto queda atado a la versión con que lo creaste y no cambia hasta que tú lo digas: [cómo subirlo](docs/versiones.md).
 
-Por ahora salen betas, como `0.1.0-beta.9`. Entre una y otra puede cambiar cualquier cosa. La primera versión sin ese nombre será `0.1.0`.
+Por ahora salen betas, como `0.1.0-beta.10`. Entre una y otra puede cambiar cualquier cosa. La primera versión sin ese nombre será `0.1.0`.
+
+## 0.1.0-beta.10
+
+- Dentro de un proyecto, todo se corre con `stroma`: `stroma db migrate`, `stroma serve` y [tus propios comandos](docs/comando.md). Compila si hace falta, sirve desde cualquier carpeta del proyecto y `stroma --help` los enseña.
+- `db migrate`, `migrate db`, `db:mig` y `mig:db` [son el mismo comando](docs/comando.md), y así todos los de dos palabras. Si una abreviatura puede ser varios, no adivina.
+- `stroma test` corre las pruebas, y `stroma check` revisa el código.
+- En una copia de Stroma, los ejemplos se corren igual: `stroma ia agente`.
+- El ejemplo `pedidos` ahora es `mensajes`, y el agente de `ia` cuida unas notas.
+
+### Al actualizar
+
+- No hay que cambiar nada: `cargo run --` sigue igual. En tu `AGENTS.md` puedes cambiar `cargo run -- ` por `stroma `, `cargo test` por `stroma test` y `cargo clippy` por `stroma check`.
+- Si un comando tuyo se llama como uno de `stroma`, córrelo con dos guiones antes: `stroma -- check`.
 
 ## 0.1.0-beta.9
 

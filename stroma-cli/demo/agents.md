@@ -14,9 +14,9 @@ Antes de tocar una página, un texto o un estilo, lee `reglas/proyecto.md` y las
 | `reglas/base/encontrar.md` | Que la encuentren buscadores y agentes: títulos, direcciones, `robots.txt` y mapa |
 
 ```sh
-cargo test                       # después de cada cambio
-cargo clippy                     # al terminar
-cargo run -- --help              # los comandos del proyecto
+stroma test                      # después de cada cambio
+stroma check                     # al terminar
+stroma --help                    # los comandos del proyecto
 stroma module facturas factura   # un módulo nuevo: tabla, reglas y rutas
 ```
 

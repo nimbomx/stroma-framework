@@ -7,13 +7,13 @@ Un agente usa tus herramientas hasta terminar una tarea, con límites y permisos
 ## Verlo sin una llave
 
 ```sh
-cargo run -p ejemplos --bin ia -- agente      # usa herramientas, pide permiso y no se queda dando vueltas
-cargo run -p ejemplos --bin ia -- evals       # mide a uno cuidadoso y a uno que falla a propósito
-cargo run -p ejemplos --bin ia -- conectores  # la misma pregunta a cuatro empresas, y una se cae
-cargo run -p ejemplos --bin ia -- mcp         # lo que ve otro agente según sus permisos
+stroma ia agente      # usa herramientas, pide permiso y no se queda dando vueltas
+stroma ia evals       # mide a uno cuidadoso y a uno que falla a propósito
+stroma ia conectores  # la misma pregunta a cuatro empresas, y una se cae
+stroma ia mcp         # lo que ve otro agente según sus permisos
 ```
 
-Corren en una copia del repositorio de Stroma. Contesta un modelo simulado, con reglas escritas a mano, y lo demás es Stroma. Con `--real` los tres primeros usan [el que tú digas](modelos.md), también uno gratis en tu máquina.
+Corren en una copia del repositorio de Stroma, con `stroma` instalado. Sin él, `cargo run -p ejemplos --bin ia -- agente` hace lo mismo. Contesta un modelo simulado, con reglas escritas a mano, y lo demás es Stroma. Con `--real` los tres primeros usan [el que tú digas](modelos.md), también uno gratis en tu máquina.
 
 ## Crear uno
 

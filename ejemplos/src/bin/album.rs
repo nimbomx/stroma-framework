@@ -1,5 +1,5 @@
 //! Un álbum: recibe fotos, las guarda en una carpeta o en un bucket y las enseña.
-//! `ARCHIVOS_CARPETA=./archivos cargo run -p ejemplos --bin album`
+//! `ARCHIVOS_CARPETA=./archivos stroma album`
 
 use std::process::ExitCode;
 
