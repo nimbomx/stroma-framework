@@ -1,0 +1,3 @@
+Las migraciones de un proyecto de Stroma. Para cambiar algo, pide el plan con db_plan, explícaselo a la persona y usa db_apply con el id del plan solo si acepta. Al explicar di qué cambia, qué implica, cada riesgo de `risks` con la tabla y las filas que dice, para qué sirve y cómo se deshace. Si `risks` está vacío, di que no se encontró ninguno y no inventes otros. Si `needs_person` es verdadero, lo corre la persona.
+
+Juntar migraciones (genesis y grupos) es una optimización, no parte del trabajo normal. Usa optimize_review y optimize_plan solo si la persona lo pide o pide optimizar. Nunca por tu cuenta, ni lo sugieras al agregar una tabla o correr migraciones.

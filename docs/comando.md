@@ -4,7 +4,7 @@
 
 ## `stroma`
 
-Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
+Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.11 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
 
 | Comando | Hace |
 | --- | --- |
@@ -22,6 +22,8 @@ Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-f
 | `stroma add docker` | Escribe cómo [instalarlo en un servidor](instalar.md), actualizarlo, regresar y guardar copias |
 | `stroma types` | Escribe para tus [islas](islas.md) los tipos de tu API |
 | `stroma test` y `stroma check` | Corren las pruebas del proyecto, y revisan su código con las reglas de Rust |
+| `stroma mcp` | Conecta a tu agente con las migraciones de este proyecto |
+| `stroma optimize` | Dice [qué convendría optimizar](a-fondo/optimizar.md), sin cambiar nada |
 | `stroma serve` | Cualquier otra palabra es un comando de tu proyecto: mira abajo |
 | `stroma rules` | Pone al día las reglas del proyecto, sin pisar tus cambios |
 | `stroma upgrade` | Sube el proyecto a la [versión](versiones.md) de este comando, y dice qué cambió |
@@ -35,6 +37,20 @@ Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-f
 Después de la copia, `stroma new` pregunta qué piezas activar. Si no hay una persona en la terminal, no pregunta y crea la copia limpia, con PostgreSQL y token. Un guion en el nombre se cambia por `_`, porque Rust no lo acepta. Escribe también tu `.env`, que git no ve. El proyecto nuevo queda fijo a la [versión](versiones.md) del comando con que lo creaste.
 
 En una terminal, `stroma` usa color y sus preguntas se contestan con las flechas, un número o la primera letra. Un script o un agente reciben el mismo texto sin color y sin preguntas. Con `NO_COLOR=1` tampoco hay color, y las preguntas se contestan escribiendo.
+
+## Conectar a tu agente
+
+```sh
+claude mcp add stroma -- stroma mcp
+codex mcp add stroma -- stroma mcp
+```
+
+El agente ve en qué punto está la base, pide el plan de un cambio, te lo explica y lo hace si aceptas. Lee el mismo plan que enseña la terminal, completo.
+
+- Solo hace un plan que pidió en los últimos 30 minutos, y si algo cambió desde entonces, se niega.
+- Lo que borra o cambia datos, o toca una base que está en otra máquina, lo corres tú con el comando que te da.
+- El plan no lleva la dirección de la base ni sus claves.
+- Corre en tu máquina y solo mientras tu agente está abierto. El programa que publicas no lo lleva.
 
 ## Las reglas para construir páginas
 
@@ -87,7 +103,7 @@ Comando::Notes => println!("Hay {} notas.", sql!("SELECT count(*) FROM notas").s
 
 | Comando | Viene de |
 | --- | --- |
-| `db migrate`, `db status` | `stroma::command::Db` |
+| `db migrate`, `db status`, y `stroma optimize` | `stroma::command::Db` |
 | `users create`, `users list`, `users link` | `stroma::command::Users` |
 | `queue status`, `queue retry` | `stroma::command::Queue` |
 | `files check` | `stroma::command::Files` |

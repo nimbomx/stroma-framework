@@ -29,3 +29,5 @@ stroma module facturas factura   # un módulo nuevo: tabla, reglas y rutas
 | `src/main.rs` | Los comandos, con los tuyos |
 
 Los nombres del dominio y los textos van en español. No subas `.env`.
+
+Antes de correr una migración, lee `stroma db migrate --plan`. `stroma optimize` es solo para cuando la persona pide optimizar: no lo corras ni lo sugieras por tu cuenta.

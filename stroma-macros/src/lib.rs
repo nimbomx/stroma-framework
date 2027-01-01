@@ -5,6 +5,7 @@ use proc_macro::TokenStream;
 mod api;
 mod data;
 mod fail;
+mod migrations;
 mod sql;
 
 /// Turns the methods of an `impl` into routes, and into tools with `#[api(tools = "prefix_")]`.
@@ -50,4 +51,13 @@ pub fn fail(item: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn sql(item: TokenStream) -> TokenStream {
     sql::sql(item.into()).unwrap_or_else(syn::Error::into_compile_error).into()
+}
+
+/// The migrations of a module, from the `.sql` files of a folder of the project: `migrations!("agenda", "migraciones/agenda")`.
+///
+/// Each file is one, in the order of its number, such as `0001-citas.sql`. With `0002-indice.postgres.sql` and `0002-indice.sqlite.sql`,
+/// each database has its own. Cargo only notices a new file if `build.rs` has `println!("cargo:rerun-if-changed=migraciones")`.
+#[proc_macro]
+pub fn migrations(item: TokenStream) -> TokenStream {
+    migrations::migrations(item.into()).unwrap_or_else(syn::Error::into_compile_error).into()
 }

@@ -33,3 +33,5 @@ stroma module facturas factura   # un módulo nuevo: tabla, reglas y rutas
 Para quitar una pieza, borra su archivo y su línea en `app`, `tablas` y `paginas.rs`. El compilador dice qué falta. Una base que ya tiene tablas conserva las de la pieza que quitaste.
 
 Los nombres del dominio y los textos van en español. No subas `.env`.
+
+Antes de correr una migración, lee `stroma db migrate --plan`. `stroma optimize` es solo para cuando la persona pide optimizar: no lo corras ni lo sugieras por tu cuenta.

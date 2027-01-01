@@ -28,6 +28,8 @@ COPY . .
 RUN mkdir -p .cargo && cp vendor/config.toml .cargo/config.toml
 RUN --mount=type=cache,target=/obra/target \
     cargo build --release --offline --locked --target "$(cat /destino)" && cp "target/$(cat /destino)/release/__NOMBRE__" /programa
+# Las migraciones que se juntaron, para una base que va a medias.
+RUN mkdir /junto && if [ -d migraciones ]; then cp -r migraciones /junto/; fi
 
 FROM debian:bookworm-slim
 #video#
@@ -38,6 +40,7 @@ RUN useradd --system --uid 10001 programa && mkdir /archivos && chown programa /
 # Para comprobar el https de otros servicios.
 COPY --from=programa /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=programa /programa /usr/local/bin/__NOMBRE__
+COPY --from=programa /junto/ /
 #islas#
 COPY --from=islas /islas/dist /islas
 ENV ISLAS=/islas

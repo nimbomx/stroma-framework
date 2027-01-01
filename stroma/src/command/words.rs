@@ -97,6 +97,25 @@ pub fn understand(all: &Command, args: Vec<OsString>) -> Result<Vec<OsString>, S
     }
 }
 
+/// `-force` is `--force` if the command has that flag. With a single dash it would be five flags of one letter.
+pub fn whole_flags(all: &Command, mut args: Vec<OsString>) -> Vec<OsString> {
+    let mut c = all;
+    for a in args.iter_mut().skip(1) {
+        let Some(s) = a.to_str() else { continue };
+        if s == "--" {
+            break;
+        }
+        if let Some(name) = s.strip_prefix('-').filter(|n| n.len() > 1 && !n.starts_with('-')) {
+            if c.get_arguments().any(|x| x.get_long() == Some(name) && !x.get_action().takes_values()) {
+                *a = format!("--{name}").into();
+            }
+        } else if let Some(sub) = c.find_subcommand(s) {
+            c = sub;
+        }
+    }
+    args
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -140,6 +159,17 @@ mod tests {
         // What is not ours is for `clap`, and the word after a command is what it works with...
         for w in ["notes db", "nada", "nada:db", "db nada", "db --help", "--help", "serve", "avisar", "db"] {
             assert_eq!(said(w).unwrap(), w);
+        }
+    }
+    #[test]
+    fn un_guion_basta_para_una_opcion_sin_valor() {
+        let flag = |n: &'static str| clap::Arg::new(n).long(n).action(clap::ArgAction::SetTrue);
+        let all =
+            Command::new("x").subcommand(Command::new("db").subcommand(Command::new("group").arg(flag("force")).arg(clap::Arg::new("until").long("until"))));
+        let said = |w: &str| whole_flags(&all, w.split(' ').map(Into::into).collect()).iter().map(|a| a.to_string_lossy()).collect::<Vec<_>>().join(" ");
+        assert_eq!(said("x db group a -force"), "x db group a --force");
+        for same in ["x db group a --force", "x -force db group", "x db group -until 2", "x db group -- -force", "x db group -f"] {
+            assert_eq!(said(same), same);
         }
     }
 }

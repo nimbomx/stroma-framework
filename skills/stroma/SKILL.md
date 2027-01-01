@@ -33,6 +33,8 @@ Todas las rutas de aquí empiezan en la raíz del repositorio. En un proyecto ap
 | Llamar a otra empresa, recibir sus avisos firmados, cobrar o pedir permiso por OAuth | `docs/a-fondo/servicios.md` | `ejemplos/tests/fondo/servicios.rs` |
 | Publicar OpenAPI o dar tu API a un agente | `docs/api.md` | `ejemplos/src/bin/tareas.rs` |
 | Crear tablas, consultar o usar una transacción | `docs/datos.md` | `ejemplos/src/bin/mensajes.rs` |
+| Explicar una migración y sus riesgos antes de correrla | `docs/datos.md` | `ejemplos/src/bin/ia/cambios.rs` |
+| Juntar migraciones. Solo si la persona lo pide, o pide optimizar | `docs/a-fondo/optimizar.md` | `ejemplos/src/bin/ia/cambios.rs` |
 | Trabajos en segundo plano o por horario | `docs/colas.md` | `ejemplos/src/bin/mensajes.rs` |
 | Guardar archivos en una carpeta, en Cloudflare R2 o en Amazon S3 | `docs/archivos.md` | `ejemplos/src/bin/album.rs` |
 | Mandar correos | `docs/correo.md` | `ejemplos/src/bin/acceso.rs` |
@@ -86,5 +88,6 @@ Para una firma exacta: `cargo doc -p stroma --all-features --no-deps`.
 ## Pregunta antes de
 
 - Publicar o retirar contenido por MCP.
-- Borrar una base.
+- Borrar una base, o correr una migración cuyo plan dice que borra datos.
+- Juntar migraciones con `stroma optimize`: nunca por tu cuenta.
 - Cambiar una migración que ya corrió: agrega otra.

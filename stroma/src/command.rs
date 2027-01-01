@@ -52,7 +52,7 @@ where
     }
     let mut all = C::command().styles(HELP);
     let args = match words::understand(&all, std::env::args_os().collect()) {
-        Ok(a) => a,
+        Ok(a) => words::whole_flags(&all, a),
         Err(why) => {
             eprintln!("{why}");
             return ExitCode::from(2);
@@ -178,29 +178,214 @@ impl FromStr for Secret {
 #[derive(Debug, Clone, Subcommand)]
 pub enum Db {
     /// Corre las migraciones que faltan
-    Migrate,
-    /// Dice qué migraciones ya corrieron
-    Status,
+    Migrate {
+        /// Enseña qué haría, con sus riesgos, y no corre nada
+        #[arg(long)]
+        plan: bool,
+        /// Lo mismo completo, para un agente
+        #[arg(long)]
+        json: bool,
+        /// Corre solo si el plan sigue siendo este
+        #[arg(long, value_name = "PLAN")]
+        id: Option<String>,
+        /// No pregunta aunque borre datos
+        #[arg(long)]
+        force: bool,
+    },
+    /// Dice en qué punto está la base y qué sigue
+    Status {
+        /// Completo, para un agente
+        #[arg(long)]
+        json: bool,
+    },
+    /// Lo que solo se usa para optimizar. Se corre como `stroma optimize`
+    #[command(hide = true)]
+    Optimize {
+        /// Qué optimizar. Sin decirlo, revisa el proyecto
+        #[command(subcommand)]
+        what: Option<Optimize>,
+        /// La revisión completa, para un agente
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// What makes a project lighter and is never needed for it to work. Without one, `stroma optimize` only looks.
+#[derive(Debug, Clone, Subcommand)]
+pub enum Optimize {
+    /// Junta las migraciones desde el inicio, para que una base nueva corra una sola
+    Genesis {
+        /// Hasta cuál, como 0020. Sin ella, todas
+        #[arg(long, value_name = "NUMERO")]
+        until: Option<String>,
+        /// De qué módulo, y si escribe
+        #[command(flatten)]
+        how: How,
+    },
+    /// Junta unas migraciones seguidas en un grupo, como las de una función nueva
+    Group {
+        /// Cómo se llama el grupo
+        name: String,
+        /// Cuáles: 0021..0027, o una por una
+        #[arg(required = true, value_name = "NUMEROS")]
+        migrations: Vec<String>,
+        /// De qué módulo, y si escribe
+        #[command(flatten)]
+        how: How,
+    },
+    /// Deshace un grupo, o genesis: sus migraciones vuelven del freezer. No toca ninguna base
+    Ungroup {
+        /// El grupo, o genesis
+        name: String,
+        /// De qué módulo, y si escribe
+        #[command(flatten)]
+        how: How,
+    },
+    /// Pasa las migraciones del código a archivos, para poder juntarlas
+    Files {
+        /// De qué módulo, y si escribe
+        #[command(flatten)]
+        how: How,
+    },
+}
+
+/// What the commands that join migrations have in common.
+#[derive(Debug, Clone, clap::Args)]
+pub struct How {
+    /// De qué módulo, si el proyecto tiene varios
+    #[arg(long, value_name = "MODULO")]
+    pub module: Option<String>,
+    /// Escribe los archivos. Sin ella solo enseña qué haría
+    #[arg(long)]
+    pub force: bool,
+    /// Enseña el plan completo, para un agente
+    #[arg(long)]
+    pub json: bool,
+    /// Escribe solo si el plan sigue siendo este
+    #[arg(long, value_name = "PLAN")]
+    pub id: Option<String>,
+}
+
+fn show(plan: &db::Plan, json: bool) -> Outcome {
+    if json {
+        println!("{}", serde_json::to_string_pretty(plan)?);
+    } else {
+        print!("{plan}");
+    }
+    Ok(())
+}
+
+fn still(plan: &db::Plan, id: Option<&str>) -> Outcome {
+    match id {
+        Some(id) if id != plan.id => {
+            Err(format!("El plan {id} ya no vale: algo cambió desde que se hizo. El de ahora es {}. Vuelve a leerlo antes de seguir.", plan.id).into())
+        }
+        _ => Ok(()),
+    }
+}
+
+impl How {
+    fn end(&self, plan: &db::Plan) -> Outcome {
+        still(plan, self.id.as_deref())?;
+        show(plan, self.json)?;
+        if self.force {
+            plan.write()?;
+        }
+        if !self.json {
+            println!();
+            println!("{}", if self.force { "Listo.".into() } else { format!("No se escribió nada. Para hacerlo: {}", plan.command) });
+        }
+        Ok(())
+    }
+}
+
+/// Asks who is at the terminal. A script has nobody to ask, and goes on.
+fn agrees() -> std::io::Result<bool> {
+    use std::io::{IsTerminal, Write, stdin, stdout};
+    if !stdin().is_terminal() || !stdout().is_terminal() {
+        return Ok(true);
+    }
+    print!("\n¿Seguir? Escribe sí: ");
+    stdout().flush()?;
+    let mut said = String::new();
+    stdin().read_line(&mut said)?;
+    Ok(["si", "sí", "s"].contains(&said.trim().to_lowercase().as_str()))
 }
 
 impl Db {
     /// Runs one of them.
     pub async fn run(self, db: &crate::Db, modules: &[Migrations]) -> Outcome {
         match self {
-            Self::Migrate => {
-                match db::migrate(db, modules).await? {
+            Self::Migrate { plan, json, id, force } => {
+                let p = db::plan(db, modules).await?;
+                still(&p, id.as_deref())?;
+                // To run it and have its JSON, say which plan it is...
+                if plan || json && id.is_none() {
+                    return show(&p, json);
+                }
+                let deletes = p.risks.iter().any(|r| r.harm == db::Harm::Loses);
+                if deletes && !json {
+                    show(&p, false)?;
+                    if !force && !agrees()? {
+                        return Err("No se corrió nada.".into());
+                    }
+                }
+                let n = db::migrate(db, modules).await?;
+                if json {
+                    return show(&p, true);
+                }
+                match n {
                     1 => println!("Corrió una migración."),
                     n => println!("Corrieron {n} migraciones."),
+                }
+                for s in p.places.iter().flat_map(|p| &p.next).filter(|s| s.of > 1) {
+                    println!("{} junta {}.", s.name, s.of);
                 }
                 for slow in db::review(db).await? {
                     println!("Aviso: {slow}");
                 }
             }
-            Self::Status => {
-                for s in db::status(db, modules).await? {
-                    println!("{} {} {} {}", if s.applied { "lista    " } else { "pendiente" }, s.module, s.version, s.name);
+            Self::Status { json } => {
+                let all = db::places(db, modules).await?;
+                if json {
+                    println!("{}", serde_json::to_string_pretty(&all)?);
+                } else {
+                    all.iter().for_each(|p| print!("{p}"));
                 }
             }
+            Self::Optimize { what: Some(what), .. } => what.run(db, modules).await?,
+            Self::Optimize { what: None, json } => {
+                let all = db::advice(db, modules).await?;
+                if json {
+                    println!("{}", serde_json::to_string_pretty(&all)?);
+                } else if all.is_empty() {
+                    println!("No encontré nada que convenga optimizar.");
+                } else {
+                    for a in &all {
+                        println!("{}\n  Ganas     {}\n  Con       {}\n", a.what, a.gain, a.how);
+                    }
+                    println!("No cambió nada. Son opciones: el proyecto funciona igual sin ellas.");
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+impl Optimize {
+    async fn run(self, db: &crate::Db, modules: &[Migrations]) -> Outcome {
+        match self {
+            Self::Genesis { until, how } => {
+                // A project in SQLite that is also tried in PostgreSQL needs both...
+                let also = match env_opt::<String>("STROMA_PRUEBAS_PG")? {
+                    Some(url) if db.dialect() == db::Dialect::Sqlite => Some(crate::Db::open(&url).await?),
+                    _ => None,
+                };
+                how.end(&db::genesis(db, also.as_ref(), modules, how.module.as_deref(), until.as_deref()).await?)?;
+            }
+            Self::Group { name, migrations, how } => how.end(&db::group(db, modules, how.module.as_deref(), &name, &migrations).await?)?,
+            Self::Ungroup { name, how } => how.end(&db::ungroup(modules, how.module.as_deref(), &name)?)?,
+            Self::Files { how } => how.end(&db::to_files(modules, how.module.as_deref(), &std::env::current_dir()?)?)?,
         }
         Ok(())
     }

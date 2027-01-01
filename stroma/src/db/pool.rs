@@ -136,7 +136,10 @@ pub(super) struct Pg(Arc<Inner>);
 impl Pg {
     /// Opens the first connection, so a wrong address is known at the start.
     pub(super) async fn open(url: &str, o: &Options) -> Result<Self, Error> {
-        let maker = Arc::new(Maker::new(url, o)?);
+        Self::with(Arc::new(Maker::new(url, o)?), o).await
+    }
+
+    pub(super) async fn with(maker: Arc<Maker>, o: &Options) -> Result<Self, Error> {
         // One of each four. With fewer than four, a slow transaction would leave too little for the others...
         let lanes = o.size / 4;
         // `create` ends by itself a little before, and it knows the reason...

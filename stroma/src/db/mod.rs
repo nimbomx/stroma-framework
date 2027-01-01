@@ -1,12 +1,18 @@
 //! PostgreSQL or SQLite with the same code: queries, transactions and migrations.
 
+mod advice;
 mod column;
+mod files;
+mod join;
 mod json;
+mod lab;
 pub(crate) mod migrate;
 mod pg;
+mod plan;
 mod pool;
 mod query;
 mod review;
+mod risk;
 pub(crate) mod watch;
 
 use std::future::Future;
@@ -21,12 +27,16 @@ use tokio::sync::Mutex;
 
 use pool::{Held, Pg};
 
+pub use advice::{Advice, advice};
 pub use column::{At, Cell, Column, Columns, Record};
+pub use join::{JoinError, genesis, group, to_files, ungroup};
 pub use json::Json;
-pub use migrate::{MigrationError, Migrations, Step, migrate, status};
+pub use migrate::{MigrationError, Migrations, Piece, Place, Step, Stretch, migrate, places, status};
 pub use pg::{Listener, Postgres};
+pub use plan::{Change, EXPLAIN, Plan, Where, plan};
 pub use query::{Kind, Query, ToValue, Value};
 pub use review::review;
+pub use risk::{Harm, Risk};
 pub use watch::{Seen, watch};
 
 /// Why a query did not happen.
@@ -186,7 +196,11 @@ impl Db {
             let pool = if memory { pool.idle_timeout(None).max_lifetime(None) } else { pool };
             Link::Lite(pool.connect_with(c).await?)
         };
-        Ok(Self { link, clock: Clock::default(), rang: Arc::default() })
+        Ok(Self::on(link))
+    }
+
+    fn on(link: Link) -> Self {
+        Self { link, clock: Clock::default(), rang: Arc::default() }
     }
 
     /// An empty SQLite that lives while it is used. For tests.

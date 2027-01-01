@@ -35,7 +35,9 @@ type Wire = Connection<Socket, <MakeRustlsConnect as tokio_postgres::tls::MakeTl
 
 /// Opens connections.
 pub(super) struct Maker {
-    to: Config,
+    pub(super) to: Config,
+    /// `sslmode` and `sslrootcert`, as the address says them.
+    pub(super) ssl: [Option<String>; 2],
     tls: MakeRustlsConnect,
     pub(super) wait: Duration,
 }
@@ -64,7 +66,14 @@ impl Maker {
         // A certificate that you name is one to check, also with `require`, as in libpq...
         let check = matches!(mode.as_deref(), Some("verify-ca" | "verify-full")) || root.is_some();
         let tls = tls(check, root.as_deref()).map_err(|e| bad(&format!(": {e}")))?;
-        Ok(Self { to, tls: MakeRustlsConnect::new(tls), wait: o.wait })
+        Ok(Self { to, ssl: [mode, root], tls: MakeRustlsConnect::new(tls), wait: o.wait })
+    }
+
+    /// The same server, in another database.
+    pub(super) fn at(&self, base: &str) -> Self {
+        let mut to = self.to.clone();
+        to.dbname(base);
+        Self { to, ssl: self.ssl.clone(), tls: self.tls.clone(), wait: self.wait }
     }
 
     /// A server that is starting refuses at first, so it tries again until the time ends.

@@ -17,7 +17,7 @@ Lo demás que falta está en [decisiones](docs/decisiones.md).
 Necesitas [Rust](https://rustup.rs) 1.94 o posterior y un compilador de C. La instalación tarda unos minutos.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.11 stroma-cli
 stroma new tienda
 ```
 

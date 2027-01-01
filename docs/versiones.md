@@ -17,7 +17,7 @@ Lo que cambie después en `main` no llega a tu proyecto. `Cargo.lock` guarda ade
 Guarda antes tu trabajo en Git. Luego, con el número de la versión nueva:
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.11 stroma-cli
 cd tienda
 stroma upgrade
 stroma test

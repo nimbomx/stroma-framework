@@ -15,7 +15,7 @@ A Rust framework for APIs, websites and agents. It runs on axum, tokio and Postg
 You need [Rust](https://rustup.rs) 1.94 or later and a C compiler. Installing takes a few minutes.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.11 stroma-cli
 stroma new shop
 ```
 

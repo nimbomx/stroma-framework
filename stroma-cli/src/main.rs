@@ -5,6 +5,7 @@ mod add;
 mod docs;
 mod generate;
 mod guides;
+mod mcp;
 #[cfg(all(feature = "panel", unix))]
 mod panel;
 mod project;
@@ -118,6 +119,19 @@ enum Tool {
     },
     /// Revisa el código del proyecto de esta carpeta con las reglas de Rust
     Check,
+    /// Revisa qué convendría optimizar en este proyecto. Sus opciones están en `stroma optimize --help`
+    #[command(disable_help_flag = true)]
+    Optimize {
+        /// Lo que va después
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true, hide = true)]
+        args: Vec<OsString>,
+    },
+    /// Conecta a tu agente con este proyecto, para que vea, explique y corra sus migraciones: `claude mcp add stroma -- stroma mcp`
+    Mcp {
+        /// De qué programa, si el proyecto tiene varios
+        #[arg(long)]
+        bin: Option<String>,
+    },
     /// Lee una guía, o lista todas si no dices cuál
     Guide {
         /// El nombre de la guía
@@ -307,6 +321,17 @@ fn main() -> ExitCode {
         },
         Tool::Check => match project::tool(&from, &["clippy", "--all-targets"], &[]) {
             Ok(code) => return code,
+            Err(why) => Err(why),
+        },
+        Tool::Optimize { args } => {
+            let all: Vec<OsString> = ["db", "optimize"].into_iter().map(Into::into).chain(args).collect();
+            match project::run(&from, &all) {
+                Ok(code) => return code,
+                Err(why) => Err(why),
+            }
+        }
+        Tool::Mcp { bin } => match mcp::serve(&from, bin.as_deref()) {
+            Ok(()) => return ExitCode::SUCCESS,
             Err(why) => Err(why),
         },
         Tool::New { name, clean, demo, db, setup, path } => {

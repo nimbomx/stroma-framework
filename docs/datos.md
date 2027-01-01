@@ -29,7 +29,15 @@ Usa estas palabras donde las dos bases difieren. Si no bastan, `step_for` recibe
 | `{timestamp}` | `TIMESTAMPTZ` | `TEXT` |
 | `{date}` y `{time}` | `DATE` y `TIME` | `TEXT` |
 
-`migrate(&db, &tablas())` corre las que faltan. Nunca edites una que ya corrió: el arranque se detiene y dice cuál. Agrega otra. Cada una es una transacción, y dos procesos que arrancan juntos esperan su turno.
+`migrate(&db, &tablas())` corre las que faltan. Nunca edites una que ya corrió: el arranque se detiene y dice cuál, antes de tocar nada. Agrega otra. Cada una es una transacción, y dos procesos que arrancan juntos esperan su turno.
+
+```sh
+stroma db status
+stroma db migrate --plan
+stroma db migrate
+```
+
+`--plan` dice qué correría y qué arriesgas con los datos que tiene hoy esa base: qué tabla o columna se borra, con cuántas filas, y qué detiene las escrituras. No corre nada. Con `--json` trae también cada sentencia. En una terminal, `migrate` pregunta antes de borrar datos; `--force` contesta que sí, y un script no recibe preguntas.
 
 ## Consultar
 

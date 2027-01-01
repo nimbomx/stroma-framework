@@ -7,7 +7,23 @@ Stroma usa `0.MENOR.PARCHE` mientras no llegue a 1.0:
 
 La versión 1.0 llegará cuando haya proyectos en producción y la forma de usarlo ya no cambie seguido. Todas las piezas comparten número. Tu proyecto queda atado a la versión con que lo creaste y no cambia hasta que tú lo digas: [cómo subirlo](docs/versiones.md).
 
-Por ahora salen betas, como `0.1.0-beta.10`. Entre una y otra puede cambiar cualquier cosa. La primera versión sin ese nombre será `0.1.0`.
+Por ahora salen betas, como `0.1.0-beta.11`. Entre una y otra puede cambiar cualquier cosa. La primera versión sin ese nombre será `0.1.0`.
+
+## 0.1.0-beta.11
+
+- `stroma db migrate --plan` dice [qué correría y qué arriesgas](docs/datos.md) con los datos que tiene esa base, antes de correr nada. En una terminal, `migrate` pregunta antes de borrar datos.
+- `stroma mcp` [conecta a tu agente](docs/comando.md) con las migraciones del proyecto: ve el estado, pide el plan, te lo explica y lo hace si aceptas. Lo que borra datos lo corres tú.
+- `stroma optimize` dice [qué convendría optimizar](docs/a-fondo/optimizar.md). Junta las migraciones desde el inicio en una, `genesis`, para que una base nueva corra una sola, o unas seguidas en un grupo. Las originales se conservan y todo se puede deshacer.
+- Las migraciones pueden ser archivos de una carpeta, con `stroma::migrations!("agenda", "migraciones/agenda")`.
+- `migrate` compara todo lo que la base ya corrió antes de tocar nada. Antes podía correr las de un módulo y detenerse en el siguiente.
+- `stroma db status` dice en qué punto está cada módulo y qué sigue.
+
+### Al actualizar
+
+- No hay que cambiar nada para correr tu proyecto. Tus migraciones pueden seguir en el código.
+- Si usas `stroma::db::status` en tu código, `name` ahora es `String` y puede fallar con `MigrationError`. `MigrationError` tiene un caso nuevo, `Files`, y `Changed` y `Failed` traen el nombre de la migración.
+- Si lees lo que escribe `stroma db status` en un script, usa `--json`: el texto cambió.
+- Si ya corriste `stroma add docker` y vas a usar genesis, copia la carpeta `migraciones` a la imagen, como en el `Dockerfile` nuevo.
 
 ## 0.1.0-beta.10
 

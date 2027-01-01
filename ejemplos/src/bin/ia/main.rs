@@ -2,6 +2,7 @@
 //! `stroma ia agente`, y lo mismo con `evals`, `conectores` y `mcp`.
 
 mod agente;
+mod cambios;
 mod conectores;
 mod evals;
 mod mcp;

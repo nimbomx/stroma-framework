@@ -18,7 +18,7 @@ pub fn near(from: &Path) -> Option<PathBuf> {
 }
 
 /// Like `near`. A repository with several packages may also say which one it means, in `[workspace.metadata.stroma]`.
-fn root(from: &Path) -> Option<PathBuf> {
+pub fn root(from: &Path) -> Option<PathBuf> {
     from.ancestors().find_map(|d| {
         let text = std::fs::read_to_string(d.join("Cargo.toml")).ok()?;
         if uses_stroma(&text) {

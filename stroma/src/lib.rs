@@ -63,7 +63,7 @@ pub use db::Db;
 pub use form::Sent;
 pub use problem::{FieldError, Problem};
 pub use program::Program;
-pub use stroma_macros::{Fail, Row, api, data, sql, tools};
+pub use stroma_macros::{Fail, Row, api, data, migrations, sql, tools};
 pub use validate::{Validate, Validator};
 
 // What the macros name, and what a project needs without adding it to its own Cargo.toml.

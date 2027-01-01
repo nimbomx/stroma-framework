@@ -46,6 +46,7 @@ diseno	Diseño	stroma/src/lib.rs
 diseno-ia	Diseño	stroma/src/ai/mod.rs
 decisiones	Diseño	Cargo.toml
 a-fondo/datos	A fondo	ejemplos/tests/fondo/datos.rs,ejemplos/tests/fondo/citas.rs
+a-fondo/optimizar	A fondo	stroma/src/db/join.rs,stroma/src/db/lab.rs,stroma/src/db/advice.rs,stroma/src/db/files.rs,ejemplos/migraciones,ejemplos/build.rs
 a-fondo/peticiones	A fondo	ejemplos/tests/fondo/peticiones.rs,ejemplos/tests/fondo/formularios.rs
 a-fondo/servicios	A fondo	ejemplos/tests/fondo/servicios.rs,stroma/src/client.rs,stroma/src/connect.rs,stroma/src/webhook.rs
 a-fondo/cuentas	A fondo	ejemplos/tests/fondo/cuentas.rs
