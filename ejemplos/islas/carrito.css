@@ -1,0 +1,1 @@
+.carrito { display: grid; gap: var(--space-sm); justify-items: start; min-block-size: 8rem; }

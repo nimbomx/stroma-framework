@@ -1,0 +1,29 @@
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg); padding: var(--space-md) max(1rem, (100% - 60rem) / 2); border-bottom: var(--hairline) solid var(--border); }
+.barra nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.barra nav a { padding: 6px 0; text-decoration: none; color: var(--muted); }
+.barra nav a:hover, .barra nav a[aria-current] { color: var(--text); }
+.barra nav a[aria-current] { box-shadow: 0 2px var(--accent); }
+.hoja { width: min(60rem, 100% - 2rem); margin: var(--space-2xl) auto; }
+.hoja h1 { font-size: 26px; }
+.hoja h2 { margin-top: 0; }
+.hoja section { margin-bottom: var(--space-lg); }
+.hoja .card > :last-child { margin-bottom: 0; }
+.piezas, .productos { list-style: none; padding: 0; margin: 0 0 var(--space-xl); }
+.piezas li { display: grid; gap: var(--space-xs) var(--space-xl); padding: var(--space-lg) 0; border-top: var(--hairline) solid var(--border); }
+.piezas li > * { margin: 0; }
+@media (min-width: 40rem) { .piezas li { grid-template-columns: 1fr 2fr; } }
+.productos { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
+.fila { display: flex; gap: var(--space-sm); align-items: center; justify-content: space-between; }
+.fila + .fila { margin-top: var(--space-sm); }
+.productos .fila input { width: 5rem; }
+.campos { display: grid; gap: var(--space-lg); align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+.campos .field { margin: 0; }
+.campos :is(input, select, button) { height: 40px; }
+.dichos { list-style: none; padding: 0; margin: 0 0 var(--space-lg); height: 18rem; overflow-y: auto; overflow-wrap: anywhere; }
+.error:empty { display: none; }
+section:has(> table) { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px var(--space-md) 6px 0; text-align: left; border-bottom: var(--hairline) solid var(--border); white-space: nowrap; }
+th { font-size: 13px; font-weight: 500; color: var(--muted); }
+code { font: 13px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+pre { overflow-x: auto; }

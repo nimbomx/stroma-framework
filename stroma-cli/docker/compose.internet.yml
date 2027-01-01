@@ -1,0 +1,6 @@
+# En un servidor donde nadie más usa los puertos 80 y 443. Caddy consigue el certificado solo.
+services:
+    entrada:
+        ports: ['80:80', '443:443', '443:443/udp']
+        environment:
+            DIRECCION: ${DOMINIO:?corre ./preparar.sh}

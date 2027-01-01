@@ -1,0 +1,39 @@
+[package]
+name = "stroma-cli"
+description = "Empieza proyectos de Stroma y lee sus guías"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "stroma"
+path = "src/main.rs"
+
+[features]
+default = ["chatgpt", "panel"]
+# `stroma chatgpt`, para desarrollar con tu plan. Sin ella, la herramienta compila más rápido.
+chatgpt = ["dep:stroma", "stroma/chatgpt", "dep:tokio"]
+# `stroma panel`, la página para vigilar y publicar un proyecto. No va en el programa que publicas.
+panel = ["dep:stroma", "dep:tokio", "tokio/process", "dep:base64", "dep:serde", "dep:sha2"]
+
+[dependencies]
+clap.workspace = true
+console.workspace = true
+base64 = { workspace = true, optional = true }
+rand.workspace = true
+serde = { workspace = true, optional = true }
+serde_json.workspace = true
+sha2 = { workspace = true, optional = true }
+stroma = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+
+[dev-dependencies]
+tower.workspace = true
+
+[lints]
+workspace = true

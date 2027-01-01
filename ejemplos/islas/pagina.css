@@ -1,0 +1,2 @@
+.productos { display: grid; gap: var(--space-sm); padding: 0; list-style: none; }
+.productos li { display: flex; gap: var(--space-md); align-items: center; justify-content: space-between; min-block-size: 2.5rem; }

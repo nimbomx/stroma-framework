@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Falla de seguridad / Security
+    url: https://github.com/nimbomx/stroma-framework/security/advisories/new
+    about: En privado, no en un issue. / Report it privately.

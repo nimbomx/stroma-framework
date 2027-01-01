@@ -1,0 +1,57 @@
+# Las de a-fondo/ responden preguntas concretas: se llega a ellas desde la guía corta y con `stroma docs`.
+# Las guías, en el orden en que se leen. nombre<TAB>grupo<TAB>código que explica (archivos o carpetas, con comas)
+inicio	Primeros pasos	stroma-cli/plantilla/src/main.rs
+arquitectura	Primeros pasos	stroma/src/lib.rs,stroma/src/app.rs,stroma-cli/plantilla/src/lib.rs
+modulos	Framework	stroma-macros/src,ejemplos/src/bin/tareas.rs
+peticiones	Framework	stroma/src/http.rs,stroma/src/form.rs,stroma/src/validate.rs,stroma/src/problem.rs
+api	Framework	stroma/src/openapi.rs
+demo	Primeros pasos	stroma-cli/demo
+comando	Framework	stroma/src/command.rs,stroma-cli
+versiones	Framework	stroma-cli/src/upgrade.rs
+panel	Framework	stroma-cli/src/panel
+instalar	Framework	stroma-cli/docker
+respaldos	Framework	stroma/src/backup.rs,ejemplos/tests/fondo/respaldos.rs
+velocidad	Framework	stroma-cli/src/speed.rs
+programa	Framework	stroma/src/program.rs,stroma/src/address.rs,stroma/src/body.rs
+datos	Framework	stroma/src/db,ejemplos/src/bin/pedidos.rs
+colas	Framework	stroma/src/queue,stroma/src/redis.rs
+archivos	Framework	stroma/src/files,stroma-cli/src/add.rs,ejemplos/src/bin/album.rs
+imagenes	Framework	stroma/src/images.rs,ejemplos/src/bin/fotos.rs
+video	Framework	stroma/src/video.rs
+correo	Framework	stroma/src/mail.rs
+comunicacion	Framework	stroma/src/compress.rs
+autenticacion	Framework	stroma/src/auth/mod.rs,stroma/src/auth/guard.rs,stroma/src/auth/routes.rs
+primer-acceso	Framework	stroma/src/auth/setup.rs
+secretos	Framework	stroma/src/vault.rs,ejemplos/tests/fondo/secretos.rs
+pantallas	Framework	stroma/src/auth/pages.rs,ejemplos/src/bin/acceso.rs
+apariencia	Framework	stroma/src/ui.rs,stroma/src/ui.css
+interfaz	Framework	stroma/src/ui.css,stroma-cli/reglas/proyecto.md
+accesibilidad	Framework	stroma/src/page/review.rs,stroma-cli/plantilla/src/paginas.rs
+nativo	Framework	stroma/src/page.rs
+islas	Framework	stroma/src/islands.rs,stroma/src/islands.js,ejemplos/src/bin/mostrador.rs
+encontrar	Framework	stroma/src/page.rs
+eventos	Framework	stroma/src/events.rs
+cache	Framework	stroma/src/cache.rs
+websockets	Framework	stroma/src/ws.rs,ejemplos/src/bin/sala.rs
+pruebas	Framework	stroma/src/testing.rs
+errores	Framework	ejemplos/src/bin/pedidos.rs
+herramientas	IA	stroma/src/tools.rs,stroma/src/mcp.rs,stroma/src/oauth.rs
+modelos	IA	stroma/src/ai/mod.rs,stroma/src/ai/anthropic.rs,stroma/src/ai/openai.rs,stroma/src/ai/gemini.rs,stroma/src/ai/openrouter.rs,stroma/src/ai/wire.rs
+embeddings	IA	stroma/src/ai/embed.rs,stroma/src/ai/library.rs,ejemplos/src/bin/ayuda.rs
+suscripcion	IA	stroma/src/chatgpt.rs,stroma/src/chatgpt_tests.rs,ejemplos/src/bin/ensayo.rs
+agentes	IA	stroma/src/ai/agent.rs,stroma/src/ai/guard.rs
+en-vivo	IA	stroma/src/ai/team.rs,ejemplos/src/bin/tienda.rs
+evals	IA	stroma/src/evals.rs
+diseno	Diseño	stroma/src/lib.rs
+diseno-ia	Diseño	stroma/src/ai/mod.rs
+decisiones	Diseño	Cargo.toml
+a-fondo/datos	A fondo	ejemplos/tests/fondo/datos.rs,ejemplos/tests/fondo/citas.rs
+a-fondo/peticiones	A fondo	ejemplos/tests/fondo/peticiones.rs,ejemplos/tests/fondo/formularios.rs
+a-fondo/servicios	A fondo	ejemplos/tests/fondo/servicios.rs,stroma/src/client.rs,stroma/src/connect.rs,stroma/src/webhook.rs
+a-fondo/cuentas	A fondo	ejemplos/tests/fondo/cuentas.rs
+a-fondo/colas	A fondo	ejemplos/tests/fondo/colas.rs
+a-fondo/tiempo-real	A fondo	ejemplos/tests/fondo/prestamos.rs
+a-fondo/pruebas	A fondo	ejemplos/tests/fondo/main.rs
+a-fondo/errores	A fondo	stroma/src/problem.rs,stroma/src/page/error.rs
+a-fondo/operacion	A fondo	stroma/src/program.rs
+a-fondo/ia	A fondo	ejemplos/tests/fondo/ayuda.rs

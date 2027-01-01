@@ -1,0 +1,8 @@
+.git
+.env*
+**/*.sqlite*
+target
+instalacion
+archivos
+islas/node_modules
+islas/dist

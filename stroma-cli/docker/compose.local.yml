@@ -1,0 +1,4 @@
+# Para probar en una computadora: http://localhost:8080
+services:
+    entrada:
+        ports: ['127.0.0.1:${PUERTO:-8080}:8080']

@@ -1,0 +1,26 @@
+[package]
+name = "comparacion"
+description = "La tienda de ../benchmark con Stroma en Rust, para medirla junto a las otras"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "tienda-rust"
+path = "src/main.rs"
+
+[dependencies]
+argon2.workspace = true
+hex.workspace = true
+maud.workspace = true
+# The same allocator as Laravel's shop.
+mimalloc = "0.1"
+stroma.workspace = true
+subtle.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,16 @@
+name: Algo falla / Bug
+description: Stroma hace algo distinto de lo que dicen sus guías
+labels: [bug]
+body:
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Qué hiciste, qué esperabas y qué pasó
+      description: Con el código más corto que lo repita. No pegues contraseñas ni llaves.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Stroma, sistema y base de datos
+      placeholder: 0.1.0, Ubuntu 24.04, PostgreSQL 16
+    validations: { required: true }

@@ -1,0 +1,85 @@
+# Tests each change. Each Monday it only looks for known problems in its libraries.
+name: pruebas
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pruebas:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          # Only this job reaches it, and it dies with the job.
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: stroma
+        ports: ["127.0.0.1:5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["127.0.0.1:6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      STROMA_PRUEBAS_PG: postgres://postgres@127.0.0.1:5432/stroma
+      STROMA_PRUEBAS_REDIS: redis://127.0.0.1:6379/9
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: rust-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: rust-${{ hashFiles('Cargo.lock') }}-
+      - name: Formato
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - name: Pruebas
+        run: cargo test --locked --workspace --all-features --no-fail-fast
+      # The files that `stroma add preact` and `stroma add solid` leave do build.
+      - name: Islas
+        run: |
+          (cd ejemplos/islas && npm ci --ignore-scripts && npm run build)
+          cargo run --locked -p stroma-cli -- new prueba --clean --path stroma
+          (cd prueba && ../target/debug/stroma add solid && cd islas && npm ci --ignore-scripts && npm run build)
+          rm -r prueba
+      # Each piece compiles alone, as in a project that only turns on what it uses.
+      - name: Cada característica sola
+        run: for f in "" redis mail mcp ai images video islands chatgpt s3 r2; do cargo check --locked -p stroma --features "$f" || exit 1; done
+
+  bibliotecas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Fallas conocidas
+        env:
+          VERSION: v0.23.0
+          SHA256: 4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811
+        run: |
+          name="cargo-audit-x86_64-unknown-linux-musl-$VERSION"
+          curl -sSfL -o "$RUNNER_TEMP/audit.tgz" "https://github.com/rustsec/rustsec/releases/download/cargo-audit%2F$VERSION/$name.tgz"
+          echo "$SHA256  $RUNNER_TEMP/audit.tgz" | sha256sum -c
+          tar xzf "$RUNNER_TEMP/audit.tgz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$name/cargo-audit" audit --deny warnings

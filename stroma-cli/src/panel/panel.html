@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de Stroma</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+<header>
+  <div><strong id="project">Panel</strong> <span class="muted" id="dir"></span></div>
+  <nav aria-label="Dónde mirar">
+    <a href="#aqui" id="to-here">En esta computadora</a>
+    <a href="#internet" id="to-web">En internet</a>
+  </nav>
+</header>
+
+<main id="lost" hidden>
+  <h1>Este panel ya se cerró</h1>
+  <p>Ábrelo otra vez desde la carpeta de tu proyecto con <code>stroma panel</code>.</p>
+</main>
+
+<main id="here" hidden>
+  <section class="lead" aria-live="polite">
+    <div><h1 id="here-title"></h1><p id="here-note" class="muted"></p></div>
+    <div class="actions" id="here-actions"></div>
+  </section>
+  <div class="job" data-tab="here"></div>
+  <section><h2>Rendimiento</h2><div id="here-traffic"></div></section>
+  <div class="two">
+    <section><h2>Lo que hicieron los agentes</h2><div id="changes"></div></section>
+    <section><h2>Pruebas</h2><div id="tests"></div></section>
+  </div>
+</main>
+
+<main id="web" hidden>
+  <section class="lead" aria-live="polite">
+    <div><h1 id="web-title"></h1><p id="web-note" class="muted"></p></div>
+    <div class="actions" id="web-actions"></div>
+  </section>
+  <div class="job" data-tab="web"></div>
+  <section id="web-monitor"><h2>Rendimiento</h2><div id="web-traffic"></div></section>
+  <section id="vars-section">
+    <h2>Variables</h2>
+    <p class="muted">Se guardan en el servidor y aquí solo ves sus nombres. No se escriben en tu computadora.</p>
+    <ul class="rows" id="vars"></ul>
+    <form id="var-form" class="line" autocomplete="off">
+      <label class="field"><span>Nombre</span><input name="key" required pattern="[A-Z_][A-Z0-9_]*" placeholder="SMTP_CLAVE" spellcheck="false" autocapitalize="characters"></label>
+      <label class="field"><span>Valor</span><input name="value" type="password" required autocomplete="new-password"></label>
+      <button>Guardar</button>
+    </form>
+  </section>
+  <section id="releases-section"><h2>Versiones</h2><ul class="rows" id="releases"></ul></section>
+  <section>
+    <details id="server-box">
+      <summary>Datos del servidor</summary>
+      <form id="server-form">
+        <label class="field"><span>Servidor</span><input name="place" required placeholder="root@203.0.113.7" spellcheck="false" autocapitalize="none"><small class="muted">Entra con las llaves SSH que ya tiene esta computadora.</small></label>
+        <label class="field"><span>Dirección pública</span><input name="origin" required placeholder="https://tienda.mx" spellcheck="false" autocapitalize="none"></label>
+        <div class="two">
+          <label class="field"><span>Puerto del programa</span><input name="port" type="number" min="1024" max="65535" value="8080" required></label>
+          <label class="field"><span>Puerto SSH</span><input name="ssh" type="number" min="1" max="65535" value="22" required></label>
+        </div>
+        <fieldset>
+          <legend>Si el servidor se reinicia</legend>
+          <label class="check"><input type="radio" name="ram" value="" checked><span>El sitio vuelve solo<br><small class="muted">Las variables quedan cifradas en el servidor.</small></span></label>
+          <label class="check"><input type="radio" name="ram" value="1"><span>El sitio espera a que mandes las variables<br><small class="muted">Viven solo en memoria. Hasta que las mandes, el sitio está apagado.</small></span></label>
+        </fieldset>
+        <button>Guardar y conectar</button>
+      </form>
+    </details>
+  </section>
+</main>
+<script src="/panel.js"></script>
+</body>
+</html>

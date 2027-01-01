@@ -1,0 +1,7 @@
+# Avisos que `cargo audit` no toma como falla. Cada uno lleva su motivo y cuándo se quita. Los demás siguen deteniendo los cambios.
+[advisories]
+ignore = [
+    # basic-toml ya no tiene quien la mantenga; no es una falla. La trae `age`, de los respaldos cifrados, y solo corre al compilar.
+    # Aceptado el 2026-12-31. Se quita cuando `age` deje de usarla: `cargo tree -i basic-toml -e all --all-features`.
+    "RUSTSEC-2026-0374",
+]

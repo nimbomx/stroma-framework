@@ -1,0 +1,7 @@
+target/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+/ejemplos/islas/node_modules/
+/ejemplos/islas/dist/

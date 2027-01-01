@@ -1,0 +1,12 @@
+# La plantilla de `stroma agent`. Se compila y se prueba con lo demás.
+[package]
+name = "agente"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+stroma = { path = "../../stroma", features = ["ai"] }
+
+[lints.rust]
+unsafe_code = "forbid"

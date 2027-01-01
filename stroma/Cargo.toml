@@ -1,0 +1,145 @@
+[package]
+name = "stroma"
+description = "Un framework para APIs, sitios y agentes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[features]
+default = []
+# Cola, caché y avisos en Redis.
+redis = ["dep:redis"]
+# Entrar con contraseñas que otro sistema guardó con bcrypt. Al entrar se guardan de la forma de Stroma.
+bcrypt = ["dep:bcrypt"]
+# Llamar a otros servicios por HTTP.
+client = ["dep:reqwest", "dep:base64"]
+# Correo por SMTP.
+mail = ["dep:lettre"]
+# El servidor MCP y el inicio de sesión de agentes.
+mcp = ["dep:rmcp", "dep:base64"]
+# Modelos, agentes, equipos y evals.
+ai = ["dep:reqwest", "dep:base64"]
+# Tu plan de ChatGPT, solo en tu máquina y para desarrollar. No va en `full` ni en lo que publicas.
+chatgpt = ["ai", "dep:jsonwebtoken"]
+# Archivos en un bucket. Enciende solo la de tu empresa.
+s3 = ["dep:reqwest", "dep:hmac"]
+r2 = ["dep:reqwest", "dep:hmac"]
+# Varios tamaños de cada imagen, en WebP.
+images = ["dep:image", "dep:fast_image_resize", "dep:webp"]
+# Video para la web con el FFmpeg del servidor. No agrega bibliotecas.
+video = ["tokio/process"]
+# Respaldos cifrados con el formato de age.
+backup = ["dep:age"]
+# Partes de una página hechas con Solid u otra biblioteca. No agrega bibliotecas de Rust.
+islands = []
+full = ["redis", "bcrypt", "client", "mail", "mcp", "ai", "images", "video", "backup", "islands"]
+
+[dependencies]
+age = { workspace = true, optional = true }
+stroma-macros.workspace = true
+axum.workspace = true
+argon2.workspace = true
+# La misma que usa rustls.
+aws-lc-rs.workspace = true
+base64 = { workspace = true, optional = true }
+bcrypt = { workspace = true, optional = true }
+bytes.workspace = true
+clap.workspace = true
+jiff.workspace = true
+uuid.workspace = true
+croner.workspace = true
+deadpool.workspace = true
+dotenvy.workspace = true
+fast_image_resize = { workspace = true, optional = true }
+futures-util.workspace = true
+hex.workspace = true
+hmac = { workspace = true, optional = true }
+hyper.workspace = true
+hyper-util.workspace = true
+http-body-util.workspace = true
+image = { workspace = true, optional = true }
+jsonwebtoken = { workspace = true, optional = true }
+lettre = { workspace = true, optional = true }
+maud.workspace = true
+rand.workspace = true
+redis = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+rmcp = { workspace = true, optional = true }
+rustls.workspace = true
+rustls-native-certs.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_html_form.workspace = true
+serde_json.workspace = true
+serde_path_to_error.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-postgres.workspace = true
+tokio-postgres-rustls.workspace = true
+tokio-util.workspace = true
+tower.workspace = true
+# La misma que usa axum, para que las pruebas abran WebSockets sin compilar otra.
+tokio-tungstenite.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+webp = { workspace = true, optional = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+image.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+base64.workspace = true
+sha2.workspace = true
+url.workspace = true
+
+[[test]]
+name = "archivos"
+required-features = ["s3"]
+
+[[test]]
+name = "cliente"
+required-features = ["client"]
+
+[[test]]
+name = "correo"
+required-features = ["mail"]
+
+[[test]]
+name = "mcp"
+required-features = ["mcp"]
+
+[[test]]
+name = "modelos"
+required-features = ["ai"]
+
+[[test]]
+name = "agentes"
+required-features = ["ai"]
+
+[[test]]
+name = "biblioteca"
+required-features = ["ai"]
+
+[[test]]
+name = "imagenes"
+required-features = ["images"]
+
+[[test]]
+name = "islas"
+required-features = ["islands"]
+
+[[test]]
+name = "video"
+required-features = ["video"]

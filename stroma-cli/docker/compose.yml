@@ -1,0 +1,82 @@
+# La instalación completa. Lee LEEME.md: primero va ./preparar.sh. Aquí nada se publica: eso lo hace uno de los otros compose.*.yml.
+x-comun: &comun
+    restart: unless-stopped
+    init: true
+    logging:
+        options: { max-size: 10m, max-file: '3' }
+
+x-programa: &programa
+    <<: *comun
+    image: __NOMBRE__:${VERSION:-latest}
+    pull_policy: never
+    env_file: programa.env
+    # Lo que esté contestando termina antes de apagarse.
+    stop_grace_period: 40s
+
+services:
+    bd:
+        <<: *comun
+        image: postgres:18-bookworm
+        environment:
+            POSTGRES_DB: __NOMBRE__
+            POSTGRES_PASSWORD: ${CLAVE_BD:?corre ./preparar.sh}
+            CLAVE_BD_WEB: ${CLAVE_BD_WEB:?corre ./preparar.sh}
+        volumes:
+            - bd:/var/lib/postgresql
+            - ./roles.sh:/docker-entrypoint-initdb.d/roles.sh:ro
+        mem_limit: 512m
+        healthcheck:
+            # Por la red: mientras crea la base solo atiende por dentro.
+            test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', '__NOMBRE__']
+            interval: 5s
+            retries: 24
+
+    # Pone al día las tablas y termina. Es el único que entra como dueño de la base.
+    migrar:
+        <<: *programa
+        command: ['db', 'migrate']
+        restart: 'no'
+        depends_on: { bd: { condition: service_healthy } }
+        environment:
+            BASE_URL: postgres://postgres:${CLAVE_BD}@bd/__NOMBRE__
+
+    app:
+        <<: *programa
+        depends_on: { migrar: { condition: service_completed_successfully } }
+        networks: { default: { aliases: [__NOMBRE__-app] } }
+        mem_limit: 512m
+        environment:
+            BASE_URL: postgres://__NOMBRE___web:${CLAVE_BD_WEB}@bd/__NOMBRE__
+            # La entrada dice quién visita, y tira lo que el visitante haya escrito ahí.
+            PROXIES: 1
+#archivos#
+            ARCHIVOS_CARPETA: /archivos
+        volumes:
+            - archivos:/archivos
+#fin#
+        healthcheck:
+            test: ['CMD', 'bash', '-c', 'exec 3<>/dev/tcp/127.0.0.1/8080; printf "GET /up HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3; head -1 <&3 | grep -q " 200"']
+            interval: 10s
+            start_period: 30s
+            start_interval: 1s
+
+    entrada:
+        <<: *comun
+        image: caddy:2-alpine
+        depends_on: [app]
+        # Mientras cambia nadie contesta: que no espere a las conexiones abiertas.
+        stop_grace_period: 2s
+        mem_limit: 128m
+        environment:
+            DIRECCION: ':8080'
+            CONFIA: 127.0.0.1/32
+        volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy:/data
+
+volumes:
+    bd:
+    caddy:
+#archivos#
+    archivos:
+#fin#

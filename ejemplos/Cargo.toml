@@ -1,0 +1,25 @@
+[package]
+name = "ejemplos"
+description = "Programas pequeños y completos con Stroma"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+maud.workspace = true
+stroma = { workspace = true, features = ["ai", "backup", "bcrypt", "client", "images", "islands", "mail", "mcp", "r2", "video"] }
+
+[features]
+# Para tus ensayos con tu plan de ChatGPT. Lo que publicas no la enciende.
+chatgpt = ["stroma/chatgpt"]
+
+[[bin]]
+name = "ensayo"
+required-features = ["chatgpt"]
+
+[lints.rust]
+unsafe_code = "forbid"

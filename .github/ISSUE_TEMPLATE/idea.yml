@@ -1,0 +1,10 @@
+name: Falta algo / Idea
+description: Algo que quieres lograr y hoy no se puede
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué quieres lograr
+      description: El problema antes que la solución, y cómo lo resuelves hoy.
+    validations: { required: true }

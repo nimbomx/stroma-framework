@@ -1,0 +1,22 @@
+# En un servidor compartido que ya tiene Traefik 3, como el que instala Dokploy. Solo la entrada se une a la red de todos.
+services:
+    entrada:
+        networks: [default, compartida]
+        environment:
+            # El https ya lo puso Traefik, que llega desde una dirección privada.
+            CONFIA: private_ranges
+        labels:
+            traefik.enable: 'true'
+            traefik.docker.network: ${RED_TRAEFIK:-dokploy-network}
+            traefik.http.services.__NOMBRE__.loadbalancer.server.port: '8080'
+            traefik.http.routers.__NOMBRE__.rule: Host(`${DOMINIO:?corre ./preparar.sh}`)
+            traefik.http.routers.__NOMBRE__.entrypoints: websecure
+            traefik.http.routers.__NOMBRE__.tls.certresolver: letsencrypt
+            traefik.http.routers.__NOMBRE___http.rule: Host(`${DOMINIO}`)
+            traefik.http.routers.__NOMBRE___http.entrypoints: web
+            traefik.http.routers.__NOMBRE___http.middlewares: redirect-to-https@file
+
+networks:
+    compartida:
+        name: ${RED_TRAEFIK:-dokploy-network}
+        external: true

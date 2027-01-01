@@ -1,0 +1,12 @@
+[package]
+name = "tienda_demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+stroma = { path = "../../stroma", features = ["mcp"] }
+maud = "0.28"
+
+[lints.rust]
+unsafe_code = "forbid"
