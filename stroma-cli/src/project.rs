@@ -95,8 +95,16 @@ fn no_cargo(e: std::io::Error) -> String {
 
 /// Builds one program and says where it is. What `cargo` says goes to stderr, without its lines for when all went well.
 pub fn build(root: &Path, name: &str) -> Result<PathBuf, String> {
+    compile(root, name, &["build"], None)
+}
+
+/// The same, with another way to build and another `PATH`.
+pub fn compile(root: &Path, name: &str, how: &[&str], path: Option<OsString>) -> Result<PathBuf, String> {
     let mut c = cargo(root);
-    c.args(["build", "--bin", name, "--message-format", "json-render-diagnostics"]).stdout(Stdio::piped()).stderr(Stdio::piped());
+    if let Some(p) = path {
+        c.env("PATH", p);
+    }
+    c.args(how).args(["--bin", name, "--message-format", "json-render-diagnostics"]).stdout(Stdio::piped()).stderr(Stdio::piped());
     if style::err() && std::env::var_os("CARGO_TERM_COLOR").is_none() {
         c.env("CARGO_TERM_COLOR", "always");
     }

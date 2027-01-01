@@ -9,13 +9,14 @@ A Rust framework for APIs, websites and agents. It runs on axum, tokio and Postg
 - **Windows.** It compiles; nobody has run it there. It is tested on Linux and has been installed on a Mac.
 - **The AI pieces are experimental.** They were tested with fake answers and with an open model on one machine, not with real OpenAI, Anthropic, Gemini or OpenRouter keys. They are optional and are not compiled unless you turn them on.
 - **Stripe, Meta and Google.** Signatures and permissions follow their documentation, but were never used with real accounts. Neither was Cloudflare R2.
+- **Publishing over SSH.** `stroma publish` has not been used with a real server.
 
 ## Start
 
 You need [Rust](https://rustup.rs) 1.94 or later and a C compiler. Installing takes a few minutes.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.11 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.12 stroma-cli
 stroma new shop
 ```
 

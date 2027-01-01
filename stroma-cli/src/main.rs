@@ -86,6 +86,12 @@ enum Tool {
         #[arg(long)]
         no_open: bool,
     },
+    /// Compila para un servidor Linux desde cualquier computadora, sin Docker. Deja el programa y sus islas en un archivo
+    #[cfg(all(feature = "panel", unix))]
+    Build(panel::Build),
+    /// Pone el proyecto en un servidor por SSH, sin Docker. Si la versión nueva no contesta, vuelve la anterior
+    #[cfg(all(feature = "panel", unix))]
+    Publish(panel::Publish),
     /// Escribe para tus islas los tipos de tu API, desde el código de Rust
     Types {
         /// No escribe nada: falla si ya no son iguales
@@ -348,6 +354,10 @@ fn main() -> ExitCode {
         Tool::Chatgpt { app, leave } => chatgpt(&app, leave),
         #[cfg(all(feature = "panel", unix))]
         Tool::Panel { port, no_open } => panel::open(here, port, no_open),
+        #[cfg(all(feature = "panel", unix))]
+        Tool::Build(b) => panel::build(here, &b),
+        #[cfg(all(feature = "panel", unix))]
+        Tool::Publish(a) => panel::publish(here, &a),
         Tool::Speed { url, min, json, desktop, yes } => speed::run(&speed::Ask { url, min, json, desktop, yes }),
         Tool::Guide { name: Some(n) } => guides::one(&n),
         Tool::Guide { name: None } => Ok(guides::all()),

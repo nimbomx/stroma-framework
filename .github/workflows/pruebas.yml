@@ -1,4 +1,4 @@
-# Tests each change. Each Monday it only looks for known problems in its libraries.
+# Tests each change. Each Monday it looks for known problems in its libraries, and builds for Linux with zig as a project does.
 name: pruebas
 on:
   push:
@@ -68,6 +68,35 @@ jobs:
       # Each piece compiles alone, as in a project that only turns on what it uses.
       - name: Cada característica sola
         run: for f in "" redis mail mcp ai images video islands chatgpt s3 r2; do cargo check --locked -p stroma --features "$f" || exit 1; done
+
+  # Slow, and it only breaks when zig, Rust or a library in C changes. It also runs by hand.
+  linux:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        include:
+          - { target: linux-x64, in: amd64 }
+          - { target: linux-arm64, in: arm64 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Compilar para Linux con zig
+        run: |
+          cargo build --locked -p stroma-cli
+          target/debug/stroma new prueba --clean --path stroma
+          printf '\n[workspace]\n' >> prueba/Cargo.toml
+          (cd prueba && ../target/debug/stroma build --yes --target ${{ matrix.target }})
+          tar xzf prueba/target/prueba-${{ matrix.target }}.tar.gz ./app
+      # The oldest Linux that the guide promises.
+      - name: Corre en Debian 10
+        run: |
+          [ ${{ matrix.in }} = amd64 ] || docker run --privileged --rm tonistiigi/binfmt --install ${{ matrix.in }}
+          docker run --rm --platform linux/${{ matrix.in }} -v "$PWD/app:/app:ro" debian:10-slim /app --help
 
   bibliotecas:
     runs-on: ubuntu-24.04

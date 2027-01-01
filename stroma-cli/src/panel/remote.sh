@@ -76,7 +76,10 @@ EOF
 write_units() {
   cat > "$home/start" <<'EOF'
 #!/bin/sh
-# Gives the program its variables, which systemd leaves in a private folder in memory.
+# Gives the program its variables, which systemd leaves in a private folder in memory, and what came next to it.
+here=${1%/*}
+[ ! -d "$here/islas" ] || export ISLAS="$here/islas"
+[ ! -d "$here/migraciones" ] || ln -sfn "$here/migraciones" migraciones
 while IFS= read -r l; do
   v=$(printf %s "${l#*=}" | base64 -d; echo x)
   export "${l%%=*}=${v%x}"
@@ -158,14 +161,17 @@ database)
   fi
   printf 'BASE_URL=%s\n' "$(printf 'postgres://%s:%s@127.0.0.1:5432/%s?sslmode=disable' "$name" "$pass" "$name" | base64 -w0)" | merge_vars "$1"
   ;;
-upload) # SHA-256 and what it brings, with the program in stdin
+upload) # SHA-256 and what it brings, with the package in stdin
   id=$(date -u +%Y%m%d-%H%M%S)
   to=$home/releases/$id
   mkdir -p "$to" && chmod 755 /opt/stroma "$home" "$home/releases" "$to"
   trap 'rm -rf "$to"' EXIT
-  cat > "$to/app"
-  [ "$(sha256sum < "$to/app" | cut -d' ' -f1)" = "$1" ] || stop "El programa llegó incompleto."
-  chmod 755 "$to/app"
+  cat > "$to/package"
+  [ "$(sha256sum < "$to/package" | cut -d' ' -f1)" = "$1" ] || stop "El programa llegó incompleto."
+  tar -xzf "$to/package" -C "$to" --no-same-owner --no-same-permissions
+  rm "$to/package"
+  [ -f "$to/app" ] && [ ! -L "$to/app" ] || stop "El paquete no trae un programa."
+  chmod -R a+rX,go-w "$to" && chmod 755 "$to/app"
   printf '%s\n' "$2" > "$to/about"
   why=$(runuser -u nobody -- "$to/app" --help 2>&1 >/dev/null) || stop "El programa no corre en este servidor: $why"
   trap - EXIT
@@ -177,7 +183,7 @@ activate) # RELEASE PORT tables|keep
   before=$(readlink "$home/current" 2>/dev/null || true)
   if [ "$3" = tables ]; then
     ln -sfn "releases/$1" "$home/next"
-    systemctl start "$unit-tables" || { last_words "$unit-tables"; stop "No se pudieron crear las tablas. Sigue la versión de antes."; }
+    systemctl start "$unit-tables" || { last_words "$unit-tables"; [ "$before" = "releases/$1" ] || rm -rf "$home/releases/$1"; stop "No se pudieron crear las tablas. Sigue la versión de antes."; }
   fi
   ln -sfn "releases/$1" "$home/current"
   systemctl enable -q "$unit"

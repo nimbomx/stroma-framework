@@ -49,4 +49,5 @@ axum y Tokio para HTTP, tokio-postgres y deadpool para PostgreSQL, sqlx para SQL
 - Un video HDR sale con colores apagados: se convierte sin ajustar sus tonos.
 - SQLite se compila siempre, aunque uses solo PostgreSQL.
 - Una auditoría con un modelo de IA encontró fallas y se arreglaron. Ninguna persona especialista de fuera ha revisado la seguridad.
+- `stroma publish` no se ha probado en un servidor real.
 - No se ha probado en Windows. Ahí solo sabemos que compila.

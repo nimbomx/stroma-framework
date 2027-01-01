@@ -8,6 +8,10 @@ use stroma::clap::{self, Parser};
 use stroma::command::{self, Outcome};
 use stroma::{Db, Program, sql};
 
+/// Reparte la memoria más rápido que la del sistema. Borra esto para usar la del sistema.
+#[global_allocator]
+static MEMORIA: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 /// Los comandos de plantilla
 #[derive(Parser)]
 enum Comando {

@@ -1,6 +1,6 @@
 # Instalar en un servidor con Docker
 
-`stroma add docker` escribe en tu proyecto lo que hace falta para instalarlo, actualizarlo y guardar copias. Léela cuando tu programa ya funciona y quieres ponerlo en un servidor con Docker. Para llevar solo el programa, sin Docker, usa el [panel](panel.md).
+`stroma add docker` escribe en tu proyecto lo que hace falta para instalarlo, actualizarlo y guardar copias. Léela cuando tu programa ya funciona y quieres ponerlo en un servidor con Docker. Para llevar solo el programa, sin Docker, lee [linux.md](linux.md).
 
 ```sh
 stroma add docker

@@ -4,7 +4,9 @@
 
 mod local;
 mod remote;
+mod ship;
 mod traffic;
+mod zig;
 
 use std::collections::VecDeque;
 use std::path::Path;
@@ -17,6 +19,7 @@ use local::{Base, Failed, Project, tail};
 use remote::Server;
 use serde::Deserialize;
 use serde_json::{Value, json};
+pub use ship::{Build, Publish, build, publish};
 use stroma::axum::extract::{Query, Request, State};
 use stroma::axum::http::{StatusCode, header};
 use stroma::axum::middleware::{self, Next};
@@ -169,7 +172,7 @@ impl Panel {
                 if set.iter().any(|(k, _)| FIXED.contains(&k.as_str())) {
                     return Err("ESCUCHA y ORIGEN salen de los datos del servidor: cámbialos ahí.".into());
                 }
-                self.step(0, async { self.send_vars(&s, set).await.map(|()| ((), String::new())) }).await?;
+                self.step(0, async { s.send_vars(p, set).await.map(|()| ((), String::new())) }).await?;
                 self.step(1, self.restart(&s)).await
             }
             Ask::Database => {
@@ -179,7 +182,7 @@ impl Panel {
             }
             Ask::Tools => {
                 let target = remote::target(&self.look().await?)?;
-                self.step(0, async { remote::install(&target).await.map(|()| ((), String::new())) }).await?;
+                self.step(0, async { zig::install(&target).await.map(|()| ((), String::new())) }).await?;
                 self.look().await.map(drop)
             }
             Ask::Publish => {
@@ -188,30 +191,30 @@ impl Panel {
                     .step(0, async {
                         let seen = self.look().await?;
                         let target = remote::target(&seen)?;
-                        if !seen["vars"].as_array().is_some_and(|v| v.iter().any(|v| v == "BASE_URL")) {
+                        if !remote::has_var(&seen, "BASE_URL") {
                             return Err("Falta la base del servidor. Créala aquí, o agrega la variable BASE_URL.".into());
                         }
-                        if !remote::ready(&target).await {
+                        if !zig::ready(&target).await {
                             return Err("Falta zig, cargo-zigbuild o el destino de Rust para compilar para ese servidor. Usa «Instalar lo que falta».".into());
                         }
                         Ok((target, String::new()))
                     })
                     .await?;
                 self.step(1, self.test()).await?;
-                let program = self.step(2, async { p.build(true, Some(&target)).await.map(|b| (b.clone(), size(&b))) }).await?;
-                let id = self.step(3, async { remote::upload(&s, p, &program).await.map(|id| (id.clone(), id)) }).await?;
-                self.step(4, async { self.send_vars(&s, vec![]).await.map(|()| ((), "Sin dejar un archivo legible".into())) }).await?;
-                self.step(5, async { s.ask(p, "activate", &[&id, &s.port.to_string(), "tables"], b"").await.map(|_| ((), s.origin.clone())) }).await
+                let package = self
+                    .step(2, async {
+                        let package = p.package(&p.build(true, Some(&target)).await?).await?;
+                        let note = size(&package);
+                        Ok((package, note))
+                    })
+                    .await?;
+                let id = self.step(3, async { remote::upload(&s, p, &package).await.map(|id| (id.clone(), id)) }).await?;
+                self.step(4, async { s.send_vars(p, vec![]).await.map(|()| ((), "Sin dejar un archivo legible".into())) }).await?;
+                self.step(5, async { s.activate(p, &id, true).await.map(|()| ((), s.origin.clone())) }).await
             }
             Ask::Back { release } => {
                 let s = self.server()?;
-                if release.is_empty() || !release.chars().all(|c| c.is_ascii_digit() || c == '-') {
-                    return Err("Esa versión no existe.".into());
-                }
-                self.step(0, async {
-                    s.ask(p, "activate", &[&release, &s.port.to_string(), "keep"], b"").await.map(|_| ((), "Las tablas se quedan como están".into()))
-                })
-                .await
+                self.step(0, async { s.activate(p, &release, false).await.map(|()| ((), "Las tablas se quedan como están".into())) }).await
             }
         }
     }
@@ -227,7 +230,7 @@ impl Panel {
             Ok(v) => {
                 let mut v = v.clone();
                 v["ready"] = match remote::target(&v) {
-                    Ok(t) => remote::ready(&t).await.into(),
+                    Ok(t) => zig::ready(&t).await.into(),
                     Err(e) => json!({ "why": e }),
                 };
                 v
@@ -238,16 +241,9 @@ impl Panel {
         seen
     }
 
-    /// Sends the changes, and always the two that come from the data of the server.
-    async fn send_vars(&self, s: &Server, mut set: Vec<(String, String)>) -> Result<(), Failed> {
-        set.push(("ESCUCHA".into(), format!("127.0.0.1:{}", s.port)));
-        set.push(("ORIGEN".into(), s.origin.clone()));
-        s.ask(&self.project, "vars", &[s.mode()], &remote::changes(&set)?).await.map(drop)
-    }
-
     async fn restart(&self, s: &Server) -> Result<((), String), Failed> {
         let seen = self.look().await?;
-        let has_base = seen["vars"].as_array().is_some_and(|v| v.iter().any(|v| v == "BASE_URL"));
+        let has_base = remote::has_var(&seen, "BASE_URL");
         if seen["current"] == "" || !has_base {
             return Ok(((), if has_base { "Todavía no hay nada publicado" } else { "Falta BASE_URL para encender" }.into()));
         }

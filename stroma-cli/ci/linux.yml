@@ -1,0 +1,107 @@
+# Lo escribió `stroma add ci`, y es tuyo: cámbialo. Prueba cada cambio, compila para Linux con zig y, si quieres, publica. No usa Docker.
+#
+# Para que publique solo desde `main`, pon esto en tu repositorio, en Settings > Secrets and variables > Actions:
+#   Variables:  SERVIDOR (como root@203.0.113.7), ORIGEN (como https://tienda.example) y SERVIDOR_SSH (lo que escribe `ssh-keyscan` del servidor)
+#   Secreto:    LLAVE_SSH (una llave privada hecha solo para esto)
+# La primera vez publica desde tu computadora, con `stroma publish` o `stroma panel`, que crean la base y mandan las variables.
+name: linux
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: linux-${{ github.ref }}
+  # Una publicación que ya empezó termina.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+jobs:
+  compilar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
+      # Se guarda antes de correr nada del proyecto, porque también lo usa el trabajo que tiene la llave.
+      - name: Stroma, si ya se compiló
+        id: stroma
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cargo/bin/stroma
+          key: stroma-${{ hashFiles('Cargo.toml') }}
+      - name: Stroma, en la versión de este proyecto
+        if: steps.stroma.outputs.cache-hit != 'true'
+        run: |
+          linea=$(grep '^stroma = ' Cargo.toml)
+          dice() { sed -n "s/.*[ {,]$1 = \"\([^\"]*\)\".*/\1/p" <<< "$linea"; }
+          version=$(dice tag) commit=$(dice rev)
+          cargo install --locked --git "$(dice git)" ${version:+--tag "$version"} ${commit:+--rev "$commit"} stroma-cli
+      - uses: actions/cache/save@v6
+        if: steps.stroma.outputs.cache-hit != 'true'
+        with:
+          path: ~/.cargo/bin/stroma
+          key: stroma-${{ hashFiles('Cargo.toml') }}
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/stroma
+            target
+          key: linux-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: linux-${{ hashFiles('Cargo.lock') }}-
+      - name: PostgreSQL, que ya viene en esta máquina
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres psql -qc "CREATE ROLE runner SUPERUSER LOGIN PASSWORD 'pruebas'" -c "CREATE DATABASE pruebas OWNER runner"
+          echo "STROMA_PRUEBAS_PG=postgres://runner:pruebas@127.0.0.1:5432/pruebas?sslmode=disable" >> "$GITHUB_ENV"
+      - run: stroma test
+      - run: stroma check
+      # Para un servidor ARM agrega `--target linux-arm64`, y cambia el nombre del archivo abajo.
+      - run: stroma build --yes
+      - uses: actions/upload-artifact@v7
+        with:
+          name: __NOMBRE__
+          path: target/__NOMBRE__-linux-x64.tar.gz
+          retention-days: 14
+          if-no-files-found: error
+
+  # Aparte, para que la llave del servidor no esté donde corre el código de las bibliotecas.
+  publicar:
+    needs: compilar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SERVIDOR != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: produccion
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.cargo/bin/stroma
+          key: stroma-${{ hashFiles('Cargo.toml') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: __NOMBRE__
+      - name: Publicar
+        env:
+          LLAVE_SSH: ${{ secrets.LLAVE_SSH }}
+          SERVIDOR: ${{ vars.SERVIDOR }}
+          SERVIDOR_SSH: ${{ vars.SERVIDOR_SSH }}
+          ORIGEN: ${{ vars.ORIGEN }}
+        run: |
+          [ -n "$SERVIDOR_SSH" ] || { echo 'Falta la variable SERVIDOR_SSH: sin ella no se sabe si el servidor es el tuyo.' >&2; exit 1; }
+          install -d -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "$LLAVE_SSH" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$SERVIDOR_SSH" > ~/.ssh/known_hosts
+          stroma publish "$SERVIDOR" --origin "$ORIGEN" --package __NOMBRE__-linux-x64.tar.gz

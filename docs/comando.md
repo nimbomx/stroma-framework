@@ -4,7 +4,7 @@
 
 ## `stroma`
 
-Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.11 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
+Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.12 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
 
 | Comando | Hace |
 | --- | --- |
@@ -19,6 +19,9 @@ Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-f
 | `stroma add 404` | Pone en `src/404.html` la página de una dirección que no existe, para que la [cambies](a-fondo/errores.md) |
 | `stroma add r2` | Activa una pieza: el [lugar de los archivos](archivos.md), `imagenes`, `video`, o [islas](islas.md) con `preact` o `solid`. Sin nombre, pregunta cuál |
 | `stroma add respaldos` | Agrega los comandos de los [respaldos cifrados](respaldos.md) de la base |
+| `stroma build` | Compila [para un servidor Linux](linux.md), sin Docker |
+| `stroma publish` | Lo pone en tu servidor por SSH, y vuelve a la versión anterior si algo falla |
+| `stroma add ci` | Escribe cómo probarlo, compilarlo y publicarlo desde GitHub Actions |
 | `stroma add docker` | Escribe cómo [instalarlo en un servidor](instalar.md), actualizarlo, regresar y guardar copias |
 | `stroma types` | Escribe para tus [islas](islas.md) los tipos de tu API |
 | `stroma test` y `stroma check` | Corren las pruebas del proyecto, y revisan su código con las reglas de Rust |

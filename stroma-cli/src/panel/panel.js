@@ -176,7 +176,7 @@ function confirm_tools() {
   if (sure) { sure = false; ask("tools"); return; }
   sure = true;
   $("web-note").textContent = "";
-  title("web", "warn", "¿Instalar zig en esta computadora?", "Sirve para compilar para el procesador de tu servidor. En una Mac ocupa cerca de 1.8 GB. Presiona otra vez para aceptar.");
+  title("web", "warn", "¿Instalar zig en esta computadora?", "Sirve para compilar para el procesador de tu servidor. Ocupa unos 400 MB, en ~/.cache/stroma. Presiona otra vez para aceptar.");
 }
 
 let filled = false;

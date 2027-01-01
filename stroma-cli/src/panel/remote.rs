@@ -10,7 +10,7 @@ use sha2::{Digest, Sha256};
 use tokio::io::AsyncWriteExt;
 use tokio::process::Command;
 
-use super::local::{Failed, Project, has, tail};
+use super::local::{Failed, Project, tail};
 use super::traffic;
 
 const SCRIPT: &str = include_str!("remote.sh");
@@ -82,7 +82,9 @@ impl Server {
         let script = quoted(SCRIPT);
         let there = format!("if [ \"$(id -u)\" = 0 ]; then exec sh -c {script} stroma{words}; else exec sudo -n sh -c {script} stroma{words}; fi");
         let mut c = Command::new("ssh");
-        c.args(["-C", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=10", "-o", "StrictHostKeyChecking=accept-new"]);
+        c.args(["-C", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=10"]);
+        // In a CI nobody looks, so only the server that was written there is good...
+        c.args(["-o", if std::env::var_os("CI").is_some() { "StrictHostKeyChecking=yes" } else { "StrictHostKeyChecking=accept-new" }]);
         c.args(["-p", &self.ssh.to_string(), "--", &self.place, &format!("sh -c {}", quoted(&there))]);
         let mut child =
             c.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true).spawn().map_err(|e| format!("No pude abrir ssh: {e}"))?;
@@ -101,6 +103,21 @@ impl Server {
         } else {
             Err(explain(&String::from_utf8_lossy(&out.stderr), out.status.code()))
         }
+    }
+
+    /// Sends the changes of the variables, and always the two that come from the data of the server.
+    pub async fn send_vars(&self, p: &Project, mut set: Vec<(String, String)>) -> Result<(), Failed> {
+        set.push(("ESCUCHA".into(), format!("127.0.0.1:{}", self.port)));
+        set.push(("ORIGEN".into(), self.origin.clone()));
+        self.ask(p, "vars", &[self.mode()], &changes(&set)?).await.map(drop)
+    }
+
+    /// Creates the tables and changes to a release that is there. If it does not answer, the one of before comes back.
+    pub async fn activate(&self, p: &Project, release: &str, tables: bool) -> Result<(), Failed> {
+        if release.is_empty() || !release.chars().all(|c| c.is_ascii_digit() || c == '-') {
+            return Err("Esa versión no existe.".into());
+        }
+        self.ask(p, "activate", &[release, &self.port.to_string(), if tables { "tables" } else { "keep" }], b"").await.map(drop)
     }
 
     /// What there is on the server, and how the program is doing.
@@ -144,6 +161,11 @@ fn report(text: &str) -> Value {
     })
 }
 
+/// Whether the server already has that variable.
+pub fn has_var(seen: &Value, name: &str) -> bool {
+    seen["vars"].as_array().is_some_and(|v| v.iter().any(|v| v == name))
+}
+
 /// How to compile for that server.
 pub fn target(seen: &Value) -> Result<String, Failed> {
     let (os, arch, libc) = (seen["os"].as_str().unwrap_or(""), seen["arch"].as_str().unwrap_or(""), seen["libc"].as_str().unwrap_or(""));
@@ -162,25 +184,6 @@ pub fn target(seen: &Value) -> Result<String, Failed> {
     Ok(format!("{arch}-unknown-linux-gnu.{libc}"))
 }
 
-/// Whether this computer has what it takes to compile for `target`.
-pub async fn ready(target: &str) -> bool {
-    let triple = target.split('.').next().unwrap_or(target).to_string();
-    let have = super::local::run(Command::new("rustup").args(["target", "list", "--installed"])).await.unwrap_or_default();
-    has("zig").await && has("cargo-zigbuild").await && have.lines().any(|l| l == triple)
-}
-
-/// Installs it. Only after the person said yes.
-pub async fn install(target: &str) -> Result<(), Failed> {
-    let triple = target.split('.').next().unwrap_or(target);
-    if !has("zig").await || !has("cargo-zigbuild").await {
-        if !has("brew").await {
-            return Err("Aquí no hay Homebrew para instalarlo. Instala `zig` y `cargo-zigbuild` y vuelve a intentar.".into());
-        }
-        super::local::run(Command::new("brew").args(["install", "zig", "cargo-zigbuild"])).await?;
-    }
-    super::local::run(Command::new("rustup").args(["target", "add", triple])).await.map(drop)
-}
-
 /// The changes of the variables as `remote.sh` reads them. An empty value takes the variable out.
 pub fn changes(vars: &[(String, String)]) -> Result<Vec<u8>, Failed> {
     let mut out = String::new();
@@ -197,9 +200,9 @@ pub fn changes(vars: &[(String, String)]) -> Result<Vec<u8>, Failed> {
     Ok(out.into_bytes())
 }
 
-/// Sends the program and returns the name of its release.
-pub async fn upload(s: &Server, p: &Project, program: &Path) -> Result<String, Failed> {
-    let bytes = tokio::fs::read(program).await.map_err(|e| e.to_string())?;
+/// Sends the package and returns the name of its release.
+pub async fn upload(s: &Server, p: &Project, package: &Path) -> Result<String, Failed> {
+    let bytes = tokio::fs::read(package).await.map_err(|e| e.to_string())?;
     let sum: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
     let about = p.changes().await["saved"][0]["what"].as_str().unwrap_or("").chars().filter(|c| !c.is_control()).take(120).collect::<String>();
     let id = s.ask(p, "upload", &[&sum, &about], &bytes).await?;

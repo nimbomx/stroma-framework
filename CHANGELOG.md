@@ -7,7 +7,21 @@ Stroma usa `0.MENOR.PARCHE` mientras no llegue a 1.0:
 
 La versión 1.0 llegará cuando haya proyectos en producción y la forma de usarlo ya no cambie seguido. Todas las piezas comparten número. Tu proyecto queda atado a la versión con que lo creaste y no cambia hasta que tú lo digas: [cómo subirlo](docs/versiones.md).
 
-Por ahora salen betas, como `0.1.0-beta.11`. Entre una y otra puede cambiar cualquier cosa. La primera versión sin ese nombre será `0.1.0`.
+Por ahora salen betas, como `0.1.0-beta.12`. Entre una y otra puede cambiar cualquier cosa. La primera versión sin ese nombre será `0.1.0`.
+
+## 0.1.0-beta.12
+
+- `stroma build` [compila para un servidor Linux](docs/linux.md), Intel o ARM, desde una Mac o desde Linux y sin Docker. Usa zig, que se baja solo si lo pides.
+- Un proyecto nuevo reparte la memoria con [mimalloc](docs/a-fondo/operacion.md): en la demo lee un registro un 60 % más rápido y dibuja páginas un 69 % más rápido. Las escrituras quedan igual.
+- `stroma publish` lo pone en tu servidor por SSH. Si la versión nueva no contesta, vuelve la anterior. Todavía no se ha probado en un servidor real.
+- `stroma add ci` escribe el flujo de GitHub Actions que prueba, compila y publica, sin contenedores.
+- Al publicar, también desde el panel, van las islas y la carpeta `migraciones`. Antes iba solo el programa.
+- El panel baja zig de PyPI con su huella, en unos 400 MB. Antes lo pedía a Homebrew, que ocupaba 1.8 GB.
+
+### Al actualizar
+
+- No hay que cambiar nada. Para usar mimalloc en tu proyecto, agrega `mimalloc = "3.7"` a `Cargo.toml` y [estas dos líneas](docs/a-fondo/operacion.md) a `src/main.rs`, arriba de `main`.
+- Si publicas con el panel y habías puesto la variable `ISLAS` en el servidor, quítala: apunta a una carpeta que ya no se actualiza.
 
 ## 0.1.0-beta.11
 

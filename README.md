@@ -9,6 +9,7 @@ Un framework en Rust para APIs, sitios y agentes. Debajo usa axum, tokio y Postg
 - **Windows.** Compila, pero nadie lo ha corrido ahí. Se prueba en Linux y se ha instalado en una Mac.
 - **Las piezas de IA son experimentales.** Se probaron con respuestas de mentira y con un modelo abierto en una máquina, no con llaves de OpenAI, Anthropic, Gemini u OpenRouter. Son opcionales: si no las activas, no se compilan.
 - **Stripe, Meta y Google.** Las firmas y los permisos siguen su documentación, pero no se han usado con cuentas reales. Tampoco Cloudflare R2.
+- **Publicar por SSH.** `stroma publish` no se ha usado con un servidor real.
 
 Lo demás que falta está en [decisiones](docs/decisiones.md).
 
@@ -17,7 +18,7 @@ Lo demás que falta está en [decisiones](docs/decisiones.md).
 Necesitas [Rust](https://rustup.rs) 1.94 o posterior y un compilador de C. La instalación tarda unos minutos.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.11 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.12 stroma-cli
 stroma new tienda
 ```
 

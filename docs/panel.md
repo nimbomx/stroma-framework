@@ -29,9 +29,9 @@ El número de peticiones y sus tiempos salen del registro del programa. Lee las 
 
 En **En internet** escribe la dirección del servidor, como `root@203.0.113.7`, y la del sitio. El panel entra con las llaves SSH que ya usas. No pide contraseñas.
 
-**Publicar** corre las pruebas, compila en tu computadora, sube solo el programa, manda las variables, crea las tablas y cambia de versión. Si la nueva no contesta en `/up`, regresa la anterior. Guarda las cinco últimas, y **Volver a esta** cambia a otra. Las tablas no regresan: una migración que borra algo no se deshace.
+**Publicar** corre las pruebas, compila en tu computadora, sube el programa con sus islas, manda las variables, crea las tablas y cambia de versión. Si la nueva no contesta en `/up`, regresa la anterior. Guarda las cinco últimas, y **Volver a esta** cambia a otra. Las tablas no regresan: una migración que borra algo no se deshace.
 
-El servidor necesita Linux con systemd 247 o más nuevo, `curl`, y entrar como root o con `sudo` sin contraseña. Para que el panel cree la base, también PostgreSQL. En tu computadora hace falta `zig`, `cargo-zigbuild` y el destino de Rust, que compilan para el servidor. En una Mac, `zig` ocupa cerca de 1.8 GB. El panel pregunta antes de instalarlos.
+El servidor necesita Linux con systemd 247 o más nuevo, `curl`, y entrar como root o con `sudo` sin contraseña. Para que el panel cree la base, también PostgreSQL. En tu computadora hace falta zig, que [compila para el servidor](linux.md). El panel pregunta antes de bajarlo: son unos 400 MB. `stroma publish` hace lo mismo desde la terminal.
 
 No configura HTTPS: pon un proxy delante, como explica [programa.md](programa.md). Desde macOS se ha probado encender y compilar para x86_64 y arm64, no publicar en un servidor.
 

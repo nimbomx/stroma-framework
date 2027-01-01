@@ -17,7 +17,7 @@ path = "src/main.rs"
 argon2.workspace = true
 maud.workspace = true
 # The same allocator as Laravel's shop.
-mimalloc = "0.1"
+mimalloc = "3.7"
 stroma.workspace = true
 subtle.workspace = true
 

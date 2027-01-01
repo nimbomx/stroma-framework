@@ -12,11 +12,12 @@ Llevar el programa a un servidor, actualizarlo, vigilarlo y guardar copias. Cada
 Un solo archivo. Dentro van las rutas, las páginas y las migraciones:
 
 ```sh
-cargo build --release        # queda en target/release/
+stroma build        # target/tienda-linux-x64.tar.gz
 ```
 
-- Compila en el mismo sistema del servidor, o en un contenedor igual. En una Mac sale un programa de Mac.
-- En Linux usa la biblioteca de C del sistema. Compila con una versión igual o más vieja que la del servidor.
+- Sirve desde una Mac y para [otros procesadores](../linux.md). Con `cargo build --release`, en una Mac sale un programa de Mac.
+- Usa la biblioteca de C del servidor, desde glibc 2.28. En uno más viejo, dilo con `--glibc`.
+- Si usas islas, van en la misma carpeta del paquete. Di en `ISLAS` dónde las dejaste. `stroma publish` ya lo hace.
 - No hace falta Rust, ni el código, en el servidor.
 - `.env` no se copia. Los secretos van en las variables del servicio.
 
@@ -34,7 +35,7 @@ Copia el proyecto con `vendor/` y `.cargo/`, y allá corre `cargo build --releas
 
 - No subas `vendor/` ni ese archivo de `.cargo` a git: agrégalos a `.gitignore`.
 - No lleves una llave de GitHub al servidor para esto. Quien entre ahí podría leer tus repositorios.
-- Si solo necesitas correr el programa, basta con [llevarlo ya compilado](../panel.md), que es lo que hace `stroma panel`.
+- Si solo necesitas correr el programa, basta con [llevarlo ya compilado](../linux.md).
 
 ## Correrlo como servicio
 <!-- busca: systemd unit service restart boot daemon supervisor arrancar reiniciar solo linux -->
@@ -128,6 +129,28 @@ Para cifrarlas y borrar las viejas, usa [respaldos.md](../respaldos.md).
 Con systemd, `journalctl -u tienda -f` muestra el registro. No lleva los parámetros de la dirección.
 
 No hay métricas listas. Stroma usa `tracing`, así que puedes agregar el suscriptor que las mande a tu servicio. Que algo pida `/up` cada minuto desde otra máquina, y que avise a una persona.
+
+## Cómo se reparte la memoria
+<!-- busca: allocator mimalloc jemalloc malloc global_allocator memory usage rss memoria asignador rendimiento velocidad musl glibc -->
+
+Un proyecto nuevo usa mimalloc en lugar del asignador del sistema. Son estas líneas del archivo de sus comandos, y `mimalloc` en `Cargo.toml`:
+
+```rust stroma-cli/plantilla/src/main.rs
+#[global_allocator]
+static MEMORIA: mimalloc::MiMalloc = mimalloc::MiMalloc;
+```
+
+Bórralas para volver al del sistema. En un proyecto de antes, agrégalas arriba de `main`, y `mimalloc = "3.7"` a `Cargo.toml`. La demo, con y sin él, en 2 procesadores y con 64 clientes:
+
+| | Del sistema | mimalloc |
+| --- | --- | --- |
+| Leer un registro | 39 800 por segundo | 63 500 |
+| Dibujar una página | 17 800 por segundo | 30 100 |
+| Guardar un registro | 9 000 por segundo | 8 900 |
+| Programa | 17.8 MB | 18.3 MB |
+| Memoria, 9 minutos de carga con hasta 400 clientes | 33 MB | 44 MB |
+
+Son medianas, con rondas alternadas. Compilar tarda lo mismo.
 
 ## Cuántas conexiones
 <!-- busca: tuning pool size connections performance scale cores memory threads rendimiento hilos conexiones -->

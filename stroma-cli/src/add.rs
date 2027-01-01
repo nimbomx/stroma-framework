@@ -28,6 +28,7 @@ pub const PIECES: &[Piece] = &[
     Piece { name: "solid", about: "Lo mismo con Solid 2.0", add: |p| islands(p, "solid") },
     Piece { name: "404", about: "La página de una dirección que no existe, en un HTML tuyo", add: lost },
     Piece { name: "docker", about: "Instalarlo en un servidor con Docker: PostgreSQL, https, copias y regreso", add: docker },
+    Piece { name: "ci", about: "Probar y compilar para Linux en GitHub Actions, y publicar. Sin Docker", add: ci },
 ];
 
 /// What the question shows.
@@ -292,6 +293,21 @@ fn docker(here: &Path) -> Said {
     };
     Ok(format!(
         "Listo: Dockerfile e instalacion/, con PostgreSQL, https y copias.\n\nPruébalo aquí:\n\n  instalacion/construir.sh\n  cd instalacion && ./preparar.sh && docker compose up -d\n\nCómo llevarlo a un servidor: instalacion/LEEME.md. Si luego activas islas, video o una carpeta de archivos, lee `stroma guide instalar`.{proxies}"
+    ))
+}
+
+/// Writes the workflow that tests, builds for Linux and publishes.
+fn ci(here: &Path) -> Said {
+    let (_, cargo) = manifest(here)?;
+    // As Cargo writes it, which is how `stroma build` names the file...
+    let name = cargo.lines().find_map(|l| l.strip_prefix("name = ")).unwrap_or_default().trim().trim_matches('"').to_string();
+    let file = ".github/workflows/linux.yml";
+    if here.join(file).exists() {
+        return Err(format!("Ya existe {file}. Cámbialo ahí."));
+    }
+    write(&here.join(file), &include_str!("../ci/linux.yml").replace("__NOMBRE__", &name))?;
+    Ok(format!(
+        "Listo: {file}. Con cada cambio corre las pruebas y deja el programa para Linux, sin Docker.\n\nPara que también publique, sus primeras líneas dicen qué poner en GitHub.\n\nCómo funciona: stroma guide linux"
     ))
 }
 
@@ -635,6 +651,10 @@ mod tests {
             // The keys never reach git nor the image, and what is written stays...
             assert!(leer(".gitignore").contains("\n/instalacion/*.env\n") && leer(".dockerignore").contains(".env*"));
             assert!(docker(&t).unwrap_err().contains("Ya existe"));
+            ci(&t).unwrap();
+            let flow = leer(".github/workflows/linux.yml");
+            assert!(flow.contains(&format!("target/{name}-linux-x64.tar.gz")) && !flow.contains("__NOMBRE__"));
+            assert!(ci(&t).unwrap_err().contains("Ya existe"));
         }
         fs::remove_dir_all(&here).unwrap();
     }

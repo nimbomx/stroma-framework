@@ -252,6 +252,9 @@ impl Project {
     pub async fn build(&self, release: bool, target: Option<&str>) -> Result<PathBuf, Failed> {
         let mut c = self.command("cargo");
         c.arg(if target.is_some() { "zigbuild" } else { "build" }).args(["--bin", &self.name, "--message-format=json-render-diagnostics"]);
+        if target.is_some() {
+            c.env("PATH", super::zig::path());
+        }
         if release {
             c.arg("--release");
         }
@@ -261,6 +264,35 @@ impl Project {
         let out = run(&mut c).await.map_err(|e| format!("El programa no compila.\n{e}"))?;
         let made = out.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()).filter_map(|v| v["executable"].as_str().map(PathBuf::from)).next_back();
         made.ok_or_else(|| "La compilación no dejó un programa.".into())
+    }
+
+    /// What goes to a server, in one file: the program, its islands, and the migrations that were joined.
+    pub async fn package(&self, program: &Path) -> Result<PathBuf, Failed> {
+        let put = |e: std::io::Error| format!("No pude preparar el paquete: {e}");
+        let (folder, file) = (self.own().join("paquete"), self.own().join("paquete.tar.gz"));
+        let _ = std::fs::remove_dir_all(&folder);
+        std::fs::create_dir_all(&folder).map_err(put)?;
+        std::fs::copy(program, folder.join("app")).map_err(put)?;
+        let islands = self.dir.join("islas");
+        if islands.join("package.json").exists() {
+            let npm = |args: &[&str]| {
+                let mut c = Command::new("npm");
+                c.current_dir(&islands).args(args);
+                c
+            };
+            if !islands.join("node_modules").exists() {
+                run(&mut npm(&["ci"])).await.map_err(|e| format!("No se instaló lo que usan las islas.\n{e}"))?;
+            }
+            run(&mut npm(&["run", "build"])).await.map_err(|e| format!("Las islas no se construyen.\n{e}"))?;
+            copy(&islands.join("dist"), &folder.join("islas")).map_err(put)?;
+        }
+        if self.dir.join("migraciones").is_dir() {
+            copy(&self.dir.join("migraciones"), &folder.join("migraciones")).map_err(put)?;
+        }
+        // On a Mac, `tar` would add a file of its own next to each one...
+        run(Command::new("tar").env("COPYFILE_DISABLE", "1").arg("-czf").arg(&file).arg("-C").arg(&folder).arg(".")).await?;
+        let _ = std::fs::remove_dir_all(&folder);
+        Ok(file)
     }
 
     /// Runs one of the commands of the project.
@@ -306,6 +338,21 @@ impl Project {
         let open = run(self.command("git").args(["status", "--porcelain", "--", "."])).await.map(|s| s.lines().count()).ok();
         json!({ "saved": saved, "open": open })
     }
+}
+
+/// A folder with all that it has. Links stay out.
+fn copy(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for f in std::fs::read_dir(from)? {
+        let (f, kind) = f.and_then(|f| Ok((f.path(), f.file_type()?)))?;
+        let there = to.join(f.file_name().unwrap_or_default());
+        if kind.is_dir() {
+            copy(&f, &there)?;
+        } else if kind.is_file() {
+            std::fs::copy(&f, there)?;
+        }
+    }
+    Ok(())
 }
 
 fn private(path: &Path, text: &str) -> Result<(), Failed> {

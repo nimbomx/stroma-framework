@@ -9,6 +9,7 @@ demo	Primeros pasos	stroma-cli/demo
 comando	Framework	stroma/src/command.rs,stroma/src/command,stroma-cli
 versiones	Framework	stroma-cli/src/upgrade.rs
 panel	Framework	stroma-cli/src/panel
+linux	Framework	stroma-cli/src/panel/ship.rs,stroma-cli/src/panel/zig.rs,stroma-cli/ci
 instalar	Framework	stroma-cli/docker
 respaldos	Framework	stroma/src/backup.rs,ejemplos/tests/fondo/respaldos.rs
 velocidad	Framework	stroma-cli/src/speed.rs

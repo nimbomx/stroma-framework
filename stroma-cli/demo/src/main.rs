@@ -11,6 +11,10 @@ use stroma::queue::Queue;
 use stroma::{Db, Program, db};
 use tienda_demo::{Piezas, ajustes::Ajustes, app, tablas, trabajador};
 
+/// Reparte la memoria más rápido que la del sistema. Borra esto para usar la del sistema.
+#[global_allocator]
+static MEMORIA: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 /// Los comandos de tienda_demo
 #[derive(Parser)]
 enum Comando {

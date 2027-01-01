@@ -22,6 +22,7 @@ Todas las rutas de aquí empiezan en la raíz del repositorio. En un proyecto ap
 | Empezar un proyecto, o agregarle comandos y ajustes | `docs/comando.md` | `stroma-cli/plantilla/src/main.rs` |
 | Subir un proyecto a otra versión de Stroma | `docs/versiones.md` | `CHANGELOG.md` |
 | Dar a una persona un panel para encender, vigilar y publicar | `docs/panel.md` | `stroma-cli/src/panel/` |
+| Compilar para Linux sin Docker, publicarlo por SSH o desde GitHub Actions | `docs/linux.md` | `stroma-cli/ci/linux.yml` |
 | Instalarlo en un servidor con Docker, actualizarlo, regresar o restaurar una copia | `docs/instalar.md` | `stroma-cli/docker/` |
 | Respaldar la base cifrada, y restaurarla | `docs/respaldos.md` | `ejemplos/tests/fondo/respaldos.rs` |
 | Ver todas las piezas juntas, o medir en tu servidor | `docs/demo.md` | `stroma-cli/demo/src/lib.rs` |
