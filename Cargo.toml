@@ -2,12 +2,8 @@
 resolver = "3"
 members = ["stroma", "stroma-macros", "stroma-cli", "stroma-cli/plantilla", "stroma-cli/demo", "stroma-cli/agente", "ejemplos", "comparacion"]
 
-# `stroma ia agente`, desde cualquier carpeta de aquí, corre un ejemplo.
-[workspace.metadata.stroma]
-project = "ejemplos"
-
 [workspace.package]
-version = "0.1.0-beta.10"
+version = "0.1.0-beta.9"
 edition = "2024"
 rust-version = "1.94"
 license = "MIT"

@@ -5,8 +5,8 @@ Una tienda que usa casi todas las piezas de Stroma. Sirve para conocerlas, para 
 ```sh
 stroma new tazas --demo && cd tazas
 # en .env, pon tu base; con BASE_URL=sqlite:demo.sqlite no necesitas PostgreSQL
-stroma db migrate   # crea las tablas y 10,000 productos
-stroma serve        # http://localhost:8080
+cargo run -- db migrate          # crea las tablas y 10,000 productos
+cargo run -- serve               # http://localhost:8080
 ```
 
 | Página | Qué enseña |

@@ -1,10 +1,10 @@
 # El comando y los comandos de tu proyecto
 
-`stroma` empieza proyectos, lee guías y, dentro de un proyecto, corre también los comandos de ese proyecto. Léela al crear un proyecto o al agregar un comando.
+`stroma` empieza proyectos y lee guías. Cada proyecto tiene además su propio programa de comandos. Léela al crear un proyecto o al agregar un comando.
 
 ## `stroma`
 
-Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
+Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli`. Lleva dentro las plantillas, las guías y los ejemplos de su versión.
 
 | Comando | Hace |
 | --- | --- |
@@ -21,8 +21,6 @@ Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-f
 | `stroma add respaldos` | Agrega los comandos de los [respaldos cifrados](respaldos.md) de la base |
 | `stroma add docker` | Escribe cómo [instalarlo en un servidor](instalar.md), actualizarlo, regresar y guardar copias |
 | `stroma types` | Escribe para tus [islas](islas.md) los tipos de tu API |
-| `stroma test` y `stroma check` | Corren las pruebas del proyecto, y revisan su código con las reglas de Rust |
-| `stroma serve` | Cualquier otra palabra es un comando de tu proyecto: mira abajo |
 | `stroma rules` | Pone al día las reglas del proyecto, sin pisar tus cambios |
 | `stroma upgrade` | Sube el proyecto a la [versión](versiones.md) de este comando, y dice qué cambió |
 | `stroma chatgpt ensayo` | Conecta un programa con [tu plan de ChatGPT](suscripcion.md), solo en tu máquina |
@@ -30,7 +28,7 @@ Se instala con `cargo install --locked --git https://github.com/nimbomx/stroma-f
 | `stroma guide` y `stroma guide colas` | Lista las guías, o escribe una |
 | `stroma docs paginar una lista` | Escribe solo la sección de las guías que contesta, y dice en qué otras buscar |
 | `stroma docs datos#una-transaccion` | Escribe esa sección |
-| `stroma guide ejemplo-mensajes` | Escribe un programa de ejemplo completo |
+| `stroma guide ejemplo-pedidos` | Escribe un programa de ejemplo completo |
 
 Después de la copia, `stroma new` pregunta qué piezas activar. Si no hay una persona en la terminal, no pregunta y crea la copia limpia, con PostgreSQL y token. Un guion en el nombre se cambia por `_`, porque Rust no lo acepta. Escribe también tu `.env`, que git no ve. El proyecto nuevo queda fijo a la [versión](versiones.md) del comando con que lo creaste.
 
@@ -51,16 +49,6 @@ Un proyecto nuevo trae estos archivos, y su `AGENTS.md` pide leerlos antes de to
 Son tuyos: cámbialos o bórralos. Lo más simple es escribir solo en `reglas/proyecto.md`, porque así `stroma rules` puede poner la base al día cuando cambies de versión. Si cambiaste un archivo de la base, no lo toca y deja el nuevo en `reglas/nuevas/` para que compares. En un proyecto anterior a las reglas, el mismo comando los crea.
 
 ## Los comandos de tu proyecto
-
-`stroma db migrate` compila tu programa si cambió y le pasa `db migrate`. `stroma --help` los enseña junto a los suyos.
-
-- Sirve desde cualquier carpeta del proyecto. El programa corre en la principal, donde está tu `.env`: las rutas de archivos que le des cuentan desde ahí.
-- `db migrate`, `migrate db`, `db:mig` y `mig:db` son lo mismo. Vale para cualquier comando de dos palabras, también los tuyos: en cualquier orden, con espacio o dos puntos, y abreviado. Si lo que escribes puede ser varios, no adivina y te los enseña.
-- Lo que borra o deshace datos pide su verbo completo. Lo sabe por nombres como `delete`, `reset` o `borrar`. Si el tuyo no lo dice, márcalo con `#[command(before_help = command::WHOLE)]`.
-- Lo que escribe, lo que lee y cómo termina son los de tu programa, así que también sirve en un script.
-- Si un comando tuyo se llama como uno de `stroma`, gana el de `stroma`. El tuyo se corre con `stroma -- speed`.
-- Con varios programas, corre el de `default-run` en `Cargo.toml` o el que se llama como el proyecto. Para otro, di su nombre primero.
-- En un servidor no hace falta `stroma`: ahí corres tu programa, `./tienda serve`. En tu máquina, `cargo run -- serve` hace lo mismo que `stroma serve`.
 
 Son un `enum`. Cada pieza de Stroma trae los suyos, y tú agregas los tuyos al lado:
 

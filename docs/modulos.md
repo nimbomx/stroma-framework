@@ -76,7 +76,7 @@ Monta el módulo con la puerta de las cuentas y el permiso que pide:
 
 ```sh
 cargo test -p ejemplos --bin tareas
-LLAVE=secreta stroma tareas
+LLAVE=secreta cargo run -p ejemplos --bin tareas
 curl -s localhost:8080/tareas -H "Authorization: Bearer secreta" \
   -H "Content-Type: application/json" -d '{"titulo":"Escribir la guía"}'
 ```

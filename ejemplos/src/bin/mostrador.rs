@@ -1,5 +1,5 @@
 //! De punta a punta: la base, la ruta, la página del servidor y dos islas que siguen en vivo lo que queda de cada producto.
-//! Construye las islas con `cd ejemplos/islas && npm ci && npm run build`, y corre `stroma mostrador serve`.
+//! Construye las islas con `cd ejemplos/islas && npm ci && npm run build`, y corre `cargo run -p ejemplos --bin mostrador -- serve`.
 
 use std::process::ExitCode;
 use std::sync::{Arc, LazyLock};

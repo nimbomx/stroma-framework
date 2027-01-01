@@ -2,8 +2,6 @@
 //!
 //! A project writes its commands as a `clap` enum and adds those of Stroma next to its own. `docs/comando.md` has one whole.
 
-mod words;
-
 use std::fmt::Display;
 use std::future::Future;
 use std::process::ExitCode;
@@ -15,8 +13,6 @@ use clap::{Parser, Subcommand};
 
 use crate::auth::Accounts;
 use crate::db::{self, Migrations};
-
-pub use words::WHOLE;
 
 /// How a command ended. Any failure works with `?`, and so does a sentence with `.into()`.
 pub type Outcome = Result<(), Box<dyn std::error::Error + Send + Sync>>;
@@ -35,8 +31,7 @@ const HELP: Styles = Styles::plain()
 
 /// Reads `.env` and the arguments, starts the log, and runs `f`. A failure goes to stderr and the program ends with 1.
 ///
-/// What the system already has wins over `.env`. A command of two words works in any order, with a space or `:`, and shortened while
-/// it can only be one: `mig:db` is `db migrate`.
+/// What the system already has wins over `.env`.
 pub fn run<C, F, Fut>(f: F) -> ExitCode
 where
     C: Parser,
@@ -51,14 +46,7 @@ where
         return ExitCode::FAILURE;
     }
     let mut all = C::command().styles(HELP);
-    let args = match words::understand(&all, std::env::args_os().collect()) {
-        Ok(a) => a,
-        Err(why) => {
-            eprintln!("{why}");
-            return ExitCode::from(2);
-        }
-    };
-    let c = match C::from_arg_matches(&all.try_get_matches_from_mut(args).unwrap_or_else(|e| e.exit())) {
+    let c = match C::from_arg_matches(&all.get_matches_mut()) {
         Ok(c) => c,
         Err(e) => e.format(&mut all).exit(),
     };

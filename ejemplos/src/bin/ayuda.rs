@@ -1,5 +1,5 @@
 //! Un agente que contesta con los textos de tu negocio: los busca por lo que significan, no por sus palabras.
-//! `BASE_URL=sqlite:ayuda.sqlite OPENAI_API_KEY=... stroma ayuda "¿Y si llega rota?"`
+//! `BASE_URL=sqlite:ayuda.sqlite OPENAI_API_KEY=... cargo run -p ejemplos --bin ayuda -- "¿Y si llega rota?"`
 
 use std::io::Write;
 use std::process::ExitCode;

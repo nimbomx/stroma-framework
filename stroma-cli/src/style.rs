@@ -47,20 +47,6 @@ pub fn err() -> bool {
     seen(std::io::stderr().is_terminal())
 }
 
-/// The line that changes while a project is built.
-pub fn working(what: &str) -> String {
-    dyed(MUTED, &truncate_str(&format!("Compilando {what}"), usize::from(Term::stderr().size().1).saturating_sub(1), "…"))
-}
-
-/// A heading of `--help` with its lines, in the colours of the others.
-pub fn section(title: &str, lines: &[String]) -> String {
-    let each = lines.iter().map(|l| match l.strip_prefix("  ").and_then(|r| r.split_once(' ')) {
-        Some((name, rest)) if !name.is_empty() => format!("  {} {rest}", dyed(BOLD, name)),
-        _ => l.clone(),
-    });
-    format!("{}\n{}", dyed(RED, title), each.collect::<Vec<_>>().join("\n"))
-}
-
 /// A heart held by a tissue of code, like the one of the page of an error, with the name and the version. An empty text where it does not fit.
 pub fn banner() -> String {
     if Term::stderr().size_checked().is_some_and(|(_, w)| usize::from(w) < COLS + 40) {

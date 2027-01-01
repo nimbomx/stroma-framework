@@ -105,7 +105,7 @@ export default function Productos(inicial: Catalogo) {
 
 La isla manda qué quiere y cuánto, nunca el precio. El servidor revisa todo otra vez, y `fetch` ya lleva la sesión. Tus páginas necesitan `script-src 'self'; connect-src 'self'` en su cabecera `content-security-policy`; `stroma add` lo pone.
 
-Para verlo: `cd ejemplos/islas && npm ci && npm run build`, luego `stroma mostrador serve`, y abre dos ventanas.
+Para verlo: `cd ejemplos/islas && npm ci && npm run build`, luego `cargo run -p ejemplos --bin mostrador -- serve`, y abre dos ventanas.
 
 ## Compartir datos entre dos islas
 <!-- busca: estado global, store, signals, señales, carrito, shared state, context, redux -->

@@ -17,7 +17,7 @@ Lo demás que falta está en [decisiones](docs/decisiones.md).
 Necesitas [Rust](https://rustup.rs) 1.94 o posterior y un compilador de C. La instalación tarda unos minutos.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 stroma new tienda
 ```
 
@@ -27,11 +27,11 @@ stroma new tienda
 
 ## Míralo funcionar
 
-Con `stroma` instalado, en una copia de este repositorio y sin una llave:
+En una copia de este repositorio, sin una llave:
 
 ```sh
-stroma ia agente   # un agente pide permiso antes de borrar una nota
-stroma ia evals    # mide a dos agentes, y uno falla a propósito
+cargo run -p ejemplos --bin ia -- agente   # un agente pide permiso antes de cancelar un pedido
+cargo run -p ejemplos --bin ia -- evals    # mide a dos agentes, y uno falla a propósito
 ```
 
 Ahí contesta un modelo simulado. [Su guía](docs/agentes.md) dice cómo usar uno de verdad.
@@ -61,7 +61,7 @@ Ese método es una ruta, su documentación en OpenAPI y una herramienta para age
 | `stroma` | Rutas, validación, base de datos, cola, cuentas, caché, eventos, WebSockets, correo, MCP, modelos, embeddings, agentes y evals |
 | `stroma-macros` | `#[api]`, `#[tools]`, `#[data]`, `sql!` y los `derive` |
 | `stroma-cli` | El comando `stroma`: crea proyectos, módulos y agentes, y lee las guías |
-| `ejemplos` | Programas pequeños: tareas, mensajes, sala, acceso, tienda, ayuda, ensayo, álbum, fotos, mostrador e [ia](docs/agentes.md), que enseña la parte de IA sin una llave |
+| `ejemplos` | Programas pequeños: tareas, pedidos, sala, acceso, tienda, ayuda, ensayo, álbum, fotos, mostrador e [ia](docs/agentes.md), que enseña la parte de IA sin una llave |
 | `comparacion` | La misma tienda en Stroma, Laravel (Rust) y Nest, [los números](comparacion/README.md) y cómo repetirlos |
 | `docs` | Las guías, que una prueba compara con el código |
 

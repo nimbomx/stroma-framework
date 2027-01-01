@@ -15,7 +15,7 @@ A Rust framework for APIs, websites and agents. It runs on axum, tokio and Postg
 You need [Rust](https://rustup.rs) 1.94 or later and a C compiler. Installing takes a few minutes.
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 stroma new shop
 ```
 
@@ -23,11 +23,11 @@ stroma new shop
 
 ## See it work
 
-With `stroma` installed, in a copy of this repository and without a key. The answers come from a simulated model:
+In a copy of this repository, without a key. The answers come from a simulated model:
 
 ```sh
-stroma ia agente   # an agent asks before it deletes a note
-stroma ia evals    # measures two agents, and one fails on purpose
+cargo run -p ejemplos --bin ia -- agente   # an agent asks before it cancels an order
+cargo run -p ejemplos --bin ia -- evals    # measures two agents, and one fails on purpose
 ```
 
 The [benchmark](comparacion/README.md) has the same shop in Stroma, Laravel (Rust) and Nest, its raw data and how to repeat it.

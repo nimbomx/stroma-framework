@@ -28,12 +28,12 @@ Todas las rutas de aquí empiezan en la raíz del repositorio. En un proyecto ap
 | Decidir dónde va algo | `docs/arquitectura.md` | |
 | Crear una API o un módulo | `docs/modulos.md` | `ejemplos/src/bin/tareas.rs` |
 | Conectar una página, una app o un agente: formato, cookie, token y compresión | `docs/comunicacion.md` | `stroma/src/compress.rs` |
-| Leer datos, validar, responder o dibujar HTML | `docs/peticiones.md` | `ejemplos/src/bin/mensajes.rs` |
+| Leer datos, validar, responder o dibujar HTML | `docs/peticiones.md` | `ejemplos/src/bin/pedidos.rs` |
 | Hacer un formulario que no pierde lo escrito, con casillas | `docs/a-fondo/peticiones.md` | `ejemplos/tests/fondo/formularios.rs` |
 | Llamar a otra empresa, recibir sus avisos firmados, cobrar o pedir permiso por OAuth | `docs/a-fondo/servicios.md` | `ejemplos/tests/fondo/servicios.rs` |
 | Publicar OpenAPI o dar tu API a un agente | `docs/api.md` | `ejemplos/src/bin/tareas.rs` |
-| Crear tablas, consultar o usar una transacción | `docs/datos.md` | `ejemplos/src/bin/mensajes.rs` |
-| Trabajos en segundo plano o por horario | `docs/colas.md` | `ejemplos/src/bin/mensajes.rs` |
+| Crear tablas, consultar o usar una transacción | `docs/datos.md` | `ejemplos/src/bin/pedidos.rs` |
+| Trabajos en segundo plano o por horario | `docs/colas.md` | `ejemplos/src/bin/pedidos.rs` |
 | Guardar archivos en una carpeta, en Cloudflare R2 o en Amazon S3 | `docs/archivos.md` | `ejemplos/src/bin/album.rs` |
 | Mandar correos | `docs/correo.md` | `ejemplos/src/bin/acceso.rs` |
 | Servir imágenes en el tamaño de cada pantalla | `docs/imagenes.md` | `ejemplos/src/bin/fotos.rs` |
@@ -53,7 +53,7 @@ Todas las rutas de aquí empiezan en la raíz del repositorio. En un proyecto ap
 | Reaccionar a lo que pasa o avisar a otros procesos | `docs/eventos.md` | `ejemplos/src/bin/sala.rs` |
 | Guardar resultados o limitar a una cuenta | `docs/cache.md` | `ejemplos/src/bin/sala.rs` |
 | Mensajes en vivo con WebSockets | `docs/websockets.md` | `ejemplos/src/bin/sala.rs` |
-| Arrancar, apagar, limitar por dirección, medir la salud o publicar en internet | `docs/programa.md` | `ejemplos/src/bin/mensajes.rs` |
+| Arrancar, apagar, limitar por dirección, medir la salud o publicar en internet | `docs/programa.md` | `ejemplos/src/bin/pedidos.rs` |
 | Abrir tu API como MCP: libre, con token o con login | `docs/herramientas.md` | `stroma-cli/demo/src/lib.rs` |
 | Pedir algo a Claude, GPT, Gemini u OpenRouter | `docs/modelos.md` | `ejemplos/src/bin/tienda.rs` |
 | Buscar textos por su significado, o un agente que conteste con ellos | `docs/embeddings.md` | `ejemplos/src/bin/ayuda.rs` |

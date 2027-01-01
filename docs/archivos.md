@@ -6,7 +6,7 @@ Guarda archivos en una carpeta, en Cloudflare R2 o en Amazon S3, con el mismo c√
 
 ```sh
 stroma add r2            # o carpeta, s3. Sin nombre, pregunta
-stroma files check # escribe, lee y borra un archivo de prueba
+cargo run -- files check # escribe, lee y borra un archivo de prueba
 ```
 
 `add` escribe `archivos.rs` en `src/`, enciende la caracter√≠stica de esa empresa en Cargo.toml, monta `files check` y deja las variables en `.env.example`. Solo entra la que elegiste. Para cambiar de empresa corre `add` otra vez: quita la anterior, pero no mueve los archivos.

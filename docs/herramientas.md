@@ -35,7 +35,7 @@ async fn crear(&self, yo: Identity, producto_id: i64, cantidad: i64) -> Result<P
 
 La puerta es `Open`, donde entra cualquiera y una herramienta con `scope` no aparece, o `Token` con su secreto y sus permisos. Sin `.origin("https://...")` solo atiende a esta máquina.
 
-`stroma ia mcp`, en una copia de Stroma, enseña lo que ve un agente con cada permiso. Con `--abierto` puedes conectar el tuyo.
+`cargo run -p ejemplos --bin ia -- mcp`, en una copia de Stroma, enseña lo que ve un agente con cada permiso. Con `--abierto` puedes conectar el tuyo.
 
 ## Con inicio de sesión
 

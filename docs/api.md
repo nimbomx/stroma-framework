@@ -23,6 +23,6 @@ async fn lista(
 
 Los tipos se describen solos, porque `#[data]` ya trae su esquema.
 
-El documento muestra todas las rutas, también las privadas. Si eso no conviene, no llames a `docs`. Un proyecto nuevo también las escribe en la terminal: `stroma routes` y `stroma openapi`.
+El documento muestra todas las rutas, también las privadas. Si eso no conviene, no llames a `docs`. Un proyecto nuevo también las escribe en la terminal: `cargo run -- routes` y `cargo run -- openapi`.
 
 Las reglas de `Validate` no salen en el documento. Escríbelas en el comentario.

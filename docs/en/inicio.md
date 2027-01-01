@@ -9,7 +9,7 @@ Stroma is a beta. For now, this page is the only guide in English: its links lea
 ## Your own project
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 stroma new shop
 ```
 
@@ -18,8 +18,8 @@ It creates `shop/` with accounts, an example module, its tests and an `AGENTS.md
 For SQLite, set `BASE_URL=sqlite:shop.sqlite` and `PRIMER_ACCESO=abierto` in `.env`. Then:
 
 ```sh
-stroma db migrate
-stroma serve
+cargo run -- db migrate
+cargo run -- serve
 ```
 
 Open `http://localhost:8080`: it takes you to [`/setup`](../primer-acceso.md), where you create the first account. On a server, use a token.
@@ -40,7 +40,7 @@ Add a module with its table, its rules and its routes:
 
 ```sh
 stroma module invoices invoice
-stroma db migrate
+cargo run -- db migrate
 ```
 
 It goes in `src/` and is mounted in `lib.rs`, for the `desarrollador` role. Next: [modulos.md](../modulos.md).
@@ -48,5 +48,5 @@ It goes in `src/` and is mounted in `lib.rs`, for the `desarrollador` role. Next
 ## Check
 
 ```sh
-stroma test && stroma check
+cargo test && cargo clippy --all-targets
 ```

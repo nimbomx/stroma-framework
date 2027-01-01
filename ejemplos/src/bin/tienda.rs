@@ -1,5 +1,5 @@
 //! Agentes que contestan en vivo: un equipo, varios a la vez, imágenes y datos que salen de un texto.
-//! `ANTHROPIC_API_KEY=... stroma tienda "¿Cuánto cuesta una taza?"`
+//! `ANTHROPIC_API_KEY=... cargo run -p ejemplos --bin tienda -- "¿Cuánto cuesta una taza?"`
 
 use std::io::Write;
 use std::process::ExitCode;

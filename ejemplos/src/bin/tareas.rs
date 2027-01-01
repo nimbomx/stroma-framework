@@ -1,5 +1,5 @@
 //! Una API con reglas, una llave, su documentación y un servidor MCP, en memoria.
-//! `LLAVE=secreta stroma tareas`
+//! `LLAVE=secreta cargo run -p ejemplos --bin tareas`
 
 use std::process::ExitCode;
 

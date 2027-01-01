@@ -17,11 +17,11 @@ Lo que cambie después en `main` no llega a tu proyecto. `Cargo.lock` guarda ade
 Guarda antes tu trabajo en Git. Luego, con el número de la versión nueva:
 
 ```sh
-cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.10 stroma-cli
+cargo install --locked --git https://github.com/nimbomx/stroma-framework --tag v0.1.0-beta.9 stroma-cli
 cd tienda
 stroma upgrade
-stroma test
-stroma db migrate
+cargo test
+cargo run -- db migrate
 ```
 
 `stroma upgrade` cambia la versión en `Cargo.toml` y pone al día las reglas para páginas. No toca tu código. Escribe lo que cambió desde tu versión: la parte «Al actualizar» dice qué tienes que cambiar tú. En un servidor, sigue además [Publicar una versión nueva](a-fondo/operacion.md).

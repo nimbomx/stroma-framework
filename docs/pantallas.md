@@ -26,4 +26,4 @@ App::new("Mi proyecto").mount("/", Privada.guard(pantallas.door())).mount("/acce
 - `Screens::door()` protege páginas con la sesión del navegador; un token bearer no abre esas páginas. Para rutas de API que aceptan tokens, usa `Accounts::door()`.
 - Los colores y la letra salen de [apariencia.md](apariencia.md). Una letra o una imagen tuya carga si está en este mismo sitio.
 
-Para probarlo: `stroma acceso` y abre `http://localhost:8080`.
+Para probarlo: `cargo run -p ejemplos --bin acceso` y abre `http://localhost:8080`.

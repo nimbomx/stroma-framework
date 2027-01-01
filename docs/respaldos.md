@@ -4,7 +4,7 @@ Cifra las copias de la base y guárdalas fuera del servidor. Léela antes de ten
 
 ```sh
 stroma add respaldos
-stroma backups key      # escribe una llave: ponla en LLAVE_RESPALDOS
+cargo run -- backups key      # escribe una llave: ponla en LLAVE_RESPALDOS
 ```
 
 **Guarda la llave también fuera del servidor**, como en tu gestor de contraseñas. Sin ella no se abre ningún respaldo, y nadie la puede recuperar.

@@ -56,7 +56,7 @@ Model::new(OpenRouter::new("", m).url(&url))
 El ejemplo `ia` lo usa así, sin pagar. Pon el nombre que tenga tu modelo:
 
 ```sh
-MODELO_URL=http://localhost:11434/v1 MODELO=qwen3 stroma ia evals --real
+MODELO_URL=http://localhost:11434/v1 MODELO=qwen3 cargo run -p ejemplos --bin ia -- evals --real
 ```
 
 ## Probar sin red

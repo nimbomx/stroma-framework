@@ -62,9 +62,6 @@ jobs:
           cargo run --locked -p stroma-cli -- new prueba --clean --path stroma
           (cd prueba && ../target/debug/stroma add solid && cd islas && npm ci --ignore-scripts && npm run build)
           rm -r prueba
-      # A command of a project, from one of its folders.
-      - name: Un comando de un proyecto
-        run: (cd docs && ../target/debug/stroma ia evals && ../target/debug/stroma --help | grep mensajes)
       # Each piece compiles alone, as in a project that only turns on what it uses.
       - name: Cada característica sola
         run: for f in "" redis mail mcp ai images video islands chatgpt s3 r2; do cargo check --locked -p stroma --features "$f" || exit 1; done

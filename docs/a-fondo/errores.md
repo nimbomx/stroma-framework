@@ -149,7 +149,7 @@ Por eso conviene correr las pruebas en las dos: mira [pruebas.md](pruebas.md).
 
 ```sh
 stroma docs paginar una lista                    # la sección que contesta
-stroma guide ejemplo-mensajes                     # un programa completo
+stroma guide ejemplo-pedidos                     # un programa completo
 cargo doc -p stroma --all-features --no-deps     # todas las firmas
 ```
 

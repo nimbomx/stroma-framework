@@ -20,11 +20,11 @@ Los nombres de los argumentos son los de la ruta y la consulta.
 
 Con `impl Validate`, la entrada se revisa antes de llegar a tu método:
 
-```rust ejemplos/src/bin/mensajes.rs
-impl Validate for NuevoMensaje {
+```rust ejemplos/src/bin/pedidos.rs
+impl Validate for NuevoPedido {
     fn validate(&self, v: &mut Validator) {
-        v.text("texto", &self.texto, 500);
-        v.check("para", self.para.contains('@'), "debe ser un correo");
+        v.text("cliente", &self.cliente, 80);
+        v.check("total", self.total > 0, "debe ser mayor que cero");
     }
 }
 ```
@@ -33,7 +33,7 @@ impl Validate for NuevoMensaje {
 
 ```json
 {"title":"Datos no válidos","status":422,
- "errors":[{"field":"texto","message":"es obligatorio"}]}
+ "errors":[{"field":"cliente","message":"es obligatorio"}]}
 ```
 
 Dentro de una regla sin HTTP úsalo a mano:

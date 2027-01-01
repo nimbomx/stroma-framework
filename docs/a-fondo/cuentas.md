@@ -90,7 +90,7 @@ Para un agente que abre el navegador y pide permiso, usa OAuth: mira [herramient
 
 Abre el sitio: mientras no haya cuentas te lleva a `/setup`, y ahí la creas. Cómo elegir quién puede, y qué hacer en un servidor, está en [la primera cuenta](../primer-acceso.md).
 
-Las demás se crean en `/acceso/cuentas`. También desde la terminal: `stroma users create ana@tienda.example Ana --role miembro` escribe una contraseña temporal, y Ana la cambia al entrar. Es la salida si perdiste tu acceso.
+Las demás se crean en `/acceso/cuentas`. También desde la terminal: `cargo run -- users create ana@tienda.example Ana --role miembro` escribe una contraseña temporal, y Ana la cambia al entrar. Es la salida si perdiste tu acceso.
 
 Para abrir el registro, `sign_up` dice el rol de quien llega. Nunca el de administrador.
 

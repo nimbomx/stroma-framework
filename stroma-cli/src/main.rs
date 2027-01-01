@@ -7,23 +7,21 @@ mod generate;
 mod guides;
 #[cfg(all(feature = "panel", unix))]
 mod panel;
-mod project;
 mod speed;
 mod style;
 mod types;
 mod upgrade;
 
-use std::ffi::OsString;
 use std::io::IsTerminal;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use clap::{CommandFactory, FromArgMatches, Parser};
+use clap::Parser;
 use generate::{Base, Copy, First, Recipe};
 
-/// Empieza proyectos de Stroma, corre sus comandos y lee sus guías
+/// Empieza proyectos de Stroma y lee sus guías
 #[derive(Parser)]
-#[command(name = "stroma", version, styles = style::HELP)]
+#[command(name = "stroma", version, styles = style::HELP, after_help = "Los comandos de un proyecto están en su propio programa: cargo run -- --help")]
 enum Tool {
     /// Crea un proyecto en una carpeta nueva
     New {
@@ -111,13 +109,6 @@ enum Tool {
         #[arg(long)]
         yes: bool,
     },
-    /// Corre las pruebas del proyecto de esta carpeta. Lo que agregues va a `cargo test`
-    Test {
-        #[arg(trailing_var_arg = true, allow_hyphen_values = true, value_name = "ARGS")]
-        args: Vec<OsString>,
-    },
-    /// Revisa el código del proyecto de esta carpeta con las reglas de Rust
-    Check,
     /// Lee una guía, o lista todas si no dices cuál
     Guide {
         /// El nombre de la guía
@@ -129,9 +120,6 @@ enum Tool {
         #[arg(required = true)]
         words: Vec<String>,
     },
-    /// Any other word is a command of the project.
-    #[command(external_subcommand)]
-    Project(Vec<OsString>),
 }
 
 #[cfg(all(feature = "chatgpt", unix))]
@@ -265,53 +253,16 @@ fn add_piece(here: &Path, piece: Option<&str>) -> Result<String, String> {
 }
 
 fn main() -> ExitCode {
+    let here = Path::new(".");
     // Alone, or with `--help`, it introduces itself...
-    let args: Vec<OsString> = std::env::args_os().skip(1).collect();
-    let asks = |a: &OsString| a == "--help" || a == "-h" || a == "help";
-    let alone = args.len() < 2 && args.first().is_none_or(asks);
-    if alone && style::out() && style::err() {
+    let mut args = std::env::args().skip(1);
+    if args.next().is_none_or(|a| a == "--help" || a == "-h" || a == "help") && args.next().is_none() && style::out() && style::err() {
         eprint!("{}", style::banner());
     }
-    let from = std::env::current_dir().unwrap_or_else(|_| ".".into());
-    let near = project::near(&from);
-    let here = near.as_deref().unwrap_or(Path::new("."));
-    let mut tool = Tool::command();
-    let ours: Vec<String> = tool.get_subcommands().map(|c| c.get_name().to_string()).chain(["help".into()]).collect();
-    // After `--` everything is for the project, also a word that is ours...
-    let theirs = match args.as_slice() {
-        [dashes, rest @ ..] if dashes == "--" && !rest.is_empty() => Some(rest.to_vec()),
-        [help, what, rest @ ..] if help == "help" && !ours.iter().any(|o| what == o.as_str()) => {
-            Some([std::slice::from_ref(what), rest, &["--help".into()]].concat())
-        }
-        // `stroma check files` has a word that `stroma check` does not take, so it is `files check`...
-        [first, next, ..] if !next.to_string_lossy().starts_with('-') && tool.find_subcommand(first).is_some_and(|c| c.get_positionals().next().is_none()) => {
-            Some(args.clone())
-        }
-        _ => None,
-    };
-    if alone {
-        tool = tool.after_help(project::help(&from, &ours));
-    }
-    let tool = match theirs {
-        Some(t) => Tool::Project(t),
-        None => Tool::from_arg_matches(&tool.get_matches()).unwrap_or_else(|e| e.exit()),
-    };
-    let said = match tool {
-        Tool::Project(args) => match project::run(&from, &args) {
-            Ok(code) => return code,
-            Err(why) => Err(why),
-        },
-        Tool::Test { args } => match project::tool(&from, &["test"], &args) {
-            Ok(code) => return code,
-            Err(why) => Err(why),
-        },
-        Tool::Check => match project::tool(&from, &["clippy", "--all-targets"], &[]) {
-            Ok(code) => return code,
-            Err(why) => Err(why),
-        },
+    let said = match Tool::parse() {
         Tool::New { name, clean, demo, db, setup, path } => {
             let copy = if demo { Some(Copy::Demo) } else { clean.then_some(Copy::Clean) };
-            start(Path::new("."), &name, path.as_deref(), copy, db, setup)
+            start(here, &name, path.as_deref(), copy, db, setup)
         }
         Tool::Module { name, one } => generate::module(here, &name, &one),
         Tool::Agent { name } => generate::agent(here, &name),

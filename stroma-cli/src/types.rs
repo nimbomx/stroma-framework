@@ -7,7 +7,6 @@ use std::process::Command;
 use serde_json::Value;
 
 use crate::generate::{Said, write};
-use crate::project;
 
 const FILE: &str = "islas/datos.d.ts";
 
@@ -16,12 +15,17 @@ pub fn run(here: &Path, bin: Option<&str>, check: bool) -> Said {
     if !here.join("islas/package.json").exists() {
         return Err("Aquí no hay islas. Empieza con `stroma add preact`.".into());
     }
-    let exe = project::program(here, bin)?;
-    let out = Command::new(exe).arg("openapi").current_dir(here).output().map_err(|e| format!("No pude correr tu proyecto: {e}"))?;
+    let out = Command::new("cargo")
+        .args(["run", "--quiet"])
+        .args(bin.into_iter().flat_map(|b| ["--bin", b]))
+        .args(["--", "openapi"])
+        .current_dir(here)
+        .output()
+        .map_err(|e| format!("No pude correr cargo: {e}"))?;
     if !out.status.success() {
-        return Err(format!("`stroma openapi` falló:\n{}", String::from_utf8_lossy(&out.stderr).trim()));
+        return Err(format!("`cargo run -- openapi` falló:\n{}", String::from_utf8_lossy(&out.stderr).trim()));
     }
-    let doc: Value = serde_json::from_slice(&out.stdout).map_err(|e| format!("`stroma openapi` no escribió JSON: {e}"))?;
+    let doc: Value = serde_json::from_slice(&out.stdout).map_err(|e| format!("`cargo run -- openapi` no escribió JSON: {e}"))?;
     let new = types(&doc);
     let to = here.join(FILE);
     let same = std::fs::read_to_string(&to).is_ok_and(|was| was == new);
